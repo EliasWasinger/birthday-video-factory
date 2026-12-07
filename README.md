@@ -13,7 +13,7 @@ Cloud-first workflow for generating personalized birthday videos in 16:9 and 9:1
 ## Cloud services and secrets
 
 1. Use a private GitHub repository for the project and its sample queue. Put credentials only in **Settings → Secrets and variables → Actions**; never commit them or paste them into chat.
-2. Create or select an Azure AI Speech resource in the Azure portal. Microsoft's current [Speech pricing page](https://azure.microsoft.com/en-us/pricing/details/speech/) lists 0.5 million neural TTS characters/month for F0. Confirm the current free-tier eligibility, region, supported voice, and quota for your subscription before relying on it; pricing and terms can change.
+2. Create or select a **Foundry resource for Speech** in the [Azure portal](https://portal.azure.com/#create/Microsoft.CognitiveServicesAIFoundry). The service is currently branded **Azure Speech in Foundry Tools**, so searching for the old name “Azure AI Speech” may not find it. Follow the [official text-to-speech quickstart](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-text-to-speech) to find the resource key and region. Microsoft's current [Speech pricing page](https://azure.microsoft.com/en-us/pricing/details/speech/) lists 0.5 million neural TTS characters/month for F0. Confirm the current free-tier eligibility, region, supported voice, and quota for your subscription before relying on it; pricing and terms can change.
 3. Add `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` as repository secrets.
 4. For the first workflow run, leave `validate_only: true`. For an audio/video dry run, set it to `false`, use a test name and language, and leave `dry_run: true`.
 

@@ -4,7 +4,7 @@
 
 ## Goal
 
-Run the birthday-video generation pipeline in GitHub Actions, using Azure AI Speech for regional spoken greetings, generated instrumental audio, and Playwright/FFmpeg rendering. Keep YouTube publishing disabled until credentials are configured and a generated video has been reviewed.
+Run the birthday-video generation pipeline in GitHub Actions, using Azure Speech in Foundry Tools for regional spoken greetings, generated instrumental audio, and Playwright/FFmpeg rendering. Keep YouTube publishing disabled until credentials are configured and a generated video has been reviewed.
 
 ## Scope and decisions already established
 
