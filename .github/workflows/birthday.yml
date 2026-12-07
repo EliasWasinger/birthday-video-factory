@@ -1,0 +1,116 @@
+name: Birthday Video Cloud Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      validate_only:
+        description: "Run catalog, renderer, and unit checks without generating media"
+        required: true
+        default: true
+        type: boolean
+      name:
+        description: "Recipient name (leave empty to process queue/pending.json)"
+        required: false
+        default: ""
+        type: string
+      language_id:
+        description: "Language ID (e.g., es-AR, zh-CN, pt-BR)"
+        required: false
+        default: "es-AR"
+        type: string
+      dry_run:
+        description: "Skip YouTube upload when true (renders MP4 artifacts for review)"
+        required: false
+        default: true
+        type: boolean
+      safe_copyright_only:
+        description: "Only process public_domain songs when true"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: birthday-video-factory
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate multilingual catalog
+        run: python scripts/validate_catalog.py data/languages.json
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check renderer syntax
+        run: node --check renderer/render_video.mjs
+
+  render-and-publish:
+    needs: validate
+    if: ${{ inputs.validate_only != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg, FluidSynth, and Universal Noto Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm fonts-noto-core fonts-noto-cjk fonts-noto-extra
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npx playwright install chromium
+          pip install -r requirements.txt
+
+      - name: Generate audio, render 16:9 + 9:16 videos, and upload
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INPUT_NAME: ${{ inputs.name }}
+          INPUT_LANGUAGE_ID: ${{ inputs.language_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SAFE_COPYRIGHT_ONLY: ${{ inputs.safe_copyright_only }}
+        run: python scripts/run_pipeline.py
+
+      - name: Upload rendered videos and thumbnails as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-birthday-videos
+          path: out/
+          retention-days: 7

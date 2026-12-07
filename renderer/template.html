@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Video Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Hebrew:wght@500;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+TC:wght@500;700&family=Noto+Sans+Thai:wght@500;700&family=Noto+Serif:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FFF9F0;
+      --navy: #1D2D44;
+      --gold: #D4AF37;
+      --coral: #E07A5F;
+      --sage: #81B29A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #FFFDF8 0%, #FFF3E0 55%, #F6E6CD 100%);
+      color: var(--navy);
+      font-family: "Plus Jakarta Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", sans-serif;
+    }
+    canvas#bg-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    .frame-border {
+      position: fixed;
+      inset: 32px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      border-radius: 28px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 96px;
+      text-align: center;
+    }
+    body.shorts .frame-border { inset: 24px; }
+    body.shorts .stage { padding: 260px 90px 360px 90px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(29, 45, 68, 0.06);
+    }
+    .cake-icon {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 24px rgba(224, 122, 95, 0.22));
+    }
+    .recipient-title {
+      font-family: "Playfair Display", "Noto Serif", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", serif;
+      font-size: 92px;
+      line-height: 1.12;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    body.shorts .recipient-title { font-size: 76px; }
+    .recipient-name { color: var(--coral); }
+
+    .card {
+      margin-top: 24px;
+      padding: 36px 48px;
+      max-width: 1280px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(29, 45, 68, 0.09);
+      backdrop-filter: blur(8px);
+    }
+    body.shorts .card { padding: 34px 32px; }
+
+    .greeting-text {
+      font-size: 38px;
+      line-height: 1.45;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    body.shorts .greeting-text { font-size: 34px; }
+
+    .lyrics-box { display: flex; flex-direction: column; gap: 18px; }
+    .lyric-line {
+      transition: none;
+      opacity: 0.42;
+      transform: scale(0.97);
+    }
+    .lyric-line.active {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+    .lyric-line.active .native { color: var(--coral); }
+    .lyric-line .native {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+    body.shorts .lyric-line .native { font-size: 38px; }
+    .lyric-line .romanized {
+      margin-top: 4px;
+      font-size: 24px;
+      color: #6B7280;
+      font-weight: 500;
+    }
+    .closing-text {
+      font-size: 34px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .progress-wrap {
+      margin-top: 28px;
+      width: 60%;
+      max-width: 640px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(29, 45, 68, 0.12);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-particles"></canvas>
+  <div class="frame-border"></div>
+  <main class="stage" id="stage">
+    <div class="badge" id="badge"></div>
+    <svg class="cake-icon" id="cake" viewBox="0 0 120 120" fill="none">
+      <rect x="24" y="64" width="72" height="34" rx="10" fill="#FFF9F0" stroke="#D4AF37" stroke-width="3"/>
+      <path d="M24 72 C36 82, 48 62, 60 72 C72 82, 84 62, 96 72" stroke="#E07A5F" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <rect x="34" y="44" width="52" height="22" rx="8" fill="#FDE8D7" stroke="#D4AF37" stroke-width="2.5"/>
+      <rect x="57" y="24" width="6" height="20" rx="3" fill="#81B29A"/>
+      <path id="flame" d="M60 8 C66 15, 66 22, 60 23 C54 22, 54 15, 60 8 Z" fill="#D4AF37"/>
+    </svg>
+    <h1 class="recipient-title" id="title"></h1>
+    <section class="card" id="card"></section>
+    <div class="progress-wrap"><div class="progress-fill" id="progress"></div></div>
+  </main>
+
+  <script>
+    let CONFIG = null;
+    const esc = (s) => String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+    const particles = Array.from({ length: 42 }, (_, i) => ({
+      x: ((i * 197) % 1000) / 1000,
+      y: ((i * 353) % 1000) / 1000,
+      r: 4 + (i % 7) * 2.4,
+      speed: 0.025 + (i % 5) * 0.01,
+      phase: i * 0.7,
+      color: i % 3 === 0 ? "rgba(212,175,55,0.28)" : i % 3 === 1 ? "rgba(224,122,95,0.20)" : "rgba(129,178,154,0.22)"
+    }));
+
+    window.initScene = (cfg) => {
+      CONFIG = cfg;
+      if (cfg.mode === "9x16") document.body.classList.add("shorts");
+      const stage = document.getElementById("stage");
+      stage.setAttribute("dir", cfg.entry.rtl ? "rtl" : "ltr");
+      document.getElementById("badge").textContent = `${cfg.entry.language} · ${cfg.entry.country}`;
+      document.getElementById("title").innerHTML = `${esc(cfg.entry.song_title.split("(")[0].trim())}<br><span class="recipient-name">${esc(cfg.name)}</span>`;
+      window.renderAtTime(cfg.previewTime ?? 0);
+    };
+
+    window.renderAtTime = (t) => {
+      if (!CONFIG) return;
+      const canvas = document.getElementById("bg-particles");
+      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const p of particles) {
+        const px = (p.x + Math.sin(t * 0.6 + p.phase) * 0.02) * canvas.width;
+        const py = ((p.y - t * p.speed + 10) % 1) * canvas.height;
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+
+      // Gentle candle flame flicker
+      const flame = document.getElementById("flame");
+      const scale = 1 + Math.sin(t * 9) * 0.06;
+      flame.setAttribute("transform", `translate(60 22) scale(${scale}) translate(-60 -22)`);
+
+      // Intro spring reveal
+      const title = document.getElementById("title");
+      const introProgress = Math.min(1, t / 1.2);
+      title.style.opacity = String(introProgress);
+      title.style.transform = `translateY(${(1 - introProgress) * 24}px)`;
+
+      // Progress bar
+      const pct = Math.min(100, Math.max(0, (t / CONFIG.timings.total_duration) * 100));
+      document.getElementById("progress").style.width = `${pct.toFixed(2)}%`;
+
+      const card = document.getElementById("card");
+      const { greeting_end, song_start, lyrics, total_duration } = CONFIG.timings;
+      const lastEnd = lyrics.length ? lyrics[lyrics.length - 1].end : total_duration;
+
+      if (t < song_start) {
+        const gText = CONFIG.entry.greeting_spoken.replace("{NAME}", CONFIG.name);
+        card.innerHTML = `<p class="greeting-text">${esc(gText)}</p>`;
+      } else if (t <= lastEnd + 1.0) {
+        const rows = lyrics.map((line) => {
+          const active = t >= line.start && t < line.end ? "active" : "";
+          const rom = line.romanized ? `<div class="romanized">${esc(line.romanized)}</div>` : "";
+          return `<div class="lyric-line ${active}"><div class="native">${esc(line.native)}</div>${rom}</div>`;
+        }).join("");
+        card.innerHTML = `<div class="lyrics-box">${rows}</div>`;
+      } else {
+        card.innerHTML = `<p class="closing-text">✨ ${esc(CONFIG.entry.song_title)} — ${esc(CONFIG.name)} ✨</p>`;
+      }
+    };
+  </script>
+</body>
+</html>
