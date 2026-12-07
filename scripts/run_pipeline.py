@@ -80,6 +80,8 @@ def main() -> None:
     catalog = _load_catalog()
     dry_run = os.environ.get("DRY_RUN", "true").lower() == "true"
     safe_copyright_only = os.environ.get("SAFE_COPYRIGHT_ONLY", "false").lower() == "true"
+    if os.environ.get("TTS_PROVIDER", "auto").lower() == "silent" and not dry_run:
+        raise ValueError("TTS_PROVIDER=silent is for smoke tests only and requires DRY_RUN=true")
     privacy = os.environ.get("YOUTUBE_PRIVACY_STATUS", "private")
 
     input_name = os.environ.get("INPUT_NAME", "").strip()

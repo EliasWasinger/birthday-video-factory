@@ -102,7 +102,11 @@ def build_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict:
     greeting_text = entry["greeting_spoken"].replace("{NAME}", name)
     speech_wav = work_dir / "greeting.wav"
 
-    if os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"):
+    if os.environ.get("TTS_PROVIDER", "auto").lower() == "silent":
+        # Smoke-test mode: no TTS credentials needed; validates MIDI, FluidSynth, mixing and rendering.
+        print("[audio] TTS_PROVIDER=silent: using 2.5s of silence instead of a spoken greeting")
+        _run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "2.5", str(speech_wav)])
+    elif os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"):
         print(f"[audio] Using official Microsoft Azure AI Speech ({entry['azure_tts_voice']})")
         _synthesize_azure(greeting_text, entry, speech_wav)
     elif os.environ.get("GEMINI_API_KEY"):
