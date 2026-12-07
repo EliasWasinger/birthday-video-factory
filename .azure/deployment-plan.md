@@ -1,6 +1,6 @@
 # Cloud Implementation Plan
 
-> **Status:** Approved — ready for GitHub validation
+> **Status:** GitHub validation passed — awaiting Azure Speech setup
 
 ## Goal
 
@@ -20,13 +20,13 @@ Run the birthday-video generation pipeline in GitHub Actions, using Azure AI Spe
 - Source project: existing Birthday Video Factory project folder.
 - GitHub CLI: authenticated; the target repository was not found.
 - Azure CLI: not installed; Azure subscription and Speech resource/region have not been verified.
-- The project has an initialized Git repository but no commit or remote.
+- Private GitHub repository: https://github.com/EliasWasinger/birthday-video-factory
 
 ## Work plan
 
 1. Review and correct pipeline/workflow issues that block safe, repeatable dry runs.
 2. Validate catalog structure, Python dependencies, Node renderer, and workflow configuration.
-3. Create a private GitHub repository and push the verified project.
+3. Create a private GitHub repository and push the verified project. **Complete.**
 4. Configure Azure Speech credentials and GitHub Actions secrets without exposing secret values in chat or source.
 5. Run a manual dry-run for one test name/language; inspect generated artifacts before enabling uploads or schedules.
 6. Configure YouTube OAuth and upload behavior only after the user explicitly approves that stage.
@@ -42,7 +42,8 @@ No Azure deployment recipe or infrastructure-as-code is in scope. The user must 
 - Ensure queue items are not silently reprocessed; queue status is still ephemeral and scheduled publishing must remain disabled.
 - Validate all catalog song/lyric/copyright metadata against authoritative sources before treating it as publishable.
 - Keep personal names, API keys, OAuth tokens, and generated artifacts out of public source control.
-- The GitHub Actions validation run is still pending; Python is unavailable locally, so the standard-library unit tests have not run in this workspace.
+- The GitHub Actions validation run passed: 32 catalog entries, both SSML escaping unit tests, and renderer syntax.
+- Media generation is not yet verified; Azure Speech secrets are not configured. Python tests ran on GitHub Actions because Python is not installed locally.
 
 ## Approval boundary
 
