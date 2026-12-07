@@ -1,6 +1,6 @@
 # Cloud Implementation Plan
 
-> **Status:** GitHub validation passed — awaiting Azure Speech setup
+> **Status:** GitHub validation passed — user setting up Azure Speech in Portal
 
 ## Goal
 
@@ -18,7 +18,7 @@ Run the birthday-video generation pipeline in GitHub Actions, using Azure AI Spe
 ## Current setup
 
 - Source project: existing Birthday Video Factory project folder.
-- GitHub CLI: authenticated; the target repository was not found.
+- GitHub CLI: authenticated.
 - Azure CLI: not installed; Azure subscription and Speech resource/region have not been verified.
 - Private GitHub repository: https://github.com/EliasWasinger/birthday-video-factory
 
@@ -27,13 +27,13 @@ Run the birthday-video generation pipeline in GitHub Actions, using Azure AI Spe
 1. Review and correct pipeline/workflow issues that block safe, repeatable dry runs.
 2. Validate catalog structure, Python dependencies, Node renderer, and workflow configuration.
 3. Create a private GitHub repository and push the verified project. **Complete.**
-4. Configure Azure Speech credentials and GitHub Actions secrets without exposing secret values in chat or source.
+4. User creates/selects Azure Speech in Portal and configures GitHub Actions secrets. **Selected; pending user action.**
 5. Run a manual dry-run for one test name/language; inspect generated artifacts before enabling uploads or schedules.
 6. Configure YouTube OAuth and upload behavior only after the user explicitly approves that stage.
 
 ## Azure resource provisioning
 
-No Azure deployment recipe or infrastructure-as-code is in scope. The user must choose/confirm the Azure subscription and region before any Speech resource is created or modified. Do not create Azure resources or incur charges without that confirmation.
+No Azure deployment recipe or infrastructure-as-code is in scope. The user selected Azure Portal for Speech setup. No Azure resource has been created or modified here; subscription, region, F0 availability, and pricing must be confirmed in the Portal before use.
 
 ## Risks to resolve before first cloud run
 
