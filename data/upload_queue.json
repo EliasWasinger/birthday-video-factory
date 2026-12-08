@@ -1,7 +1,8 @@
 {
   "settings": {
     "generic_per_run": 3,
-    "named_per_run": 2
+    "named_per_run": 2,
+    "names_enabled": false
   },
   "pending": [
     "en-US",

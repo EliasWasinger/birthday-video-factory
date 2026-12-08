@@ -6,7 +6,8 @@
 //   GEMINI_TTS_MODEL  default gemini-3.8-flash-tts
 //   SONG_IDS          comma list of catalog ids (default: all entries with gemini_singing.enabled)
 //   SONG_NAMES        comma list of names to render in addition to the generic version
-//                     (default: every entry's popular_names, only after all generic tracks exist)
+//                     (default: every entry's popular_names, only after all generic tracks exist
+//                     and data/upload_queue.json settings.names_enabled is true)
 //   MAX_REQUESTS      budget for this run (default 10)
 // Tracks are stored as Opus (.opus, ~10x smaller than WAV); legacy .wav files are converted on start.
 import fs from "node:fs";
@@ -43,7 +44,7 @@ const jobs = entries.map((e) => ({ entry: e, name: "" }));
 const genericsDone = entries.every((e) => trackExists(e.id, "generic"));
 if (explicitNames.length) {
   for (const e of entries) for (const n of explicitNames) jobs.push({ entry: e, name: n });
-} else if (genericsDone) {
+} else if (genericsDone && JSON.parse(fs.readFileSync("data/upload_queue.json", "utf8")).settings?.names_enabled) {
   const depth = Math.max(0, ...entries.map((e) => (e.popular_names || []).length));
   for (let i = 0; i < depth; i++) for (const e of entries) if (e.popular_names?.[i]) jobs.push({ entry: e, name: e.popular_names[i].native });
 }
