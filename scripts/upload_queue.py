@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "data" / "upload_queue.json"
 CATALOG = ROOT / "data" / "languages.json"
 STATUS = ROOT / "docs" / "STATUS.md"
+REPORT = ROOT / "out" / "report.md"
 
 
 def has_track(lang: str, name: str = "") -> bool:
@@ -91,11 +92,44 @@ def write_status(queue: dict, catalog: dict[str, dict]) -> None:
     STATUS.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def recent_tracks() -> list[str]:
+    """Sung tracks committed in the last 24 h (by the 09:15 UTC generation run)."""
+    out = subprocess.run(
+        ["git", "log", "--since=24 hours ago", "--diff-filter=A", "--name-only", "--pretty=format:", "--", "assets/songs"],
+        cwd=ROOT, capture_output=True, text=True,
+    ).stdout
+    return sorted({line.split("assets/songs/", 1)[-1] for line in out.splitlines() if line.strip()})
+
+
+def write_report(queue: dict, published: list[str], failures: list[str]) -> None:
+    def links(key: str) -> str:
+        ids = queue["videos"].get(key) or {}
+        return " · ".join(f"[{'Video' if fmt == '16x9' else 'Short'}](https://youtu.be/{vid})" for fmt, vid in ids.items() if vid)
+
+    lines = ["## Published today"]
+    lines += [f"- **{key}**: {links(key)}" for key in published] or ["- Nothing published today."]
+    lines += ["", "## Errors"]
+    lines += [f"- {msg}" for msg in failures] or ["- None."]
+    tracks = recent_tracks()
+    lines += ["", "## New sung tracks (last 24 h)"]
+    lines += [f"- {t}" for t in tracks] or ["- None."]
+    lines += [
+        "",
+        "## Queue",
+        f"- Countries published: {len(queue['uploaded'])}, pending: {len(queue['pending'])} ({', '.join(queue['pending'][:8])}{'…' if len(queue['pending']) > 8 else ''})",
+        f"- Name versions published: {len(queue['named_uploaded'])} (enabled: {queue['settings'].get('names_enabled', False)})",
+    ]
+    REPORT.parent.mkdir(exist_ok=True)
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     queue = json.loads(QUEUE.read_text(encoding="utf-8"))
     queue.setdefault("named_uploaded", [])
     queue.setdefault("videos", {})
-    queue.setdefault("settings", {"generic_per_run": 3, "named_per_run": 2})
+    queue.setdefault("settings", {"generic_per_run": 3, "named_per_run": 2, "names_enabled": False})
+    published: list[str] = []
+    failures: list[str] = []
     catalog = {e["id"]: e for e in json.loads(CATALOG.read_text(encoding="utf-8"))}
     settings = queue["settings"]
 
@@ -106,28 +140,38 @@ def main() -> None:
         for lang in list(queue["pending"])[: int(settings["generic_per_run"])]:
             if not has_track(lang):
                 print(f"[queue] {lang}: sung track not generated yet, trying the next one")
+                failures.append(f"{lang}: sung track not generated yet (will retry tomorrow)")
                 continue
             ids = publish(lang, "")
             if ids is None:
                 print(f"[queue] {lang} failed; stopping this batch")
+                failures.append(f"{lang}: upload failed, see the workflow log (stays queued for tomorrow)")
                 break
             queue["pending"].remove(lang)
             queue["uploaded"].append(lang)
             queue["videos"][lang] = ids
+            published.append(lang)
             save()
-    else:
+    elif settings.get("names_enabled"):
         for lang, name in next_named(queue, catalog)[: int(settings["named_per_run"])]:
             ids = publish(lang, name)
             if ids is None:
                 print(f"[queue] {lang}:{name} failed; stopping this batch")
+                failures.append(f"{lang}:{name}: upload failed, see the workflow log")
                 break
             key = f"{lang}:{name}"
             queue["named_uploaded"].append(key)
             queue["videos"][key] = ids
+            published.append(key)
             save()
+    else:
+        print("[queue] All countries published; name versions are disabled (settings.names_enabled=false).")
 
     save()
     write_status(queue, catalog)
+    write_report(queue, published, failures)
+    if failures and not published:
+        sys.exit(1)  # make the run red so GitHub also flags it
     print(f"[queue] countries pending: {len(queue['pending'])}, name versions published: {len(queue['named_uploaded'])}")
 
 
