@@ -88,9 +88,7 @@ def upload_birthday_video(
             f"| captions={[t['language'] for t in caption_tracks or []]} "
             f"| lang={default_language} | localizations={list((localizations or {}).keys())} | tags={len(tags)}"
         )
-        print(f"[youtube DRY_RUN] description:
-{body['snippet']['description']}
-[youtube DRY_RUN] tags: {tags}")
+        print(f"[youtube DRY_RUN] description:\n{body['snippet']['description']}\n[youtube DRY_RUN] tags: {tags}")
         return None
 
     youtube = get_youtube_client()
