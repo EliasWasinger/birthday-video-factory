@@ -63,6 +63,11 @@ on:
         required: false
         default: ""
         type: string
+      existing_16x9_id:
+        description: "Advanced: finish an interrupted upload (captions/playlist) for this 16:9 video ID instead of re-uploading it"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -144,6 +149,7 @@ jobs:
         if: ${{ inputs.publish_video_ids == '' }}
         env:
           YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy || 'private' }}
+          EXISTING_16X9_ID: ${{ inputs.existing_16x9_id }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}

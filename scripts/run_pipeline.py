@@ -66,6 +66,7 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
             caption_tracks=caption_tracks,
             default_language=meta["default_language"],
             localizations=meta["localizations"],
+            existing_video_id=None if short else (os.environ.get("EXISTING_16X9_ID", "").strip() or None),
         ))
     id_16x9, id_9x16 = ids
     return id_16x9, id_9x16

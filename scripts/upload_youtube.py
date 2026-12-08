@@ -1,11 +1,35 @@
 """Upload rendered birthday videos, custom thumbnails, and language playlists via YouTube Data API v3."""
 
 import os
+import time
+
+from googleapiclient.errors import HttpError
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 _PLAYLIST_CACHE: dict[str, str] = {}
+
+
+def _retry(call, what: str, attempts: int = 5):
+    """Retry transient YouTube errors (409 SERVICE_UNAVAILABLE right after playlist creation, 5xx)."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return call()
+        except HttpError as err:
+            if err.resp.status not in (409, 500, 502, 503, 504) or attempt == attempts:
+                raise
+            wait = 5 * attempt
+            print(f"[youtube] {what}: HTTP {err.resp.status}, retrying in {wait}s ({attempt}/{attempts})")
+            time.sleep(wait)
+
+
+def _best_effort(call, what: str) -> None:
+    """Secondary steps (playlist, captions) must not abort the run after the video is already uploaded."""
+    try:
+        _retry(call, what)
+    except HttpError as err:
+        print(f"[youtube] WARNING {what} failed: {err}")
 
 
 def get_youtube_client():
@@ -61,6 +85,7 @@ def upload_birthday_video(
     caption_tracks: list[dict] | None = None,
     default_language: str | None = None,
     localizations: dict | None = None,
+    existing_video_id: str | None = None,
 ) -> str | None:
     body = {
         "snippet": {
@@ -97,41 +122,49 @@ def upload_birthday_video(
         return None
 
     youtube = get_youtube_client()
-    media = MediaFileUpload(video_path, chunksize=8 * 1024 * 1024, resumable=True)
-    request = youtube.videos().insert(part=parts, body=body, media_body=media)
-    response = None
-    while response is None:
-        status, response = request.next_chunk()
-        if status:
-            print(f"[youtube] Upload progress: {int(status.progress() * 100)}%")
+    if existing_video_id:
+        # Finish a video uploaded by an earlier, interrupted run instead of uploading a duplicate.
+        video_id = existing_video_id
+        print(f"[youtube] Completing existing video {video_id}")
+    else:
+        media = MediaFileUpload(video_path, chunksize=8 * 1024 * 1024, resumable=True)
+        request = youtube.videos().insert(part=parts, body=body, media_body=media)
+        response = None
+        while response is None:
+            status, response = request.next_chunk()
+            if status:
+                print(f"[youtube] Upload progress: {int(status.progress() * 100)}%")
+        video_id = response["id"]
+        print(f"[youtube] Uploaded video ID: {video_id}")
 
-    video_id = response["id"]
-    print(f"[youtube] Uploaded video ID: {video_id}")
-
-    if thumb_path and os.path.exists(thumb_path):
-        youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumb_path)).execute()
-        print(f"[youtube] Thumbnail set for {video_id}")
+        if thumb_path and os.path.exists(thumb_path):
+            _best_effort(
+                lambda: youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumb_path)).execute(),
+                "thumbnail",
+            )
+            print(f"[youtube] Thumbnail step done for {video_id}")
 
     if playlist_title:
-        playlist_id = ensure_language_playlist(youtube, playlist_title, privacy_status=privacy_status)
-        youtube.playlistItems().insert(
-            part="snippet",
-            body={
-                "snippet": {
-                    "playlistId": playlist_id,
-                    "resourceId": {"kind": "youtube#video", "videoId": video_id},
-                }
-            },
-        ).execute()
-        print(f"[youtube] Added {video_id} to playlist '{playlist_title}' ({playlist_id})")
+        def add_to_playlist():
+            playlist_id = ensure_language_playlist(youtube, playlist_title, privacy_status=privacy_status)
+            youtube.playlistItems().insert(
+                part="snippet",
+                body={"snippet": {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
+            ).execute()
+            print(f"[youtube] Added {video_id} to playlist '{playlist_title}' ({playlist_id})")
+
+        _best_effort(add_to_playlist, f"playlist '{playlist_title}'")
 
     for track in caption_tracks or []:
         # captions.insert needs the youtube.force-ssl scope (requested by get_youtube_token.mjs).
-        youtube.captions().insert(
-            part="snippet",
-            body={"snippet": {"videoId": video_id, "language": track["language"], "name": track["name"], "isDraft": False}},
-            media_body=MediaFileUpload(track["path"], mimetype="application/octet-stream"),
-        ).execute()
-        print(f"[youtube] Captions '{track['language']}' added to {video_id}")
+        _best_effort(
+            lambda track=track: youtube.captions().insert(
+                part="snippet",
+                body={"snippet": {"videoId": video_id, "language": track["language"], "name": track["name"], "isDraft": False}},
+                media_body=MediaFileUpload(track["path"], mimetype="application/octet-stream"),
+            ).execute(),
+            f"captions {track['language']}",
+        )
+        print(f"[youtube] Captions step '{track['language']}' done for {video_id}")
 
     return video_id
