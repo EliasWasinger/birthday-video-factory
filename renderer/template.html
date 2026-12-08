@@ -203,7 +203,12 @@
       if (t < song_start && mode !== "sung") {
         card.innerHTML = `<p class="greeting">${esc(CONFIG.entry.greeting_spoken.replace("{NAME}", CONFIG.name))}</p>`;
       } else if (t <= lastEnd + 0.8) {
-        card.innerHTML = `<div class="lyrics">${lyrics.map((l) => {
+        // Show one stanza (4 lines) at a time so longer songs such as Las Mañanitas fit the frame.
+        const PAGE = 4;
+        let current = 0;
+        lyrics.forEach((l, i) => { if (t >= l.start) current = i; });
+        const page = Math.floor(current / PAGE);
+        card.innerHTML = `<div class="lyrics">${lyrics.slice(page * PAGE, page * PAGE + PAGE).map((l) => {
           const cls = t >= l.start && t < l.end ? "active" : t >= l.end ? "done" : "";
           const nat = cls === "active" ? `<div class="native gold">${esc(l.native)}</div>` : `<div class="native">${esc(l.native)}</div>`;
           const rom = l.romanized ? `<div class="romanized">${esc(l.romanized)}</div>` : "";

@@ -1,0 +1,70 @@
+name: Daily upload
+
+# Publishes the next generic sung videos from data/upload_queue.json at a steady pace
+# (new channels have a daily upload limit, and steady publishing helps discovery).
+on:
+  workflow_dispatch:
+    inputs:
+      languages_per_run:
+        description: "How many languages to publish (each = 16:9 video + Short)"
+        required: false
+        default: "2"
+        type: string
+      privacy:
+        description: "YouTube privacy"
+        required: false
+        default: "public"
+        type: choice
+        options: [public, unlisted, private]
+  schedule:
+    - cron: "0 15 * * *" # daily; only runs on the default branch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm fonts-noto-core fonts-noto-cjk fonts-noto-extra
+          npm ci
+          npx playwright install chromium
+          pip install -r requirements.txt
+      - name: Publish next languages from the queue
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy || 'public' }}
+          LANGUAGES_PER_RUN: ${{ inputs.languages_per_run || '2' }}
+          AUDIO_MODE: sung
+          INPUT_GENERIC: "true"
+          DRY_RUN: "false"
+          SAFE_COPYRIGHT_ONLY: "true"
+        run: python scripts/upload_queue.py
+      - name: Save queue progress
+        if: always()
+        run: |
+          git add data/upload_queue.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update upload queue [skip ci]"
+          git push
