@@ -175,3 +175,80 @@ def build_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict:
     }
     (work_dir / "timings.json").write_text(json.dumps(timings, ensure_ascii=False, indent=2), encoding="utf-8")
     return timings
+
+
+# ---------------------------------------------------------------------------
+# Sung mode: cached a cappella track from Gemini TTS (scripts/generate_songs.mjs)
+# ---------------------------------------------------------------------------
+
+SONGS_DIR = Path(__file__).resolve().parent.parent / "assets" / "songs"
+SUNG_LEAD_IN_SEC = 1.5
+SUNG_TAIL_SEC = 2.0
+
+
+def _detect_voiced_segments(audio_path: Path, noise_db: int = -35, min_silence: float = 0.35) -> list[tuple[float, float]]:
+    """Use ffmpeg silencedetect to find voiced spans (start, end) in seconds."""
+    proc = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(audio_path), "-af", f"silencedetect=noise={noise_db}dB:d={min_silence}", "-f", "null", "-"],
+        capture_output=True, text=True, check=True,
+    )
+    duration = _probe_duration(audio_path)
+    silences, start = [], None
+    for line in proc.stderr.splitlines():
+        if "silence_start:" in line:
+            start = float(line.split("silence_start:")[1].split()[0])
+        elif "silence_end:" in line and start is not None:
+            silences.append((start, float(line.split("silence_end:")[1].split()[0])))
+            start = None
+    if start is not None:
+        silences.append((start, duration))
+    voiced, cursor = [], 0.0
+    for s, e in silences:
+        if s - cursor > 0.15:
+            voiced.append((cursor, s))
+        cursor = e
+    if duration - cursor > 0.15:
+        voiced.append((cursor, duration))
+    return voiced
+
+
+def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict:
+    """Use the cached sung track for this entry/name; lyrics are timed from detected phrases."""
+    from lyrics import map_segments_to_lines, resolve_lines, song_slug
+
+    work_dir.mkdir(parents=True, exist_ok=True)
+    song = SONGS_DIR / entry["id"] / f"{song_slug(name)}.wav"
+    if not song.exists():
+        raise FileNotFoundError(
+            f"No cached sung track at {song}. Run the 'Generate sung tracks' workflow for {entry['id']} first."
+        )
+    print(f"[audio] Using cached sung track {song.relative_to(SONGS_DIR.parent.parent)}")
+
+    final_m4a = work_dir / "final_audio.m4a"
+    lead_ms = int(SUNG_LEAD_IN_SEC * 1000)
+    _run([
+        "ffmpeg", "-y", "-i", str(song),
+        "-af", f"aresample=44100,adelay={lead_ms}|{lead_ms},apad=pad_dur={SUNG_TAIL_SEC},loudnorm=I=-14:TP=-1.5:LRA=11",
+        "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(final_m4a),
+    ])
+
+    lines = resolve_lines(entry, name)
+    segments = [(s + SUNG_LEAD_IN_SEC, e + SUNG_LEAD_IN_SEC) for s, e in _detect_voiced_segments(song)]
+    weights = [max(1, len(l["native"])) for l in lines]
+    spans = map_segments_to_lines(segments, weights)
+    lyric_timings = [
+        {"native": l["native"], "romanized": l["romanized"], "translation": l["translation"], "start": s, "end": e}
+        for l, (s, e) in zip(lines, spans)
+    ]
+    song_start = lyric_timings[0]["start"] if lyric_timings else SUNG_LEAD_IN_SEC
+    timings = {
+        "total_duration": round(_probe_duration(final_m4a), 3),
+        "greeting_start": 0.0,
+        "greeting_end": 0.0,
+        "song_start": round(song_start, 3),
+        "lyrics": lyric_timings,
+        "audio_file": str(final_m4a.resolve()),
+        "mode": "sung",
+    }
+    (work_dir / "timings.json").write_text(json.dumps(timings, ensure_ascii=False, indent=2), encoding="utf-8")
+    return timings

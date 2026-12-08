@@ -130,6 +130,13 @@
       color: #6B7280;
       font-weight: 500;
     }
+    .lyric-line .translation {
+      margin-top: 2px;
+      font-size: 22px;
+      color: #9CA3AF;
+      font-style: italic;
+      font-weight: 500;
+    }
     .closing-text {
       font-size: 34px;
       color: var(--navy);
@@ -233,18 +240,19 @@
       const { greeting_end, song_start, lyrics, total_duration } = CONFIG.timings;
       const lastEnd = lyrics.length ? lyrics[lyrics.length - 1].end : total_duration;
 
-      if (t < song_start) {
+      if (t < song_start && CONFIG.timings.mode !== "sung") {
         const gText = CONFIG.entry.greeting_spoken.replace("{NAME}", CONFIG.name);
         card.innerHTML = `<p class="greeting-text">${esc(gText)}</p>`;
       } else if (t <= lastEnd + 1.0) {
         const rows = lyrics.map((line) => {
           const active = t >= line.start && t < line.end ? "active" : "";
           const rom = line.romanized ? `<div class="romanized">${esc(line.romanized)}</div>` : "";
-          return `<div class="lyric-line ${active}"><div class="native">${esc(line.native)}</div>${rom}</div>`;
+          const tr = line.translation ? `<div class="translation">${esc(line.translation)}</div>` : "";
+          return `<div class="lyric-line ${active}"><div class="native">${esc(line.native)}</div>${rom}${tr}</div>`;
         }).join("");
         card.innerHTML = `<div class="lyrics-box">${rows}</div>`;
       } else {
-        card.innerHTML = `<p class="closing-text">✨ ${esc(CONFIG.entry.song_title)} — ${esc(CONFIG.name)} ✨</p>`;
+        card.innerHTML = `<p class="closing-text">✨ ${esc(CONFIG.entry.song_title)}${CONFIG.name ? " — " + esc(CONFIG.name) : ""} ✨</p>`;
       }
     };
   </script>

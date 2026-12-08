@@ -15,22 +15,27 @@
       {
         "native": "Que los cumplas feliz,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "May you have a happy one,"
       },
       {
         "native": "Que los cumplas feliz,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "May you have a happy one,"
       },
       {
         "native": "Que los cumplas {NAME},",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "generic_native": "Que los cumplas feliz,",
+        "translation": "May you have a happy one,"
       },
       {
         "native": "Que los cumplas feliz.",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "May you have a happy one."
       }
     ],
     "youtube_title_template": "Feliz Cumpleaños {NAME} 🎂 Que los cumplas feliz (Argentina / Uruguay)",
@@ -38,7 +43,12 @@
       "que los cumplas feliz {NAME}",
       "feliz cumpleaños argentina",
       "cumpleaños {NAME}"
-    ]
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+    }
   },
   {
     "id": "es-ES",
@@ -56,22 +66,27 @@
       {
         "native": "Cumpleaños feliz,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday,"
       },
       {
         "native": "Cumpleaños feliz,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday,"
       },
       {
         "native": "Te deseamos todos,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "We all wish you,"
       },
       {
         "native": "Cumpleaños feliz, {NAME}.",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "generic_native": "Cumpleaños feliz.",
+        "translation": "Happy birthday."
       }
     ],
     "youtube_title_template": "Feliz Cumpleaños {NAME} 🎂 Canción Tradicional (España)",
@@ -79,7 +94,12 @@
       "feliz cumpleaños {NAME}",
       "cumpleaños feliz españa",
       "cancion cumpleaños"
-    ]
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+    }
   },
   {
     "id": "es-MX",
@@ -271,7 +291,8 @@
       {
         "native": "Happy birthday dear {NAME},",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "generic_native": "Happy birthday, dear friend,"
       },
       {
         "native": "Happy birthday to you!",
@@ -284,7 +305,12 @@
       "happy birthday {NAME}",
       "birthday song {NAME}",
       "happy birthday to you"
-    ]
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+    }
   },
   {
     "id": "en-GB",
@@ -999,22 +1025,28 @@
       {
         "native": "祝你生日快乐，",
         "romanized": "Zhù nǐ shēngrì kuàilè,",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "祝你生日快乐，",
         "romanized": "Zhù nǐ shēngrì kuàilè,",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "祝你生日快乐，{NAME}，",
         "romanized": "Zhù nǐ shēngrì kuàilè, {NAME},",
-        "beats": 6
+        "beats": 6,
+        "generic_native": "祝你生日快乐，",
+        "generic_romanized": "Zhù nǐ shēngrì kuàilè,",
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "祝你生日快乐！",
         "romanized": "Zhù nǐ shēngrì kuàilè!",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you!"
       }
     ],
     "youtube_title_template": "生日快乐 {NAME} 🎂 祝你生日快乐 (Happy Birthday in Chinese)",
@@ -1022,7 +1054,12 @@
       "生日快乐 {NAME}",
       "祝你生日快乐",
       "happy birthday chinese {NAME}"
-    ]
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+    }
   },
   {
     "id": "zh-HK",
@@ -1081,22 +1118,28 @@
       {
         "native": "ハッピーバースデートゥーユー",
         "romanized": "Happī bāsudē tū yū",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you"
       },
       {
         "native": "ハッピーバースデートゥーユー",
         "romanized": "Happī bāsudē tū yū",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you"
       },
       {
         "native": "ハッピーバースデー ディア {NAME}",
         "romanized": "Happī bāsudē dia {NAME}",
-        "beats": 6
+        "beats": 6,
+        "generic_native": "ハッピーバースデー ディア フレンド",
+        "generic_romanized": "Happī bāsudē dia furendo",
+        "translation": "Happy birthday, dear friend"
       },
       {
         "native": "ハッピーバースデートゥーユー",
         "romanized": "Happī bāsudē tū yū",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you"
       }
     ],
     "youtube_title_template": "{NAME} お誕生日おめでとう 🎂 Happy Birthday in Japanese",
@@ -1104,7 +1147,12 @@
       "お誕生日おめでとう {NAME}",
       "ハッピーバースデー",
       "happy birthday japanese"
-    ]
+    ],
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+    }
   },
   {
     "id": "ko-KR",

@@ -36,6 +36,19 @@ on:
         required: false
         default: true
         type: boolean
+      audio_mode:
+        description: "sung = cached Gemini sung track (run 'Generate sung tracks' first); spoken = TTS greeting + MIDI"
+        required: false
+        default: "sung"
+        type: choice
+        options:
+          - sung
+          - spoken
+      generic:
+        description: "Render the generic version (no recipient name) for language_id"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -115,6 +128,8 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           SAFE_COPYRIGHT_ONLY: ${{ inputs.safe_copyright_only }}
           TTS_PROVIDER: ${{ inputs.tts_provider }}
+          AUDIO_MODE: ${{ inputs.audio_mode }}
+          INPUT_GENERIC: ${{ inputs.generic }}
         run: python scripts/run_pipeline.py
 
       - name: Upload rendered videos and thumbnails as workflow artifacts
