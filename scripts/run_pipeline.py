@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from build_audio import build_audio_and_timings, build_sung_audio_and_timings
+from captions import write_caption_files
 from lyrics import resolve_lines
 from upload_youtube import upload_birthday_video
 
@@ -29,6 +30,7 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
         timings = build_sung_audio_and_timings(name=name, entry=entry, work_dir=work_dir)
     else:
         timings = build_audio_and_timings(name=name, entry=entry, work_dir=work_dir)
+    caption_tracks = write_caption_files(entry, timings["lyrics"], work_dir)
 
     out_16x9 = str((work_dir / "video_16x9.mp4").resolve())
     out_9x16 = str((work_dir / "video_9x16.mp4").resolve())
@@ -67,6 +69,7 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
         playlist_title=playlist_title,
         privacy_status=privacy,
         dry_run=dry_run,
+        caption_tracks=caption_tracks,
     )
     id_9x16 = upload_birthday_video(
         video_path=out_9x16,
@@ -76,6 +79,7 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
         playlist_title=f"{playlist_title} · Shorts",
         privacy_status=privacy,
         dry_run=dry_run,
+        caption_tracks=caption_tracks,
     )
     return id_16x9, id_9x16
 

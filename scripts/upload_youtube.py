@@ -53,6 +53,7 @@ def upload_birthday_video(
     playlist_title: str | None = None,
     privacy_status: str = "private",
     dry_run: bool = True,
+    caption_tracks: list[dict] | None = None,
 ) -> str | None:
     body = {
         "snippet": {
@@ -70,7 +71,8 @@ def upload_birthday_video(
     if dry_run:
         print(
             f"[youtube DRY_RUN] Would upload {video_path} | title={body['snippet']['title']} "
-            f"| playlist={playlist_title} | privacy={privacy_status}"
+            f"| playlist={playlist_title} | privacy={privacy_status} "
+            f"| captions={[t['language'] for t in caption_tracks or []]}"
         )
         return None
 
@@ -102,5 +104,14 @@ def upload_birthday_video(
             },
         ).execute()
         print(f"[youtube] Added {video_id} to playlist '{playlist_title}' ({playlist_id})")
+
+    for track in caption_tracks or []:
+        # captions.insert needs the youtube.force-ssl scope (requested by get_youtube_token.py).
+        youtube.captions().insert(
+            part="snippet",
+            body={"snippet": {"videoId": video_id, "language": track["language"], "name": track["name"], "isDraft": False}},
+            media_body=MediaFileUpload(track["path"], mimetype="application/octet-stream"),
+        ).execute()
+        print(f"[youtube] Captions '{track['language']}' added to {video_id}")
 
     return video_id
