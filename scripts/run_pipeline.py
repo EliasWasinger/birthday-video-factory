@@ -8,6 +8,7 @@ from pathlib import Path
 from build_audio import build_audio_and_timings, build_sung_audio_and_timings
 from captions import write_caption_files
 from lyrics import resolve_lines
+from metadata import build_metadata
 from upload_youtube import upload_birthday_video
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,38 +50,24 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
 
     subprocess.run(["node", "renderer/render_video.mjs", str(props_path)], cwd=ROOT, check=True)
 
-    title_base = " ".join(entry["youtube_title_template"].replace("{NAME}", name).split())
-    lyrics_block = "\n".join(line["native"] for line in resolve_lines(entry, name))
-    description = (
-        f"{' '.join(entry['greeting_spoken'].replace('{NAME}', name).split())}\n\n"
-        f"🎵 {entry['song_title']} ({entry['language']} - {entry['country']})\n"
-        f"{lyrics_block}\n\n"
-        f"#HappyBirthday #FelizCumpleaños #{entry['id'].replace('-', '')}"
-    )
-    tags = [" ".join(t.replace("{NAME}", name).split()) for t in entry.get("youtube_tags", [])]
-    playlist_title = f"Happy Birthday · {entry['language']} ({entry['country']})"
-
-    id_16x9 = upload_birthday_video(
-        video_path=out_16x9,
-        title=title_base,
-        description=description,
-        tags=tags,
-        thumb_path=out_thumb,
-        playlist_title=playlist_title,
-        privacy_status=privacy,
-        dry_run=dry_run,
-        caption_tracks=caption_tracks,
-    )
-    id_9x16 = upload_birthday_video(
-        video_path=out_9x16,
-        title=f"{title_base} #Shorts",
-        description=f"{description}\n#Shorts",
-        tags=tags + ["Shorts"],
-        playlist_title=f"{playlist_title} · Shorts",
-        privacy_status=privacy,
-        dry_run=dry_run,
-        caption_tracks=caption_tracks,
-    )
+    lines = resolve_lines(entry, name)
+    ids = []
+    for video_path, short in ((out_16x9, False), (out_9x16, True)):
+        meta = build_metadata(entry, name, lines, short=short)
+        ids.append(upload_birthday_video(
+            video_path=video_path,
+            title=meta["title"],
+            description=meta["description"],
+            tags=meta["tags"],
+            thumb_path=None if short else out_thumb,
+            playlist_title=meta["playlist_title"],
+            privacy_status=privacy,
+            dry_run=dry_run,
+            caption_tracks=caption_tracks,
+            default_language=meta["default_language"],
+            localizations=meta["localizations"],
+        ))
+    id_16x9, id_9x16 = ids
     return id_16x9, id_9x16
 
 

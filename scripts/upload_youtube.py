@@ -54,31 +54,48 @@ def upload_birthday_video(
     privacy_status: str = "private",
     dry_run: bool = True,
     caption_tracks: list[dict] | None = None,
+    default_language: str | None = None,
+    localizations: dict | None = None,
 ) -> str | None:
     body = {
         "snippet": {
             "title": title[:100],
             "description": description[:5000],
-            "tags": tags[:20],
-            "categoryId": "10",
+            "tags": tags,
+            "categoryId": "10",  # Music
         },
         "status": {
             "privacyStatus": privacy_status,
             "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True,  # AI vocals: YouTube's altered/synthetic content disclosure
+            "license": "youtube",
+            "embeddable": True,
+            "publicStatsViewable": True,
         },
     }
+    parts = "snippet,status"
+    if default_language:
+        body["snippet"]["defaultLanguage"] = default_language
+        body["snippet"]["defaultAudioLanguage"] = default_language
+        if localizations:
+            body["localizations"] = localizations
+            parts += ",localizations"
 
     if dry_run:
         print(
             f"[youtube DRY_RUN] Would upload {video_path} | title={body['snippet']['title']} "
             f"| playlist={playlist_title} | privacy={privacy_status} "
-            f"| captions={[t['language'] for t in caption_tracks or []]}"
+            f"| captions={[t['language'] for t in caption_tracks or []]} "
+            f"| lang={default_language} | localizations={list((localizations or {}).keys())} | tags={len(tags)}"
         )
+        print(f"[youtube DRY_RUN] description:
+{body['snippet']['description']}
+[youtube DRY_RUN] tags: {tags}")
         return None
 
     youtube = get_youtube_client()
     media = MediaFileUpload(video_path, chunksize=8 * 1024 * 1024, resumable=True)
-    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    request = youtube.videos().insert(part=parts, body=body, media_body=media)
     response = None
     while response is None:
         status, response = request.next_chunk()
@@ -106,7 +123,7 @@ def upload_birthday_video(
         print(f"[youtube] Added {video_id} to playlist '{playlist_title}' ({playlist_id})")
 
     for track in caption_tracks or []:
-        # captions.insert needs the youtube.force-ssl scope (requested by get_youtube_token.py).
+        # captions.insert needs the youtube.force-ssl scope (requested by get_youtube_token.mjs).
         youtube.captions().insert(
             part="snippet",
             body={"snippet": {"videoId": video_id, "language": track["language"], "name": track["name"], "isDraft": False}},

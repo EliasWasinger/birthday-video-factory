@@ -47,6 +47,18 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "es-419",
+      "language_en": "Spanish (Argentina)",
+      "lyrics_label": "Letra",
+      "intro_native": "¡Feliz cumple! «Que los cumplas feliz», la canción que cantamos en Argentina en cada cumpleaños, con la letra en pantalla. ¡Compartila con quien cumple hoy! 🎂",
+      "search_native": [
+        "que los cumplas feliz",
+        "que los cumplas feliz letra",
+        "feliz cumple canción",
+        "canción de cumpleaños argentina"
+      ]
     }
   },
   {
@@ -97,6 +109,18 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "es",
+      "language_en": "Spanish (Spain)",
+      "lyrics_label": "Letra",
+      "intro_native": "¡Feliz cumpleaños! «Cumpleaños feliz», la canción que se canta en España en cada cumpleaños, con la letra en pantalla. ¡Compártela con quien cumple años hoy! 🎂",
+      "search_native": [
+        "cumpleaños feliz",
+        "cumpleaños feliz letra",
+        "canción de cumpleaños",
+        "feliz cumpleaños canción"
+      ]
     }
   },
   {
@@ -115,22 +139,51 @@
       {
         "native": "Estas son las mañanitas",
         "romanized": "",
-        "beats": 8
+        "beats": 8,
+        "translation": "These are the morning songs"
       },
       {
         "native": "que cantaba el rey David,",
         "romanized": "",
-        "beats": 8
+        "beats": 8,
+        "translation": "that King David used to sing,"
       },
       {
         "native": "hoy por ser día de tu santo",
         "romanized": "",
-        "beats": 8
+        "beats": 8,
+        "translation": "today, because it is your special day,"
       },
       {
         "native": "te las cantamos a ti, {NAME}.",
         "romanized": "",
-        "beats": 8
+        "beats": 8,
+        "translation": "we sing them to you.",
+        "generic_native": "te las cantamos a ti."
+      },
+      {
+        "native": "Despierta, mi bien, despierta,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "Wake up, my dear, wake up,"
+      },
+      {
+        "native": "mira que ya amaneció,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "look, the day has already dawned,"
+      },
+      {
+        "native": "ya los pajarillos cantan,",
+        "romanized": "",
+        "beats": 8,
+        "translation": "the little birds are singing now,"
+      },
+      {
+        "native": "la luna ya se metió.",
+        "romanized": "",
+        "beats": 8,
+        "translation": "the moon has already set."
       }
     ],
     "youtube_title_template": "Las Mañanitas para {NAME} 🎂 Feliz Cumpleaños (México)",
@@ -138,7 +191,23 @@
       "las mañanitas {NAME}",
       "feliz cumpleaños mexico",
       "mañanitas cumpleaños"
-    ]
+    ],
+    "youtube": {
+      "hl": "es-419",
+      "language_en": "Spanish (Mexico)",
+      "lyrics_label": "Letra",
+      "intro_native": "¡Feliz cumpleaños! «Las Mañanitas», la canción tradicional con la que se celebran los cumpleaños en México, con la letra en pantalla. ¡Compártela con quien está de fiesta hoy! 🎂",
+      "search_native": [
+        "las mañanitas",
+        "las mañanitas letra",
+        "las mañanitas cumpleaños",
+        "mañanitas para cantar"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    }
   },
   {
     "id": "es-CO",
@@ -307,6 +376,18 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "en",
+      "language_en": "English",
+      "lyrics_label": "Lyrics",
+      "intro_native": "Happy Birthday to You, the classic birthday song, beautifully sung with on-screen lyrics. Share it with someone celebrating today! 🎂",
+      "search_native": [
+        "happy birthday song",
+        "happy birthday song with lyrics",
+        "birthday song",
+        "happy birthday to you lyrics"
+      ]
     }
   },
   {
@@ -1055,6 +1136,19 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "zh-CN",
+      "language_en": "Chinese (Mandarin)",
+      "romanization": "Pinyin",
+      "lyrics_label": "歌词",
+      "intro_native": "祝你生日快乐！这是中国人过生日时最常唱的生日歌，配有中文歌词和拼音。把它分享给今天过生日的人吧！🎂",
+      "search_native": [
+        "祝你生日快乐",
+        "生日快乐歌",
+        "生日歌",
+        "祝你生日快乐歌词"
+      ]
     }
   },
   {
@@ -1147,6 +1241,19 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
+    },
+    "youtube": {
+      "hl": "ja",
+      "language_en": "Japanese",
+      "romanization": "Rōmaji",
+      "lyrics_label": "歌詞",
+      "intro_native": "お誕生日おめでとう！日本の誕生日パーティーで歌われる「ハッピーバースデートゥーユー」を歌詞付きでお届けします。今日がお誕生日の大切な人にシェアしてください！🎂",
+      "search_native": [
+        "お誕生日おめでとう",
+        "誕生日の歌",
+        "ハッピーバースデー 歌",
+        "バースデーソング"
+      ]
     }
   },
   {
