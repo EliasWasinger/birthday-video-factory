@@ -49,6 +49,20 @@ on:
         required: false
         default: true
         type: boolean
+      privacy:
+        description: "YouTube privacy for new uploads"
+        required: false
+        default: "private"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+      publish_video_ids:
+        description: "Only change privacy of these already-uploaded video IDs (comma list) to the privacy input; skips rendering"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -115,8 +129,21 @@ jobs:
           npx playwright install chromium
           pip install -r requirements.txt
 
-      - name: Generate audio, render 16:9 + 9:16 videos, and upload
+      - name: Change privacy of existing videos
+        if: ${{ inputs.publish_video_ids != '' }}
         env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          VIDEO_IDS: ${{ inputs.publish_video_ids }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy }}
+        working-directory: scripts
+        run: python set_privacy.py
+
+      - name: Generate audio, render 16:9 + 9:16 videos, and upload
+        if: ${{ inputs.publish_video_ids == '' }}
+        env:
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy || 'private' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
@@ -133,6 +160,7 @@ jobs:
         run: python scripts/run_pipeline.py
 
       - name: Upload rendered videos and thumbnails as workflow artifacts
+        if: ${{ inputs.publish_video_ids == '' }}
         uses: actions/upload-artifact@v4
         with:
           name: rendered-birthday-videos

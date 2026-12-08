@@ -23,10 +23,15 @@ def ensure_language_playlist(youtube, playlist_title: str, privacy_status: str =
     if playlist_title in _PLAYLIST_CACHE:
         return _PLAYLIST_CACHE[playlist_title]
 
-    req = youtube.playlists().list(part="snippet", mine=True, maxResults=50)
+    req = youtube.playlists().list(part="snippet,status", mine=True, maxResults=50)
     resp = req.execute()
     for item in resp.get("items", []):
         if item["snippet"]["title"] == playlist_title:
+            if item["status"]["privacyStatus"] != privacy_status and privacy_status == "public":
+                youtube.playlists().update(
+                    part="snippet,status",
+                    body={"id": item["id"], "snippet": {"title": item["snippet"]["title"], "description": item["snippet"].get("description", "")}, "status": {"privacyStatus": "public"}},
+                ).execute()
             _PLAYLIST_CACHE[playlist_title] = item["id"]
             return item["id"]
 
