@@ -46,8 +46,7 @@
     ],
     "gemini_singing": {
       "enabled": true,
-      "voice": "Kore",
-      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+      "voice": "Kore"
     }
   },
   {
@@ -97,8 +96,7 @@
     ],
     "gemini_singing": {
       "enabled": true,
-      "voice": "Kore",
-      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+      "voice": "Kore"
     }
   },
   {
@@ -308,8 +306,7 @@
     ],
     "gemini_singing": {
       "enabled": true,
-      "voice": "Kore",
-      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+      "voice": "Kore"
     }
   },
   {
@@ -1057,8 +1054,7 @@
     ],
     "gemini_singing": {
       "enabled": true,
-      "voice": "Kore",
-      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+      "voice": "Kore"
     }
   },
   {
@@ -1150,8 +1146,7 @@
     ],
     "gemini_singing": {
       "enabled": true,
-      "voice": "Kore",
-      "style": "Sing (do not speak) this using the traditional Happy Birthday to You melody, in tune, slow and warm, like a cheerful solo singer at a birthday party."
+      "voice": "Kore"
     }
   },
   {

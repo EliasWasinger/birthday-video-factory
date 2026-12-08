@@ -44,10 +44,18 @@ function findAudio(node) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Each country's own traditional birthday song (e.g. Las Mañanitas, Sto lat), not always "Happy Birthday".
+function singingStyle(entry) {
+  if (entry.gemini_singing.style) return entry.gemini_singing.style;
+  const song = entry.song_title.split("(")[0].trim();
+  return `Sing (do not speak) this using the traditional melody of the birthday song "${song}" exactly as it is sung in ${entry.country}, ` +
+    `in tune and on rhythm, warm, festive and elegant, like a solo singer at a birthday celebration.`;
+}
+
 async function sing(entry, text) {
   const body = {
     model: MODEL,
-    input: [{ type: "user_input", content: [{ type: "text", text, annotations: [{ type: "speech_metadata", style: entry.gemini_singing.style }] }] }],
+    input: [{ type: "user_input", content: [{ type: "text", text, annotations: [{ type: "speech_metadata", style: singingStyle(entry) }] }] }],
     response_format: { type: "audio", mime_type: "audio/wav", sample_rate: 24000 },
     generation_config: { speech_config: [{ voice: entry.gemini_singing.voice || "Kore" }] },
   };
