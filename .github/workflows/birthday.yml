@@ -23,6 +23,14 @@ on:
         required: false
         default: true
         type: boolean
+      tts_provider:
+        description: "auto = Azure, then Gemini; silent = smoke test without voice (dry run only)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - silent
       safe_copyright_only:
         description: "Only process public_domain songs when true"
         required: false
@@ -106,6 +114,7 @@ jobs:
           INPUT_LANGUAGE_ID: ${{ inputs.language_id }}
           DRY_RUN: ${{ inputs.dry_run }}
           SAFE_COPYRIGHT_ONLY: ${{ inputs.safe_copyright_only }}
+          TTS_PROVIDER: ${{ inputs.tts_provider }}
         run: python scripts/run_pipeline.py
 
       - name: Upload rendered videos and thumbnails as workflow artifacts

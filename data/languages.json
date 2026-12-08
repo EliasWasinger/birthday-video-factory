@@ -10,7 +10,7 @@
     "azure_tts_voice": "es-AR-ElenaNeural",
     "google_tts_voice": "es-US-Neural2-A",
     "tts_rate": "-5%",
-    "greeting_spoken": "¡Muy feliz cumpleaños, {NAME}! Que los cumplas rodeado de familia, abrazos y buenos momentos.",
+    "greeting_spoken": "¡Muy feliz cumpleaños, {NAME}! Que los cumplas entre familia, abrazos y buenos momentos.",
     "lyrics_lines": [
       { "native": "Que los cumplas feliz,", "romanized": "", "beats": 6 },
       { "native": "Que los cumplas feliz,", "romanized": "", "beats": 6 },
@@ -451,7 +451,7 @@
     "azure_tts_voice": "ar-SA-ZariyahNeural",
     "google_tts_voice": "ar-XA-Wavenet-A",
     "tts_rate": "-6%",
-    "greeting_spoken": "عيد ميلاد سعيد يا {NAME}! نتمنى لك يوماً مليئاً بالفرح والسعادة.",
+    "greeting_spoken": "عيد ميلاد سعيد يا {NAME}! نتمنى يوماً مليئاً بالفرح والسعادة.",
     "lyrics_lines": [
       { "native": "عيد ميلاد سعيد،", "romanized": "Eid milad saeed,", "beats": 6 },
       { "native": "عيد ميلاد سعيد،", "romanized": "Eid milad saeed,", "beats": 6 },
@@ -472,7 +472,7 @@
     "azure_tts_voice": "ar-EG-SalmaNeural",
     "google_tts_voice": "ar-XA-Wavenet-A",
     "tts_rate": "-6%",
-    "greeting_spoken": "كل سنة وانت طيب يا {NAME}! عيد ميلاد سعيد ويوم جميل وسط أهلك وأحبابك.",
+    "greeting_spoken": "عيد ميلاد سعيد يا {NAME}! يوم جميل وسط الأهل والأحباب، وكل سنة والجميع بخير.",
     "lyrics_lines": [
       { "native": "عيد ميلاد سعيد،", "romanized": "Eid milad saeed,", "beats": 6 },
       { "native": "عيد ميلاد سعيد،", "romanized": "Eid milad saeed,", "beats": 6 },
@@ -493,7 +493,7 @@
     "azure_tts_voice": "he-IL-HilaNeural",
     "google_tts_voice": "he-IL-Wavenet-A",
     "tts_rate": "-5%",
-    "greeting_spoken": "יום הולדת שמח, {NAME}! מאחלים לך שנה של בריאות, שמחה ואור.",
+    "greeting_spoken": "יום הולדת שמח, {NAME}! שתהיה שנה של בריאות, שמחה ואור.",
     "lyrics_lines": [
       { "native": "יום הולדת שמח,", "romanized": "Yom huledet sameach,", "beats": 6 },
       { "native": "יום הולדת שמח,", "romanized": "Yom huledet sameach,", "beats": 6 },
