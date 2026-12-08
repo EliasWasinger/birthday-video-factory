@@ -5,7 +5,9 @@ import os
 import subprocess
 from pathlib import Path
 
-from build_audio import build_audio_and_timings
+from build_audio import build_audio_and_timings, build_sung_audio_and_timings
+from captions import write_caption_files
+from lyrics import resolve_lines
 from upload_youtube import upload_birthday_video
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,7 +26,11 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
         print(f"[copyright-notice] {entry['id']} ({entry['song_title']}) is marked copyright_restricted; avoid monetizing.")
 
     work_dir = ROOT / "out" / job_id
-    timings = build_audio_and_timings(name=name, entry=entry, work_dir=work_dir)
+    if os.environ.get("AUDIO_MODE", "spoken").lower() == "sung":
+        timings = build_sung_audio_and_timings(name=name, entry=entry, work_dir=work_dir)
+    else:
+        timings = build_audio_and_timings(name=name, entry=entry, work_dir=work_dir)
+    caption_tracks = write_caption_files(entry, timings["lyrics"], work_dir)
 
     out_16x9 = str((work_dir / "video_16x9.mp4").resolve())
     out_9x16 = str((work_dir / "video_9x16.mp4").resolve())
@@ -43,15 +49,15 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
 
     subprocess.run(["node", "renderer/render_video.mjs", str(props_path)], cwd=ROOT, check=True)
 
-    title_base = entry["youtube_title_template"].replace("{NAME}", name)
-    lyrics_block = "\n".join(line["native"].replace("{NAME}", name) for line in entry["lyrics_lines"])
+    title_base = " ".join(entry["youtube_title_template"].replace("{NAME}", name).split())
+    lyrics_block = "\n".join(line["native"] for line in resolve_lines(entry, name))
     description = (
-        f"{entry['greeting_spoken'].replace('{NAME}', name)}\n\n"
+        f"{' '.join(entry['greeting_spoken'].replace('{NAME}', name).split())}\n\n"
         f"🎵 {entry['song_title']} ({entry['language']} - {entry['country']})\n"
         f"{lyrics_block}\n\n"
         f"#HappyBirthday #FelizCumpleaños #{entry['id'].replace('-', '')}"
     )
-    tags = [t.replace("{NAME}", name) for t in entry.get("youtube_tags", [])]
+    tags = [" ".join(t.replace("{NAME}", name).split()) for t in entry.get("youtube_tags", [])]
     playlist_title = f"Happy Birthday · {entry['language']} ({entry['country']})"
 
     id_16x9 = upload_birthday_video(
@@ -63,6 +69,7 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
         playlist_title=playlist_title,
         privacy_status=privacy,
         dry_run=dry_run,
+        caption_tracks=caption_tracks,
     )
     id_9x16 = upload_birthday_video(
         video_path=out_9x16,
@@ -72,6 +79,7 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
         playlist_title=f"{playlist_title} · Shorts",
         privacy_status=privacy,
         dry_run=dry_run,
+        caption_tracks=caption_tracks,
     )
     return id_16x9, id_9x16
 
@@ -86,6 +94,16 @@ def main() -> None:
 
     input_name = os.environ.get("INPUT_NAME", "").strip()
     input_lang = os.environ.get("INPUT_LANGUAGE_ID", "").strip()
+
+    generic = os.environ.get("INPUT_GENERIC", "false").lower() == "true"
+    if generic and input_lang:
+        if input_lang not in catalog:
+            raise KeyError(f"Unknown language_id: {input_lang}")
+        entry = catalog[input_lang]
+        if safe_copyright_only and entry.get("copyright_status") != "public_domain":
+            raise ValueError(f"Skipped {input_lang}: copyright_status is {entry.get('copyright_status')}")
+        _process_one("", entry, f"generic-{input_lang}", dry_run, privacy)
+        return
 
     if input_name and input_lang:
         if input_lang not in catalog:

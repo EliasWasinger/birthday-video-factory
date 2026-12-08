@@ -3,248 +3,216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Birthday Video Card</title>
+  <title>Birthday Gala Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Hebrew:wght@500;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+TC:wght@500;700&family=Noto+Sans+Thai:wght@500;700&family=Noto+Serif:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@600;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Hebrew:wght@500;700&family=Noto+Sans+Thai:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #FFF9F0;
-      --navy: #1D2D44;
-      --gold: #D4AF37;
-      --coral: #E07A5F;
-      --sage: #81B29A;
+      --night-1: #141A2E;
+      --night-2: #0B0F1C;
+      --ivory: #F7F1E3;
+      --ivory-dim: rgba(247, 241, 227, 0.38);
+      --gold-1: #F6E3A1;
+      --gold-2: #D9B45A;
+      --gold-3: #A87C2A;
+      --serif: "Playfair Display", "Noto Serif", "Noto Serif SC", "Noto Serif TC", "Noto Serif JP", "Noto Serif KR", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", serif;
+      --text: "Plus Jakarta Sans", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, #FFFDF8 0%, #FFF3E0 55%, #F6E6CD 100%);
-      color: var(--navy);
-      font-family: "Plus Jakarta Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", sans-serif;
+      background: radial-gradient(ellipse at 50% 38%, #233056 0%, var(--night-1) 45%, var(--night-2) 100%);
+      color: var(--ivory);
+      font-family: var(--text);
     }
-    canvas#bg-particles {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-    .frame-border {
-      position: fixed;
-      inset: 32px;
-      border: 2px solid rgba(212, 175, 55, 0.35);
-      border-radius: 28px;
-      z-index: 1;
-      pointer-events: none;
-    }
+    canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+    /* Double gold frame with corner ornaments */
+    .frame { position: fixed; inset: 36px; z-index: 1; pointer-events: none; border: 1.5px solid rgba(217, 180, 90, 0.55); }
+    .frame::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(217, 180, 90, 0.22); }
+    .corner { position: absolute; width: 64px; height: 64px; }
+    .corner.tl { top: -14px; left: -14px; }
+    .corner.tr { top: -14px; right: -14px; transform: scaleX(-1); }
+    .corner.bl { bottom: -14px; left: -14px; transform: scaleY(-1); }
+    .corner.br { bottom: -14px; right: -14px; transform: scale(-1, -1); }
+    body.shorts .frame { inset: 26px; }
+
     .stage {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 72px 96px;
-      text-align: center;
+      position: relative; z-index: 2; width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 80px 120px; text-align: center;
     }
-    body.shorts .frame-border { inset: 24px; }
-    body.shorts .stage { padding: 260px 90px 360px 90px; }
+    body.shorts .stage { padding: 230px 80px 330px; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 26px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--navy);
-      letter-spacing: 0.04em;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 24px rgba(29, 45, 68, 0.06);
+    .eyebrow {
+      font-family: "Cormorant Garamond", var(--serif);
+      font-size: 28px; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold-2); margin-bottom: 14px;
     }
-    .cake-icon {
-      width: 112px;
-      height: 112px;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 12px 24px rgba(224, 122, 95, 0.22));
-    }
-    .recipient-title {
-      font-family: "Playfair Display", "Noto Serif", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Thai", serif;
-      font-size: 92px;
-      line-height: 1.12;
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-    body.shorts .recipient-title { font-size: 76px; }
-    .recipient-name { color: var(--coral); }
+    body.shorts .eyebrow { font-size: 30px; letter-spacing: 0.24em; }
 
-    .card {
-      margin-top: 24px;
-      padding: 36px 48px;
-      max-width: 1280px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.84);
-      border: 1.5px solid rgba(212, 175, 55, 0.42);
-      border-radius: 28px;
-      box-shadow: 0 24px 60px rgba(29, 45, 68, 0.09);
-      backdrop-filter: blur(8px);
+    .gold {
+      background: linear-gradient(100deg, var(--gold-3) 0%, var(--gold-1) 28%, var(--gold-2) 50%, var(--gold-1) 72%, var(--gold-3) 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    body.shorts .card { padding: 34px 32px; }
+    .title {
+      font-family: var(--serif); font-weight: 700;
+      font-size: 96px; line-height: 1.08; margin-bottom: 6px;
+      filter: drop-shadow(0 6px 22px rgba(217, 180, 90, 0.25));
+    }
+    body.shorts .title { font-size: 108px; }
+    .recipient { display: block; font-family: "Cormorant Garamond", var(--serif); font-style: italic; font-weight: 600; font-size: 0.72em; margin-top: 8px; }
 
-    .greeting-text {
-      font-size: 38px;
-      line-height: 1.45;
-      color: var(--navy);
-      font-weight: 600;
-    }
-    body.shorts .greeting-text { font-size: 34px; }
+    .divider { width: 360px; height: 28px; margin: 8px 0 18px; }
+    body.shorts .divider { width: 300px; }
 
-    .lyrics-box { display: flex; flex-direction: column; gap: 18px; }
-    .lyric-line {
-      transition: none;
-      opacity: 0.42;
-      transform: scale(0.97);
-    }
-    .lyric-line.active {
-      opacity: 1;
-      transform: scale(1.03);
-    }
-    .lyric-line.active .native { color: var(--coral); }
-    .lyric-line .native {
-      font-size: 46px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--navy);
-    }
-    body.shorts .lyric-line .native { font-size: 38px; }
-    .lyric-line .romanized {
-      margin-top: 4px;
-      font-size: 24px;
-      color: #6B7280;
-      font-weight: 500;
-    }
-    .closing-text {
-      font-size: 34px;
-      color: var(--navy);
-      font-weight: 600;
-    }
-    .progress-wrap {
-      margin-top: 28px;
-      width: 60%;
-      max-width: 640px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(29, 45, 68, 0.12);
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--coral));
-      border-radius: 999px;
-    }
+    .lyrics { display: flex; flex-direction: column; gap: 14px; max-width: 1400px; width: 100%; }
+    body.shorts .lyrics { gap: 34px; }
+    .line { opacity: 0.34; transform: scale(0.96); }
+    .line.active { opacity: 1; transform: scale(1.04); }
+    .line.done { opacity: 0.55; }
+    .line .native { font-family: var(--serif); font-weight: 600; font-size: 50px; line-height: 1.25; color: var(--ivory); }
+    .line.active .native { color: transparent; filter: drop-shadow(0 0 18px rgba(246, 227, 161, 0.35)); }
+    body.shorts .line .native { font-size: 62px; }
+    .line .romanized { margin-top: 4px; font-size: 24px; letter-spacing: 0.04em; color: rgba(247, 241, 227, 0.72); }
+    .line .translation { margin-top: 2px; font-family: "Cormorant Garamond", var(--serif); font-style: italic; font-size: 27px; color: var(--gold-2); }
+    body.shorts .line .romanized { font-size: 30px; }
+    body.shorts .line .translation { font-size: 32px; }
+
+    .greeting, .closing { font-family: "Cormorant Garamond", var(--serif); font-size: 44px; line-height: 1.4; color: var(--ivory); max-width: 1300px; }
+    .closing { font-style: italic; }
+
+    .progress { position: fixed; z-index: 2; left: 50%; bottom: 72px; width: 420px; height: 2px; transform: translateX(-50%); background: rgba(217, 180, 90, 0.18); }
+    .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-3), var(--gold-1)); box-shadow: 0 0 10px rgba(246, 227, 161, 0.6); }
+    body.shorts .progress { bottom: 240px; }
   </style>
 </head>
 <body>
-  <canvas id="bg-particles"></canvas>
-  <div class="frame-border"></div>
+  <canvas id="fx"></canvas>
+  <div class="frame">
+    <svg class="corner tl" viewBox="0 0 64 64" fill="none"><path d="M4 60 V18 Q4 4 18 4 H60" stroke="#D9B45A" stroke-width="1.5"/><path d="M14 60 V24 Q14 14 24 14 H60" stroke="#D9B45A" stroke-opacity=".45"/><circle cx="18" cy="18" r="3" fill="#F6E3A1"/></svg>
+    <svg class="corner tr" viewBox="0 0 64 64" fill="none"><path d="M4 60 V18 Q4 4 18 4 H60" stroke="#D9B45A" stroke-width="1.5"/><path d="M14 60 V24 Q14 14 24 14 H60" stroke="#D9B45A" stroke-opacity=".45"/><circle cx="18" cy="18" r="3" fill="#F6E3A1"/></svg>
+    <svg class="corner bl" viewBox="0 0 64 64" fill="none"><path d="M4 60 V18 Q4 4 18 4 H60" stroke="#D9B45A" stroke-width="1.5"/><path d="M14 60 V24 Q14 14 24 14 H60" stroke="#D9B45A" stroke-opacity=".45"/><circle cx="18" cy="18" r="3" fill="#F6E3A1"/></svg>
+    <svg class="corner br" viewBox="0 0 64 64" fill="none"><path d="M4 60 V18 Q4 4 18 4 H60" stroke="#D9B45A" stroke-width="1.5"/><path d="M14 60 V24 Q14 14 24 14 H60" stroke="#D9B45A" stroke-opacity=".45"/><circle cx="18" cy="18" r="3" fill="#F6E3A1"/></svg>
+  </div>
+
   <main class="stage" id="stage">
-    <div class="badge" id="badge"></div>
-    <svg class="cake-icon" id="cake" viewBox="0 0 120 120" fill="none">
-      <rect x="24" y="64" width="72" height="34" rx="10" fill="#FFF9F0" stroke="#D4AF37" stroke-width="3"/>
-      <path d="M24 72 C36 82, 48 62, 60 72 C72 82, 84 62, 96 72" stroke="#E07A5F" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <rect x="34" y="44" width="52" height="22" rx="8" fill="#FDE8D7" stroke="#D4AF37" stroke-width="2.5"/>
-      <rect x="57" y="24" width="6" height="20" rx="3" fill="#81B29A"/>
-      <path id="flame" d="M60 8 C66 15, 66 22, 60 23 C54 22, 54 15, 60 8 Z" fill="#D4AF37"/>
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 class="title gold" id="title"></h1>
+    <svg class="divider" viewBox="0 0 360 28" fill="none" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#A87C2A" stop-opacity="0"/><stop offset=".5" stop-color="#F6E3A1"/><stop offset="1" stop-color="#A87C2A" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 14 H150 M210 14 H360" stroke="url(#g)" stroke-width="1.5"/>
+      <path d="M180 3 L188 14 L180 25 L172 14 Z" fill="#D9B45A"/>
+      <circle cx="160" cy="14" r="2.5" fill="#F6E3A1"/><circle cx="200" cy="14" r="2.5" fill="#F6E3A1"/>
     </svg>
-    <h1 class="recipient-title" id="title"></h1>
-    <section class="card" id="card"></section>
-    <div class="progress-wrap"><div class="progress-fill" id="progress"></div></div>
+    <section id="card"></section>
   </main>
+  <div class="progress"><div id="progress"></div></div>
 
   <script>
     let CONFIG = null;
-    const esc = (s) => String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-    const particles = Array.from({ length: 42 }, (_, i) => ({
-      x: ((i * 197) % 1000) / 1000,
-      y: ((i * 353) % 1000) / 1000,
-      r: 4 + (i % 7) * 2.4,
-      speed: 0.025 + (i % 5) * 0.01,
-      phase: i * 0.7,
-      color: i % 3 === 0 ? "rgba(212,175,55,0.28)" : i % 3 === 1 ? "rgba(224,122,95,0.20)" : "rgba(129,178,154,0.22)"
-    }));
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    // Deterministic pseudo-random so every frame render is reproducible.
+    const rand = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+    const BOKEH = Array.from({ length: 26 }, (_, i) => ({ x: rand(i, 1), y: rand(i, 2), r: 30 + rand(i, 3) * 90, a: 0.04 + rand(i, 4) * 0.07, s: 0.004 + rand(i, 5) * 0.01, p: rand(i, 6) * 6.28 }));
+    const SPARKS = Array.from({ length: 90 }, (_, i) => ({ x: rand(i, 7), y: rand(i, 8), r: 0.8 + rand(i, 9) * 2.2, tw: 1.5 + rand(i, 10) * 3, p: rand(i, 11) * 6.28, s: 0.006 + rand(i, 12) * 0.018 }));
+    const RIBBONS = Array.from({ length: 46 }, (_, i) => ({ x: rand(i, 13), d: rand(i, 14) * 1.6, w: 6 + rand(i, 15) * 8, h: 14 + rand(i, 16) * 14, spin: 2 + rand(i, 17) * 4, sway: rand(i, 18) * 6.28, v: 0.16 + rand(i, 19) * 0.12, shade: rand(i, 20) }));
+
+    function drawStar(ctx, x, y, r, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "#F6E3A1";
+      ctx.beginPath();
+      ctx.moveTo(x, y - r * 3); ctx.quadraticCurveTo(x, y, x + r * 3, y);
+      ctx.quadraticCurveTo(x, y, x, y + r * 3); ctx.quadraticCurveTo(x, y, x - r * 3, y);
+      ctx.quadraticCurveTo(x, y, x, y - r * 3); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFx(t) {
+      const c = document.getElementById("fx");
+      if (c.width !== innerWidth || c.height !== innerHeight) { c.width = innerWidth; c.height = innerHeight; }
+      const ctx = c.getContext("2d"), W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Soft golden bokeh drifting upwards
+      for (const b of BOKEH) {
+        const x = (b.x + Math.sin(t * 0.25 + b.p) * 0.015) * W;
+        const y = ((b.y - t * b.s + 5) % 1) * H;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+        g.addColorStop(0, `rgba(246,227,161,${b.a})`); g.addColorStop(1, "rgba(246,227,161,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, b.r, 0, Math.PI * 2); ctx.fill();
+      }
+      // Twinkling sparkles
+      for (const s of SPARKS) {
+        const x = s.x * W, y = ((s.y - t * s.s + 5) % 1) * H;
+        const a = 0.25 + 0.75 * Math.max(0, Math.sin(t * s.tw + s.p));
+        if (s.r > 2.2) drawStar(ctx, x, y, s.r * 0.9, a * 0.9);
+        else { ctx.globalAlpha = a * 0.8; ctx.fillStyle = "#F6E3A1"; ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+      }
+      // A single elegant shower of gold ribbons when the song starts
+      const start = CONFIG.timings.song_start || 0;
+      const since = t - start + 0.4;
+      if (since > 0 && since < 9) {
+        for (const r of RIBBONS) {
+          const tt = since - r.d; if (tt <= 0) continue;
+          const y = -40 + tt * r.v * H;
+          if (y > H + 40) continue;
+          const x = r.x * W + Math.sin(tt * 1.6 + r.sway) * 40;
+          const fade = Math.min(1, (9 - since) / 2);
+          ctx.save(); ctx.translate(x, y); ctx.rotate(tt * r.spin);
+          ctx.scale(Math.cos(tt * r.spin * 1.3), 1);
+          ctx.globalAlpha = 0.85 * fade;
+          const shade = r.shade > 0.66 ? "#F6E3A1" : r.shade > 0.33 ? "#D9B45A" : "#A87C2A";
+          ctx.fillStyle = shade; ctx.fillRect(-r.w / 2, -r.h / 2, r.w, r.h);
+          ctx.restore();
+        }
+      }
+    }
 
     window.initScene = (cfg) => {
       CONFIG = cfg;
       if (cfg.mode === "9x16") document.body.classList.add("shorts");
-      const stage = document.getElementById("stage");
-      stage.setAttribute("dir", cfg.entry.rtl ? "rtl" : "ltr");
-      document.getElementById("badge").textContent = `${cfg.entry.language} · ${cfg.entry.country}`;
-      document.getElementById("title").innerHTML = `${esc(cfg.entry.song_title.split("(")[0].trim())}<br><span class="recipient-name">${esc(cfg.name)}</span>`;
+      document.getElementById("stage").setAttribute("dir", cfg.entry.rtl ? "rtl" : "ltr");
+      document.getElementById("eyebrow").textContent = `${cfg.entry.language} · ${cfg.entry.country}`;
+      const song = esc(cfg.entry.song_title.split("(")[0].trim());
+      document.getElementById("title").innerHTML = song + (cfg.name ? `<span class="recipient">${esc(cfg.name)}</span>` : "");
       window.renderAtTime(cfg.previewTime ?? 0);
     };
 
     window.renderAtTime = (t) => {
       if (!CONFIG) return;
-      const canvas = document.getElementById("bg-particles");
-      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawFx(t);
+      const { song_start, lyrics, total_duration, mode } = CONFIG.timings;
 
-      for (const p of particles) {
-        const px = (p.x + Math.sin(t * 0.6 + p.phase) * 0.02) * canvas.width;
-        const py = ((p.y - t * p.speed + 10) % 1) * canvas.height;
-        ctx.beginPath();
-        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-      }
-
-      // Gentle candle flame flicker
-      const flame = document.getElementById("flame");
-      const scale = 1 + Math.sin(t * 9) * 0.06;
-      flame.setAttribute("transform", `translate(60 22) scale(${scale}) translate(-60 -22)`);
-
-      // Intro spring reveal
       const title = document.getElementById("title");
-      const introProgress = Math.min(1, t / 1.2);
-      title.style.opacity = String(introProgress);
-      title.style.transform = `translateY(${(1 - introProgress) * 24}px)`;
+      const intro = Math.min(1, t / 1.4), ease = 1 - Math.pow(1 - intro, 3);
+      title.style.opacity = String(ease);
+      title.style.transform = `translateY(${(1 - ease) * 26}px)`;
+      title.style.backgroundPosition = `${(t * 18) % 220}% 0`; // slow gold shimmer
 
-      // Progress bar
-      const pct = Math.min(100, Math.max(0, (t / CONFIG.timings.total_duration) * 100));
-      document.getElementById("progress").style.width = `${pct.toFixed(2)}%`;
+      document.getElementById("progress").style.width = `${Math.min(100, (t / total_duration) * 100).toFixed(2)}%`;
 
       const card = document.getElementById("card");
-      const { greeting_end, song_start, lyrics, total_duration } = CONFIG.timings;
       const lastEnd = lyrics.length ? lyrics[lyrics.length - 1].end : total_duration;
-
-      if (t < song_start) {
-        const gText = CONFIG.entry.greeting_spoken.replace("{NAME}", CONFIG.name);
-        card.innerHTML = `<p class="greeting-text">${esc(gText)}</p>`;
-      } else if (t <= lastEnd + 1.0) {
-        const rows = lyrics.map((line) => {
-          const active = t >= line.start && t < line.end ? "active" : "";
-          const rom = line.romanized ? `<div class="romanized">${esc(line.romanized)}</div>` : "";
-          return `<div class="lyric-line ${active}"><div class="native">${esc(line.native)}</div>${rom}</div>`;
-        }).join("");
-        card.innerHTML = `<div class="lyrics-box">${rows}</div>`;
+      if (t < song_start && mode !== "sung") {
+        card.innerHTML = `<p class="greeting">${esc(CONFIG.entry.greeting_spoken.replace("{NAME}", CONFIG.name))}</p>`;
+      } else if (t <= lastEnd + 0.8) {
+        card.innerHTML = `<div class="lyrics">${lyrics.map((l) => {
+          const cls = t >= l.start && t < l.end ? "active" : t >= l.end ? "done" : "";
+          const nat = cls === "active" ? `<div class="native gold">${esc(l.native)}</div>` : `<div class="native">${esc(l.native)}</div>`;
+          const rom = l.romanized ? `<div class="romanized">${esc(l.romanized)}</div>` : "";
+          const tr = l.translation ? `<div class="translation">${esc(l.translation)}</div>` : "";
+          return `<div class="line ${cls}">${nat}${rom}${tr}</div>`;
+        }).join("")}</div>`;
       } else {
-        card.innerHTML = `<p class="closing-text">✨ ${esc(CONFIG.entry.song_title)} — ${esc(CONFIG.name)} ✨</p>`;
+        const who = CONFIG.name ? `, ${esc(CONFIG.name)}` : "";
+        card.innerHTML = `<p class="closing gold">✦ ${esc(CONFIG.entry.song_title.split("(")[0].trim())}${who} ✦</p>`;
       }
     };
   </script>
