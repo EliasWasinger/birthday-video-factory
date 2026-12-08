@@ -19,6 +19,22 @@ const STYLES = {
 };
 const VOICES = ["Kore", "Puck"];
 
+// Find base64 audio anywhere in the response (REST puts it under steps[]).
+function findAudio(node) {
+  if (!node || typeof node !== "object") return null;
+  if (typeof node.data === "string" && (node.type === "audio" || /audio/.test(node.mime_type || node.mimeType || ""))) return node.data;
+  for (const v of Object.values(node)) { const f = findAudio(v); if (f) return f; }
+  return null;
+}
+async function call(body) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const res = await call(body);
+    if (res.status === 429 || res.status === 503) { console.log(`[retry] HTTP ${res.status}, attempt ${attempt}`); await new Promise((r) => setTimeout(r, 30000 * attempt)); continue; }
+    return res;
+  }
+  throw new Error("gave up after retries");
+}
+
 const results = [];
 for (const [lang, text] of Object.entries(SONGS)) {
   for (const [sid, style] of Object.entries(STYLES)) {
@@ -42,12 +58,13 @@ for (const [lang, text] of Object.entries(SONGS)) {
       continue;
     }
     const json = await res.json();
-    const data = json.output_audio?.data ?? json.outputAudio?.data;
+    const data = json.output_audio?.data ?? findAudio(json.steps) ?? findAudio(json);
+    if (!data) fs.writeFileSync(`${OUT}/${name}.debug.json`, JSON.stringify(json, null, 2).slice(0, 4000));
     if (!data) { console.log(`[fail] ${name}: no audio in response keys=${Object.keys(json)}`); results.push({ name, ok: false }); continue; }
     fs.writeFileSync(`${OUT}/${name}`, Buffer.from(data, "base64"));
     console.log(`[ok] ${name}`);
     results.push({ name, ok: true });
-    await new Promise((r) => setTimeout(r, 7000)); // stay well under free-tier rate limits
+    await new Promise((r) => setTimeout(r, 22000)); // free tier: 3 requests per minute
   }
 }
 fs.writeFileSync(`${OUT}/results.json`, JSON.stringify({ model: MODEL, results }, null, 2));
