@@ -36,7 +36,9 @@ async function call(body) {
 }
 
 const results = [];
+const ONLY = (process.env.LANGS || "").split(",").map((x) => x.trim()).filter(Boolean);
 for (const [lang, text] of Object.entries(SONGS)) {
+  if (ONLY.length && !ONLY.includes(lang)) continue;
   for (const [sid, style] of Object.entries(STYLES)) {
     const voice = sid === "a" ? VOICES[0] : VOICES[1];
     const body = {
