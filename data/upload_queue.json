@@ -1,4 +1,8 @@
 {
+  "settings": {
+    "generic_per_run": 3,
+    "named_per_run": 2
+  },
   "pending": [
     "en-US",
     "fr-FR",
@@ -27,5 +31,28 @@
     "es-MX",
     "ja-JP",
     "es-ES"
-  ]
+  ],
+  "named_uploaded": [],
+  "videos": {
+    "zh-CN": {
+      "16x9": "pfHJ4UDT8Xo",
+      "9x16": "LONPq7YNEbE"
+    },
+    "es-AR": {
+      "16x9": "aYqMjnZr36c",
+      "9x16": "k-bpmUS2zIA"
+    },
+    "es-MX": {
+      "16x9": "ub8OUpUUx84",
+      "9x16": "63lFTlgO9HM"
+    },
+    "ja-JP": {
+      "16x9": "e9wcaXVosJM",
+      "9x16": "Q3GVH-gpL74"
+    },
+    "es-ES": {
+      "16x9": "Khf8M0VvFLo",
+      "9x16": "Wxue2jTVkeg"
+    }
+  }
 }

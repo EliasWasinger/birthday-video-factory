@@ -61,3 +61,28 @@ class MetadataTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NamedVersionsTest(unittest.TestCase):
+    def test_every_singing_language_has_six_popular_names(self):
+        for lang, entry in CATALOG.items():
+            if entry.get("gemini_singing", {}).get("enabled"):
+                names = entry.get("popular_names", [])
+                self.assertEqual(len(names), 6, lang)
+                self.assertEqual({n["gender"] for n in names}, {"f", "m"}, lang)
+
+    def test_gendered_lines_and_romanized_name(self):
+        el = resolve_lines(CATALOG["el-GR"], "Μαρία")
+        self.assertIn("Μαρία", el[0]["native"])
+        self.assertIn("María", el[0]["romanized"])
+        self.assertTrue(el[1]["native"].startswith("μεγάλη"))
+        self.assertTrue(resolve_lines(CATALOG["el-GR"], "Γιώργο")[1]["native"].startswith("μεγάλος"))
+        self.assertIn("chère Charlotte", resolve_lines(CATALOG["fr-CA"], "Charlotte")[2]["native"])
+
+    def test_named_metadata_uses_romanized_name(self):
+        m = meta("ja-JP", "さくら")
+        self.assertTrue(m["title"].startswith("Happy Birthday Sakura · "))
+        self.assertIn("さくら", m["title"])
+        self.assertIn("happy birthday sakura", [t.lower() for t in m["tags"]])
+        d = meta("es-AR", "Sofía")["description"]
+        self.assertTrue(d.startswith("🎂 Que los cumplas Sofía"))

@@ -3,6 +3,8 @@ search-friendly titles and tags, and localization settings."""
 
 from __future__ import annotations
 
+from lyrics import name_info
+
 TITLE_MAX = 100
 TAGS_MAX_CHARS = 450  # YouTube allows 500 characters in total; keep headroom for separators.
 DIVIDER = "━━━━━━━━━━━━━━━━━━━━"
@@ -39,10 +41,12 @@ def build_title(entry: dict, name: str, short: bool) -> str:
     is_english = entry.get("youtube", {}).get("hl", "").startswith("en")
 
     if name:
-        who = f"Happy Birthday {name}"
+        info = name_info(entry, name)
+        who = f"Happy Birthday {info['romanized']}"
+        native_song = song if info["native"] == info["romanized"] else f"{song} {info['native']}"
         if short:
-            return _fit(f"{who} 🎂 {song} #Shorts", f"{who} 🎂 #Shorts")
-        lead = who if is_english else f"{who} · {song}"
+            return _fit(f"{who} 🎂 {native_song} #Shorts", f"{who} 🎂 #Shorts")
+        lead = who if is_english else f"{who} · {native_song}"
         return _fit(f"{lead} 🎂 Sung Birthday Song in {lang}", f"{lead} 🎂 {_language_short(entry)}")
 
     if is_english:
@@ -77,12 +81,16 @@ def build_description(entry: dict, name: str, lines: list[dict], short: bool) ->
     native_lyrics = "\n".join(line["native"] for line in lines)
 
     parts: list[str] = []
+    if name:
+        # Lead with the sung line that carries the name, e.g. "¡Que los cumplas Sofía!".
+        named = [l["native"] for l, tpl in zip(lines, entry["lyrics_lines"]) if "{NAME}" in tpl["native"]]
+        parts.append(f"🎂 {named[0].rstrip(',，、')}" if named else f"🎂 {name}")
     intro_native = yt.get("intro_native") or " ".join(entry["greeting_spoken"].replace("{NAME}", name).split())
     parts.append(intro_native)
     parts.append(f"🎵 {song} · {entry['country']}\n{yt.get('lyrics_label', 'Lyrics')}:\n{native_lyrics}")
 
     if not is_english:
-        who = f" for {name}" if name else ""
+        who = f" for {name_info(entry, name)['romanized']}" if name else ""
         english = [
             f"{DIVIDER}\n🇬🇧 English",
             f"Happy Birthday in {lang}{who}: “{song}” is the birthday song people really sing at birthday "
@@ -111,7 +119,10 @@ def build_tags(entry: dict, name: str, short: bool) -> list[str]:
     country = entry["country"]
     candidates: list[str] = []
     if name:
-        candidates += [f"happy birthday {name}", f"happy birthday {name} song", f"{song} {name}"]
+        info = name_info(entry, name)
+        candidates += [f"happy birthday {info['romanized']}", f"happy birthday {info['romanized']} song", f"{song} {info['native']}"]
+        if info["native"] != info["romanized"]:
+            candidates.append(info["native"])
     candidates += [song]
     candidates += yt.get("search_native", [])
     candidates += [" ".join(t.replace("{NAME}", name).split()) for t in entry.get("youtube_tags", []) if name or "{NAME}" not in t]
@@ -147,7 +158,7 @@ def build_localizations(entry: dict, name: str, lines: list[dict], short: bool) 
     if not yt.get("hl") or yt["hl"].startswith("en"):
         return {}
     lang = _language_short(entry)
-    who = f" {name}" if name else ""
+    who = f" {name_info(entry, name)['romanized']}" if name else ""
     title = f"Happy Birthday{who} in {lang} 🎂 {song_native_title(entry)}" + (" #Shorts" if short else "")
     description = build_description(entry, name, lines, short).split(f"{DIVIDER}\n🇬🇧 English\n\n", 1)[-1]
     return {"en": {"title": title[:TITLE_MAX], "description": description}}

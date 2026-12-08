@@ -1,15 +1,11 @@
 name: Daily upload
 
-# Publishes the next generic sung videos from data/upload_queue.json at a steady pace
-# (new channels have a daily upload limit, and steady publishing helps discovery).
+# Publishes from data/upload_queue.json at a steady pace: countries first, then popular-name
+# versions (pace in its "settings"). Steady publishing respects the channel's daily upload limit,
+# the YouTube API quota and the inauthentic-content policy. Runs after the 09:15 UTC song generation.
 on:
   workflow_dispatch:
     inputs:
-      languages_per_run:
-        description: "How many languages to publish (each = 16:9 video + Short)"
-        required: false
-        default: "2"
-        type: string
       privacy:
         description: "YouTube privacy"
         required: false
@@ -53,18 +49,17 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy || 'public' }}
-          LANGUAGES_PER_RUN: ${{ inputs.languages_per_run || '2' }}
           AUDIO_MODE: sung
-          INPUT_GENERIC: "true"
           DRY_RUN: "false"
           SAFE_COPYRIGHT_ONLY: "true"
         run: python scripts/upload_queue.py
       - name: Save queue progress
         if: always()
         run: |
-          git add data/upload_queue.json
+          git pull --rebase --autostash || true
+          git add data/upload_queue.json docs/STATUS.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: update upload queue [skip ci]"
+          git commit -m "chore: update upload queue and status [skip ci]"
           git push
