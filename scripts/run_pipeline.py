@@ -69,6 +69,7 @@ def _process_one(name: str, entry: dict, job_id: str, dry_run: bool, privacy: st
             existing_video_id=None if short else (os.environ.get("EXISTING_16X9_ID", "").strip() or None),
         ))
     id_16x9, id_9x16 = ids
+    (work_dir / "youtube_ids.json").write_text(json.dumps({"16x9": id_16x9, "9x16": id_9x16}), encoding="utf-8")
     return id_16x9, id_9x16
 
 

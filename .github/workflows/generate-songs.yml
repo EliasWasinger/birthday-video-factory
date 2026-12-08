@@ -41,12 +41,14 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Install FFmpeg (Opus encoding)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Generate missing sung tracks
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -55,9 +57,16 @@ jobs:
           SONG_NAMES: ${{ inputs.song_names }}
           MAX_REQUESTS: ${{ inputs.max_requests || '10' }}
         run: node scripts/generate_songs.mjs
+      - name: Use the lite model's separate free quota for what is still missing
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: gemini-3.8-flash-lite-tts
+          MAX_REQUESTS: "10"
+        run: node scripts/generate_songs.mjs
       - name: Commit new tracks
         run: |
-          git add assets/songs
+          git add -A assets/songs
           if git diff --cached --quiet; then echo "No new tracks."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

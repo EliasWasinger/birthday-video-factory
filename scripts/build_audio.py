@@ -217,7 +217,8 @@ def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict
     from lyrics import map_segments_to_lines, resolve_lines, song_slug
 
     work_dir.mkdir(parents=True, exist_ok=True)
-    song = SONGS_DIR / entry["id"] / f"{song_slug(name)}.wav"
+    base = SONGS_DIR / entry["id"] / song_slug(name)
+    song = next((base.with_suffix(ext) for ext in (".opus", ".wav") if base.with_suffix(ext).exists()), base.with_suffix(".opus"))
     if not song.exists():
         raise FileNotFoundError(
             f"No cached sung track at {song}. Run the 'Generate sung tracks' workflow for {entry['id']} first."

@@ -59,7 +59,39 @@
         "feliz cumple canción",
         "canción de cumpleaños argentina"
       ]
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Sofía",
+        "romanized": "Sofía",
+        "gender": "f"
+      },
+      {
+        "native": "Mateo",
+        "romanized": "Mateo",
+        "gender": "m"
+      },
+      {
+        "native": "Emma",
+        "romanized": "Emma",
+        "gender": "f"
+      },
+      {
+        "native": "Benjamín",
+        "romanized": "Benjamín",
+        "gender": "m"
+      },
+      {
+        "native": "Isabella",
+        "romanized": "Isabella",
+        "gender": "f"
+      },
+      {
+        "native": "Felipe",
+        "romanized": "Felipe",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "es-ES",
@@ -121,7 +153,39 @@
         "canción de cumpleaños",
         "feliz cumpleaños canción"
       ]
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Lucía",
+        "romanized": "Lucía",
+        "gender": "f"
+      },
+      {
+        "native": "Hugo",
+        "romanized": "Hugo",
+        "gender": "m"
+      },
+      {
+        "native": "Sofía",
+        "romanized": "Sofía",
+        "gender": "f"
+      },
+      {
+        "native": "Martín",
+        "romanized": "Martín",
+        "gender": "m"
+      },
+      {
+        "native": "Martina",
+        "romanized": "Martina",
+        "gender": "f"
+      },
+      {
+        "native": "Lucas",
+        "romanized": "Lucas",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "es-MX",
@@ -207,7 +271,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Sofía",
+        "romanized": "Sofía",
+        "gender": "f"
+      },
+      {
+        "native": "Santiago",
+        "romanized": "Santiago",
+        "gender": "m"
+      },
+      {
+        "native": "Valentina",
+        "romanized": "Valentina",
+        "gender": "f"
+      },
+      {
+        "native": "Mateo",
+        "romanized": "Mateo",
+        "gender": "m"
+      },
+      {
+        "native": "Regina",
+        "romanized": "Regina",
+        "gender": "f"
+      },
+      {
+        "native": "Sebastián",
+        "romanized": "Sebastián",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "es-CO",
@@ -269,7 +365,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Salomé",
+        "romanized": "Salomé",
+        "gender": "f"
+      },
+      {
+        "native": "Samuel",
+        "romanized": "Samuel",
+        "gender": "m"
+      },
+      {
+        "native": "Isabella",
+        "romanized": "Isabella",
+        "gender": "f"
+      },
+      {
+        "native": "Matías",
+        "romanized": "Matías",
+        "gender": "m"
+      },
+      {
+        "native": "Valentina",
+        "romanized": "Valentina",
+        "gender": "f"
+      },
+      {
+        "native": "Jerónimo",
+        "romanized": "Jerónimo",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "es-CL",
@@ -409,7 +537,39 @@
         "birthday song",
         "happy birthday to you lyrics"
       ]
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Emma",
+        "romanized": "Emma",
+        "gender": "f"
+      },
+      {
+        "native": "Liam",
+        "romanized": "Liam",
+        "gender": "m"
+      },
+      {
+        "native": "Olivia",
+        "romanized": "Olivia",
+        "gender": "f"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m"
+      },
+      {
+        "native": "Ava",
+        "romanized": "Ava",
+        "gender": "f"
+      },
+      {
+        "native": "James",
+        "romanized": "James",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "en-GB",
@@ -594,7 +754,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Louise",
+        "romanized": "Louise",
+        "gender": "f"
+      },
+      {
+        "native": "Gabriel",
+        "romanized": "Gabriel",
+        "gender": "m"
+      },
+      {
+        "native": "Jade",
+        "romanized": "Jade",
+        "gender": "f"
+      },
+      {
+        "native": "Léo",
+        "romanized": "Léo",
+        "gender": "m"
+      },
+      {
+        "native": "Ambre",
+        "romanized": "Ambre",
+        "gender": "f"
+      },
+      {
+        "native": "Raphaël",
+        "romanized": "Raphaël",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "fr-CA",
@@ -626,7 +818,8 @@
         "romanized": "",
         "beats": 6,
         "translation": "Happy birthday, dear friend,",
-        "generic_native": "Bonne fête à toi,"
+        "generic_native": "Bonne fête à toi,",
+        "native_female": "Bonne fête chère {NAME},"
       },
       {
         "native": "Bonne fête à toi !",
@@ -656,7 +849,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Charlotte",
+        "romanized": "Charlotte",
+        "gender": "f"
+      },
+      {
+        "native": "William",
+        "romanized": "William",
+        "gender": "m"
+      },
+      {
+        "native": "Florence",
+        "romanized": "Florence",
+        "gender": "f"
+      },
+      {
+        "native": "Thomas",
+        "romanized": "Thomas",
+        "gender": "m"
+      },
+      {
+        "native": "Alice",
+        "romanized": "Alice",
+        "gender": "f"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "de-DE",
@@ -718,7 +943,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Emilia",
+        "romanized": "Emilia",
+        "gender": "f"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m"
+      },
+      {
+        "native": "Sophia",
+        "romanized": "Sophia",
+        "gender": "f"
+      },
+      {
+        "native": "Matteo",
+        "romanized": "Matteo",
+        "gender": "m"
+      },
+      {
+        "native": "Mia",
+        "romanized": "Mia",
+        "gender": "f"
+      },
+      {
+        "native": "Leon",
+        "romanized": "Leon",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "it-IT",
@@ -780,7 +1037,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Sofia",
+        "romanized": "Sofia",
+        "gender": "f"
+      },
+      {
+        "native": "Leonardo",
+        "romanized": "Leonardo",
+        "gender": "m"
+      },
+      {
+        "native": "Aurora",
+        "romanized": "Aurora",
+        "gender": "f"
+      },
+      {
+        "native": "Francesco",
+        "romanized": "Francesco",
+        "gender": "m"
+      },
+      {
+        "native": "Giulia",
+        "romanized": "Giulia",
+        "gender": "f"
+      },
+      {
+        "native": "Tommaso",
+        "romanized": "Tommaso",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "nl-NL",
@@ -860,7 +1149,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Emma",
+        "romanized": "Emma",
+        "gender": "f"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m"
+      },
+      {
+        "native": "Julia",
+        "romanized": "Julia",
+        "gender": "f"
+      },
+      {
+        "native": "Luca",
+        "romanized": "Luca",
+        "gender": "m"
+      },
+      {
+        "native": "Mila",
+        "romanized": "Mila",
+        "gender": "f"
+      },
+      {
+        "native": "Liam",
+        "romanized": "Liam",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "sv-SE",
@@ -934,7 +1255,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Alice",
+        "romanized": "Alice",
+        "gender": "f"
+      },
+      {
+        "native": "Hugo",
+        "romanized": "Hugo",
+        "gender": "m"
+      },
+      {
+        "native": "Olivia",
+        "romanized": "Olivia",
+        "gender": "f"
+      },
+      {
+        "native": "William",
+        "romanized": "William",
+        "gender": "m"
+      },
+      {
+        "native": "Astrid",
+        "romanized": "Astrid",
+        "gender": "f"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "pl-PL",
@@ -1014,7 +1367,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Zofia",
+        "romanized": "Zofia",
+        "gender": "f"
+      },
+      {
+        "native": "Antoni",
+        "romanized": "Antoni",
+        "gender": "m"
+      },
+      {
+        "native": "Zuzanna",
+        "romanized": "Zuzanna",
+        "gender": "f"
+      },
+      {
+        "native": "Jan",
+        "romanized": "Jan",
+        "gender": "m"
+      },
+      {
+        "native": "Hanna",
+        "romanized": "Hanna",
+        "gender": "f"
+      },
+      {
+        "native": "Aleksander",
+        "romanized": "Aleksander",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "ru-RU",
@@ -1078,7 +1463,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Анна",
+        "romanized": "Anna",
+        "gender": "f"
+      },
+      {
+        "native": "Александр",
+        "romanized": "Aleksandr",
+        "gender": "m"
+      },
+      {
+        "native": "София",
+        "romanized": "Sofiya",
+        "gender": "f"
+      },
+      {
+        "native": "Михаил",
+        "romanized": "Mikhail",
+        "gender": "m"
+      },
+      {
+        "native": "Мария",
+        "romanized": "Mariya",
+        "gender": "f"
+      },
+      {
+        "native": "Максим",
+        "romanized": "Maksim",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "uk-UA",
@@ -1143,7 +1560,39 @@
       "enabled": true,
       "voice": "Kore",
       "style": "Sing (do not speak) the traditional Ukrainian chant \"Mnohaya lita\" (Многая літа) as it is sung at Ukrainian celebrations and birthdays, solemn yet joyful, in tune and on rhythm, warm, festive and elegant, like a solo singer."
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Софіє",
+        "romanized": "Sofiie",
+        "gender": "f"
+      },
+      {
+        "native": "Олександре",
+        "romanized": "Oleksandre",
+        "gender": "m"
+      },
+      {
+        "native": "Анно",
+        "romanized": "Anno",
+        "gender": "f"
+      },
+      {
+        "native": "Максиме",
+        "romanized": "Maksyme",
+        "gender": "m"
+      },
+      {
+        "native": "Маріє",
+        "romanized": "Mariie",
+        "gender": "f"
+      },
+      {
+        "native": "Артеме",
+        "romanized": "Arteme",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "el-GR",
@@ -1170,7 +1619,9 @@
         "native": "μεγάλος να γίνεις με άσπρα μαλλιά!",
         "romanized": "megálos na gíneis me áspra malliá!",
         "beats": 8,
-        "translation": "may you grow old with white hair!"
+        "translation": "may you grow old with white hair!",
+        "native_female": "μεγάλη να γίνεις με άσπρα μαλλιά!",
+        "romanized_female": "megáli na gíneis me áspra malliá!"
       },
       {
         "native": "Παντού να σκορπίζεις της γνώσης το φως,",
@@ -1182,7 +1633,9 @@
         "native": "και όλοι να λένε: να ένας σοφός!",
         "romanized": "kai óloi na léne: na énas sofós!",
         "beats": 8,
-        "translation": "and may everyone say: there goes a wise one!"
+        "translation": "and may everyone say: there goes a wise one!",
+        "native_female": "και όλοι να λένε: να μία σοφή!",
+        "romanized_female": "kai óloi na léne: na mía sofí!"
       }
     ],
     "youtube_title_template": "Χρόνια Πολλά {NAME} 🎂 Να ζήσεις (Ελληνικά)",
@@ -1208,7 +1661,39 @@
       "enabled": true,
       "voice": "Kore",
       "style": "Sing (do not speak) the traditional Greek birthday song \"Na zíseis kai chrónia pollá\" with its own traditional Greek melody (NOT the Happy Birthday to You melody), exactly as it is sung at birthdays in Greece, in tune and on rhythm, warm, festive and elegant, like a solo singer."
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Μαρία",
+        "romanized": "María",
+        "gender": "f"
+      },
+      {
+        "native": "Γιώργο",
+        "romanized": "Giórgo",
+        "gender": "m"
+      },
+      {
+        "native": "Ελένη",
+        "romanized": "Eléni",
+        "gender": "f"
+      },
+      {
+        "native": "Κώστα",
+        "romanized": "Kósta",
+        "gender": "m"
+      },
+      {
+        "native": "Κατερίνα",
+        "romanized": "Katerína",
+        "gender": "f"
+      },
+      {
+        "native": "Νίκο",
+        "romanized": "Níko",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "tr-TR",
@@ -1272,7 +1757,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Zeynep",
+        "romanized": "Zeynep",
+        "gender": "f"
+      },
+      {
+        "native": "Yusuf",
+        "romanized": "Yusuf",
+        "gender": "m"
+      },
+      {
+        "native": "Elif",
+        "romanized": "Elif",
+        "gender": "f"
+      },
+      {
+        "native": "Mustafa",
+        "romanized": "Mustafa",
+        "gender": "m"
+      },
+      {
+        "native": "Defne",
+        "romanized": "Defne",
+        "gender": "f"
+      },
+      {
+        "native": "Emir",
+        "romanized": "Emir",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "ar-SA",
@@ -1336,7 +1853,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "سارة",
+        "romanized": "Sāra",
+        "gender": "f"
+      },
+      {
+        "native": "محمد",
+        "romanized": "Muḥammad",
+        "gender": "m"
+      },
+      {
+        "native": "مريم",
+        "romanized": "Maryam",
+        "gender": "f"
+      },
+      {
+        "native": "أحمد",
+        "romanized": "Aḥmad",
+        "gender": "m"
+      },
+      {
+        "native": "نور",
+        "romanized": "Nūr",
+        "gender": "f"
+      },
+      {
+        "native": "عمر",
+        "romanized": "ʿUmar",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "ar-EG",
@@ -1441,7 +1990,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "נועה",
+        "romanized": "Noa",
+        "gender": "f"
+      },
+      {
+        "native": "דוד",
+        "romanized": "David",
+        "gender": "m"
+      },
+      {
+        "native": "מאיה",
+        "romanized": "Maya",
+        "gender": "f"
+      },
+      {
+        "native": "אריאל",
+        "romanized": "Ariel",
+        "gender": "m"
+      },
+      {
+        "native": "תמר",
+        "romanized": "Tamar",
+        "gender": "f"
+      },
+      {
+        "native": "יוסף",
+        "romanized": "Yosef",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "zh-CN",
@@ -1505,7 +2086,39 @@
         "生日歌",
         "祝你生日快乐歌词"
       ]
-    }
+    },
+    "popular_names": [
+      {
+        "native": "欣怡",
+        "romanized": "Xīnyí",
+        "gender": "f"
+      },
+      {
+        "native": "浩宇",
+        "romanized": "Hàoyǔ",
+        "gender": "m"
+      },
+      {
+        "native": "梓涵",
+        "romanized": "Zǐhán",
+        "gender": "f"
+      },
+      {
+        "native": "子轩",
+        "romanized": "Zǐxuān",
+        "gender": "m"
+      },
+      {
+        "native": "雨桐",
+        "romanized": "Yǔtóng",
+        "gender": "f"
+      },
+      {
+        "native": "宇轩",
+        "romanized": "Yǔxuān",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "zh-HK",
@@ -1570,7 +2183,39 @@
       "enabled": true,
       "voice": "Kore",
       "style": "Sing (do not speak) in CANTONESE (not Mandarin), using the traditional Happy Birthday melody exactly as it is sung at birthdays in Hong Kong, in tune and on rhythm, warm, festive and elegant, like a solo singer."
-    }
+    },
+    "popular_names": [
+      {
+        "native": "詠琪",
+        "romanized": "wing6 kei4",
+        "gender": "f"
+      },
+      {
+        "native": "家豪",
+        "romanized": "gaa1 hou4",
+        "gender": "m"
+      },
+      {
+        "native": "曉晴",
+        "romanized": "hiu2 cing4",
+        "gender": "f"
+      },
+      {
+        "native": "俊傑",
+        "romanized": "zeon3 git6",
+        "gender": "m"
+      },
+      {
+        "native": "凱欣",
+        "romanized": "hoi2 jan1",
+        "gender": "f"
+      },
+      {
+        "native": "浩然",
+        "romanized": "hou6 jin4",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "ja-JP",
@@ -1634,7 +2279,39 @@
         "ハッピーバースデー 歌",
         "バースデーソング"
       ]
-    }
+    },
+    "popular_names": [
+      {
+        "native": "さくら",
+        "romanized": "Sakura",
+        "gender": "f"
+      },
+      {
+        "native": "はると",
+        "romanized": "Haruto",
+        "gender": "m"
+      },
+      {
+        "native": "ゆい",
+        "romanized": "Yui",
+        "gender": "f"
+      },
+      {
+        "native": "そうた",
+        "romanized": "Sōta",
+        "gender": "m"
+      },
+      {
+        "native": "はな",
+        "romanized": "Hana",
+        "gender": "f"
+      },
+      {
+        "native": "ゆうと",
+        "romanized": "Yūto",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "ko-KR",
@@ -1698,7 +2375,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "서연",
+        "romanized": "Seoyeon",
+        "gender": "f"
+      },
+      {
+        "native": "민준",
+        "romanized": "Minjun",
+        "gender": "m"
+      },
+      {
+        "native": "지우",
+        "romanized": "Jiu",
+        "gender": "f"
+      },
+      {
+        "native": "서준",
+        "romanized": "Seojun",
+        "gender": "m"
+      },
+      {
+        "native": "하윤",
+        "romanized": "Hayun",
+        "gender": "f"
+      },
+      {
+        "native": "도윤",
+        "romanized": "Doyun",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "hi-IN",
@@ -1802,7 +2511,39 @@
       "enabled": true,
       "voice": "Kore",
       "style": "Sing (do not speak) the Indonesian birthday song \"Panjang Umurnya\" with its own traditional melody, exactly as it is sung at birthday parties in Indonesia, in tune and on rhythm, warm, festive and elegant, like a solo singer."
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Aisyah",
+        "romanized": "Aisyah",
+        "gender": "f"
+      },
+      {
+        "native": "Muhammad",
+        "romanized": "Muhammad",
+        "gender": "m"
+      },
+      {
+        "native": "Putri",
+        "romanized": "Putri",
+        "gender": "f"
+      },
+      {
+        "native": "Rizky",
+        "romanized": "Rizky",
+        "gender": "m"
+      },
+      {
+        "native": "Nadia",
+        "romanized": "Nadia",
+        "gender": "f"
+      },
+      {
+        "native": "Budi",
+        "romanized": "Budi",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "th-TH",
@@ -1866,7 +2607,39 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "ฝน",
+        "romanized": "Fon",
+        "gender": "f"
+      },
+      {
+        "native": "บอส",
+        "romanized": "Boss",
+        "gender": "m"
+      },
+      {
+        "native": "มิ้นท์",
+        "romanized": "Mint",
+        "gender": "f"
+      },
+      {
+        "native": "ต้น",
+        "romanized": "Ton",
+        "gender": "m"
+      },
+      {
+        "native": "ปราง",
+        "romanized": "Prang",
+        "gender": "f"
+      },
+      {
+        "native": "เจมส์",
+        "romanized": "James",
+        "gender": "m"
+      }
+    ]
   },
   {
     "id": "vi-VN",
@@ -1928,6 +2701,38 @@
     "gemini_singing": {
       "enabled": true,
       "voice": "Kore"
-    }
+    },
+    "popular_names": [
+      {
+        "native": "Linh",
+        "romanized": "Linh",
+        "gender": "f"
+      },
+      {
+        "native": "Minh",
+        "romanized": "Minh",
+        "gender": "m"
+      },
+      {
+        "native": "Ngọc",
+        "romanized": "Ngọc",
+        "gender": "f"
+      },
+      {
+        "native": "Huy",
+        "romanized": "Huy",
+        "gender": "m"
+      },
+      {
+        "native": "Hương",
+        "romanized": "Hương",
+        "gender": "f"
+      },
+      {
+        "native": "Nam",
+        "romanized": "Nam",
+        "gender": "m"
+      }
+    ]
   }
 ]

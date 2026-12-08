@@ -20,13 +20,25 @@ def song_slug(name: str) -> str:
     return slug
 
 
+def name_info(entry: dict, name: str) -> dict:
+    """Romanized form and gender of a name from the entry's popular_names (falls back to the name itself)."""
+    for item in entry.get("popular_names", []):
+        if item["native"] == name:
+            return {"native": name, "romanized": item.get("romanized") or name, "gender": item.get("gender", "")}
+    return {"native": name, "romanized": name, "gender": ""}
+
+
 def resolve_lines(entry: dict, name: str) -> list[dict]:
     """Return lyric lines with {NAME} filled in, or the generic variant when name is empty."""
     resolved = []
+    info = name_info(entry, name) if name.strip() else None
+    female = bool(info and info["gender"] == "f")
     for line in entry["lyrics_lines"]:
-        if name.strip():
-            native = line["native"].replace("{NAME}", name)
-            romanized = line.get("romanized", "").replace("{NAME}", name)
+        if info:
+            native_tpl = line.get("native_female") if female and line.get("native_female") else line["native"]
+            roman_tpl = line.get("romanized_female") if female and line.get("romanized_female") else line.get("romanized", "")
+            native = native_tpl.replace("{NAME}", info["native"])
+            romanized = roman_tpl.replace("{NAME}", info["romanized"])
         else:
             native = line.get("generic_native") or _strip_name(line["native"])
             romanized = line.get("generic_romanized") or _strip_name(line.get("romanized", ""))
