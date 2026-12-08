@@ -1,4 +1,31 @@
 {
-  "pending": ["en-US", "fr-FR", "ko-KR", "de-DE", "it-IT", "pl-PL", "tr-TR", "nl-NL", "sv-SE"],
-  "uploaded": ["zh-CN", "es-AR", "es-MX", "ja-JP", "es-ES"]
+  "pending": [
+    "en-US",
+    "fr-FR",
+    "ko-KR",
+    "de-DE",
+    "it-IT",
+    "pl-PL",
+    "tr-TR",
+    "nl-NL",
+    "sv-SE",
+    "es-CO",
+    "fr-CA",
+    "ru-RU",
+    "uk-UA",
+    "el-GR",
+    "ar-SA",
+    "he-IL",
+    "zh-HK",
+    "id-ID",
+    "th-TH",
+    "vi-VN"
+  ],
+  "uploaded": [
+    "zh-CN",
+    "es-AR",
+    "es-MX",
+    "ja-JP",
+    "es-ES"
+  ]
 }

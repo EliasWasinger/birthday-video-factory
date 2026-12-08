@@ -225,22 +225,27 @@
       {
         "native": "Cumpleaños feliz,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday,"
       },
       {
         "native": "te deseamos a ti,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "we wish it to you,"
       },
       {
         "native": "cumpleaños {NAME},",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "happy birthday, dear friend,",
+        "generic_native": "cumpleaños feliz,"
       },
       {
-        "native": "cumpleaños feliz.",
+        "native": "que los cumplas feliz.",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "may you have a happy one."
       }
     ],
     "youtube_title_template": "Feliz Cumpleaños {NAME} 🎂 Canción Tradicional (Colombia)",
@@ -248,7 +253,23 @@
       "feliz cumpleaños {NAME}",
       "cumpleaños colombia",
       "cumpleaños feliz"
-    ]
+    ],
+    "youtube": {
+      "hl": "es-419",
+      "language_en": "Spanish (Colombia)",
+      "lyrics_label": "Letra",
+      "intro_native": "¡Feliz cumpleaños! «Cumpleaños feliz», como se canta en Colombia en cada celebración, con la letra en pantalla. ¡Compártela con quien cumple años hoy! 🎂",
+      "search_native": [
+        "cumpleaños feliz",
+        "cumpleaños feliz colombia",
+        "canción de cumpleaños",
+        "cumpleaños feliz letra"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    }
   },
   {
     "id": "es-CL",
@@ -578,7 +599,7 @@
   {
     "id": "fr-CA",
     "language": "Français",
-    "country": "Canada (Québec - version classique sûre)",
+    "country": "Québec, Canada",
     "rtl": false,
     "song_title": "Bonne fête à toi",
     "copyright_status": "public_domain",
@@ -591,22 +612,27 @@
       {
         "native": "Bonne fête à toi,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "Bonne fête à toi,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "Bonne fête cher {NAME},",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "Bonne fête à toi,"
       },
       {
         "native": "Bonne fête à toi !",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you!"
       }
     ],
     "youtube_title_template": "Bonne Fête {NAME} 🎂 Chanson d'Anniversaire (Québec / Canada)",
@@ -614,7 +640,23 @@
       "bonne fete {NAME}",
       "anniversaire quebec",
       "joyeux anniversaire canada"
-    ]
+    ],
+    "youtube": {
+      "hl": "fr-CA",
+      "language_en": "French (Québec)",
+      "lyrics_label": "Paroles",
+      "intro_native": "Bonne fête! « Bonne fête à toi », la chanson que l'on chante au Québec à chaque anniversaire, avec les paroles à l'écran. Partage-la avec quelqu'un qui fête son anniversaire aujourd'hui! 🎂",
+      "search_native": [
+        "bonne fête à toi",
+        "chanson bonne fête",
+        "bonne fête québec",
+        "chanson de fête"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    }
   },
   {
     "id": "de-DE",
@@ -989,23 +1031,29 @@
     "lyrics_lines": [
       {
         "native": "С днём рождения тебя,",
-        "romanized": "S dnyom rozhdenya tebya,",
-        "beats": 6
+        "romanized": "S dnyom rozhdeniya tebya,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "С днём рождения тебя,",
-        "romanized": "S dnyom rozhdenya tebya,",
-        "beats": 6
+        "romanized": "S dnyom rozhdeniya tebya,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "С днём рождения, {NAME},",
-        "romanized": "S dnyom rozhdenya, {NAME},",
-        "beats": 6
+        "romanized": "S dnyom rozhdeniya, {NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "С днём рождения тебя,",
+        "generic_romanized": "S dnyom rozhdeniya tebya,"
       },
       {
         "native": "С днём рождения тебя!",
-        "romanized": "S dnyom rozhdenya tebya!",
-        "beats": 6
+        "romanized": "S dnyom rozhdeniya tebya!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
       }
     ],
     "youtube_title_template": "С Днём Рождения {NAME} 🎂 Поздравление и Песня (Русский)",
@@ -1013,7 +1061,24 @@
       "с днем рождения {NAME}",
       "поздравление {NAME}",
       "happy birthday russian"
-    ]
+    ],
+    "youtube": {
+      "hl": "ru",
+      "language_en": "Russian",
+      "romanization": "Transliteration",
+      "lyrics_label": "Текст песни",
+      "intro_native": "С днём рождения! Песня, которую поют в России на каждом дне рождения, с текстом на экране. Поделитесь ею с тем, у кого сегодня день рождения! 🎂",
+      "search_native": [
+        "с днём рождения тебя",
+        "песня с днём рождения",
+        "с днем рождения песня",
+        "поздравление с днем рождения песня"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    }
   },
   {
     "id": "uk-UA",
@@ -1031,22 +1096,28 @@
       {
         "native": "Многая літа, літа,",
         "romanized": "Mnohaya lita, lita,",
-        "beats": 6
+        "beats": 6,
+        "translation": "Many years, many years,"
       },
       {
         "native": "многая літа!",
         "romanized": "mnohaya lita!",
-        "beats": 6
+        "beats": 6,
+        "translation": "many years!"
       },
       {
         "native": "На здоров'я, {NAME},",
         "romanized": "Na zdorovya, {NAME},",
-        "beats": 6
+        "beats": 6,
+        "translation": "To your health,",
+        "generic_native": "На здоров'я,",
+        "generic_romanized": "Na zdorovya,"
       },
       {
         "native": "многая, многая літа!",
         "romanized": "mnohaya, mnohaya lita!",
-        "beats": 6
+        "beats": 6,
+        "translation": "many, many years!"
       }
     ],
     "youtube_title_template": "З Днем Народження {NAME} 🎂 Многая літа (Українська)",
@@ -1054,7 +1125,25 @@
       "з днем народження {NAME}",
       "многая літа",
       "happy birthday ukrainian"
-    ]
+    ],
+    "youtube": {
+      "hl": "uk",
+      "language_en": "Ukrainian",
+      "romanization": "Transliteration",
+      "lyrics_label": "Слова",
+      "intro_native": "З днем народження! «Многая літа», традиційна пісня, яку співають в Україні на свята та дні народження, зі словами на екрані. Поділіться нею з тим, у кого сьогодні свято! 🎂",
+      "search_native": [
+        "многая літа",
+        "многая літа пісня",
+        "з днем народження пісня",
+        "пісня на день народження"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) the traditional Ukrainian chant \"Mnohaya lita\" (Многая літа) as it is sung at Ukrainian celebrations and birthdays, solemn yet joyful, in tune and on rhythm, warm, festive and elegant, like a solo singer."
+    }
   },
   {
     "id": "el-GR",
@@ -1063,7 +1152,7 @@
     "rtl": false,
     "song_title": "Να ζήσεις και χρόνια πολλά",
     "copyright_status": "public_domain",
-    "melody_id": "happy_birthday_classic",
+    "melody_id": "na_ziseis_traditional",
     "azure_tts_voice": "el-GR-AthinaNeural",
     "google_tts_voice": "el-GR-Wavenet-A",
     "tts_rate": "-5%",
@@ -1071,23 +1160,29 @@
     "lyrics_lines": [
       {
         "native": "Να ζήσεις {NAME} και χρόνια πολλά,",
-        "romanized": "Na zisis {NAME} ke hronia polla,",
-        "beats": 6
+        "romanized": "Na zíseis {NAME} kai chrónia pollá,",
+        "beats": 8,
+        "translation": "May you live for many years,",
+        "generic_native": "Να ζήσεις και χρόνια πολλά,",
+        "generic_romanized": "Na zíseis kai chrónia pollá,"
       },
       {
         "native": "μεγάλος να γίνεις με άσπρα μαλλιά!",
-        "romanized": "megalos na ginis me aspra mallia!",
-        "beats": 6
+        "romanized": "megálos na gíneis me áspra malliá!",
+        "beats": 8,
+        "translation": "may you grow old with white hair!"
       },
       {
         "native": "Παντού να σκορπίζεις της γνώσης το φως,",
-        "romanized": "Pantou na skorpizis tis gnosis to fos,",
-        "beats": 6
+        "romanized": "Pantoú na skorpízeis tis gnósis to fos,",
+        "beats": 8,
+        "translation": "may you spread the light of knowledge everywhere,"
       },
       {
-        "native": "χρόνια πολλά, {NAME}!",
-        "romanized": "hronia polla, {NAME}!",
-        "beats": 6
+        "native": "και όλοι να λένε: να ένας σοφός!",
+        "romanized": "kai óloi na léne: na énas sofós!",
+        "beats": 8,
+        "translation": "and may everyone say: there goes a wise one!"
       }
     ],
     "youtube_title_template": "Χρόνια Πολλά {NAME} 🎂 Να ζήσεις (Ελληνικά)",
@@ -1095,7 +1190,25 @@
       "χρονια πολλα {NAME}",
       "να ζησεις",
       "happy birthday greek"
-    ]
+    ],
+    "youtube": {
+      "hl": "el",
+      "language_en": "Greek",
+      "romanization": "Transliteration",
+      "lyrics_label": "Στίχοι",
+      "intro_native": "Χρόνια πολλά! «Να ζήσεις και χρόνια πολλά», το τραγούδι που τραγουδάμε στην Ελλάδα σε κάθε γενέθλια, με τους στίχους στην οθόνη. Μοιράσου το με κάποιον που γιορτάζει σήμερα! 🎂",
+      "search_native": [
+        "να ζήσεις και χρόνια πολλά",
+        "τραγούδι γενεθλίων",
+        "χρόνια πολλά τραγούδι",
+        "να ζήσεις στίχοι"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) the traditional Greek birthday song \"Na zíseis kai chrónia pollá\" with its own traditional Greek melody (NOT the Happy Birthday to You melody), exactly as it is sung at birthdays in Greece, in tune and on rhythm, warm, festive and elegant, like a solo singer."
+    }
   },
   {
     "id": "tr-TR",
@@ -1164,7 +1277,7 @@
   {
     "id": "ar-SA",
     "language": "العربية",
-    "country": "العالم العربي (الفصحى)",
+    "country": "العالم العربي",
     "rtl": true,
     "song_title": "عيد ميلاد سعيد (Eid Milad Saeed)",
     "copyright_status": "public_domain",
@@ -1176,23 +1289,29 @@
     "lyrics_lines": [
       {
         "native": "عيد ميلاد سعيد،",
-        "romanized": "Eid milad saeed,",
-        "beats": 6
+        "romanized": "ʿĪd mīlād saʿīd,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "عيد ميلاد سعيد،",
-        "romanized": "Eid milad saeed,",
-        "beats": 6
+        "romanized": "ʿĪd mīlād saʿīd,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "عيد ميلاد سعيد يا {NAME}،",
-        "romanized": "Eid milad saeed ya {NAME},",
-        "beats": 6
+        "romanized": "ʿĪd mīlād saʿīd yā {NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "عيد ميلاد سعيد،",
+        "generic_romanized": "ʿĪd mīlād saʿīd,"
       },
       {
         "native": "عيد ميلاد سعيد!",
-        "romanized": "Eid milad saeed!",
-        "beats": 6
+        "romanized": "ʿĪd mīlād saʿīd!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
       }
     ],
     "youtube_title_template": "عيد ميلاد سعيد {NAME} 🎂 أغنية عيد الميلاد (Arabic)",
@@ -1200,7 +1319,24 @@
       "عيد ميلاد سعيد {NAME}",
       "happy birthday arabic",
       "عيد ميلاد {NAME}"
-    ]
+    ],
+    "youtube": {
+      "hl": "ar",
+      "language_en": "Arabic",
+      "romanization": "Transliteration",
+      "lyrics_label": "الكلمات",
+      "intro_native": "عيد ميلاد سعيد! أغنية عيد الميلاد كما تُغنّى في العالم العربي، مع الكلمات على الشاشة. شاركها مع من يحتفل بعيد ميلاده اليوم! 🎂",
+      "search_native": [
+        "عيد ميلاد سعيد",
+        "اغنية عيد ميلاد",
+        "اغنية عيد ميلاد سعيد",
+        "happy birthday arabic"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    }
   },
   {
     "id": "ar-EG",
@@ -1259,22 +1395,28 @@
       {
         "native": "יום הולדת שמח,",
         "romanized": "Yom huledet sameach,",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "יום הולדת שמח,",
         "romanized": "Yom huledet sameach,",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "יום הולדת ל{NAME},",
         "romanized": "Yom huledet le-{NAME},",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "יום הולדת שמח,",
+        "generic_romanized": "Yom huledet sameach,"
       },
       {
         "native": "יום הולדת שמח!",
         "romanized": "Yom huledet sameach!",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you!"
       }
     ],
     "youtube_title_template": "יום הולדת שמח {NAME} 🎂 שיר יום הולדת (Hebrew)",
@@ -1282,7 +1424,24 @@
       "יום הולדת שמח {NAME}",
       "happy birthday hebrew",
       "שיר יום הולדת"
-    ]
+    ],
+    "youtube": {
+      "hl": "iw",
+      "language_en": "Hebrew",
+      "romanization": "Transliteration",
+      "lyrics_label": "מילים",
+      "intro_native": "יום הולדת שמח! שיר יום ההולדת כפי שמושרים אותו בישראל, עם המילים על המסך. שתפו אותו עם מי שחוגג היום! 🎂",
+      "search_native": [
+        "יום הולדת שמח",
+        "שיר יום הולדת",
+        "שירי יום הולדת",
+        "happy birthday hebrew"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    }
   },
   {
     "id": "zh-CN",
@@ -1363,23 +1522,29 @@
     "lyrics_lines": [
       {
         "native": "祝你生日快樂，",
-        "romanized": "Zuk nei saang jat faai lok,",
-        "beats": 6
+        "romanized": "zuk1 nei5 saang1 jat6 faai3 lok6,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "祝你生日快樂，",
-        "romanized": "Zuk nei saang jat faai lok,",
-        "beats": 6
+        "romanized": "zuk1 nei5 saang1 jat6 faai3 lok6,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "祝你生日快樂，{NAME}，",
-        "romanized": "Zuk nei saang jat faai lok, {NAME},",
-        "beats": 6
+        "romanized": "zuk1 nei5 saang1 jat6 faai3 lok6, {NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "祝你生日快樂，",
+        "generic_romanized": "zuk1 nei5 saang1 jat6 faai3 lok6,"
       },
       {
         "native": "祝你生日快樂！",
-        "romanized": "Zuk nei saang jat faai lok!",
-        "beats": 6
+        "romanized": "zuk1 nei5 saang1 jat6 faai3 lok6!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
       }
     ],
     "youtube_title_template": "生日快樂 {NAME} 🎂 廣東話生日歌 (Cantonese Birthday)",
@@ -1387,7 +1552,25 @@
       "生日快樂 {NAME}",
       "廣東話生日歌",
       "happy birthday cantonese"
-    ]
+    ],
+    "youtube": {
+      "hl": "zh-HK",
+      "language_en": "Cantonese",
+      "romanization": "Jyutping",
+      "lyrics_label": "歌詞",
+      "intro_native": "生日快樂！香港人慶祝生日時唱的生日歌，用廣東話演唱，附有歌詞及粵拼。分享給今天生日的人吧！🎂",
+      "search_native": [
+        "祝你生日快樂",
+        "生日歌 廣東話",
+        "廣東話生日歌",
+        "生日快樂歌"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) in CANTONESE (not Mandarin), using the traditional Happy Birthday melody exactly as it is sung at birthdays in Hong Kong, in tune and on rhythm, warm, festive and elegant, like a solo singer."
+    }
   },
   {
     "id": "ja-JP",
@@ -1572,24 +1755,29 @@
     "greeting_spoken": "Selamat ulang tahun, {NAME}! Semoga panjang umur, sehat selalu, dan penuh kebahagiaan.",
     "lyrics_lines": [
       {
-        "native": "Panjang umurnya,",
+        "native": "Panjang umur {NAME},",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Long may they live,",
+        "generic_native": "Panjang umurnya,"
       },
       {
-        "native": "Panjang umurnya serta mulia,",
+        "native": "panjang umurnya,",
         "romanized": "",
-        "beats": 8
+        "beats": 6,
+        "translation": "long may they live,"
       },
       {
-        "native": "Serta mulia, {NAME},",
+        "native": "panjang umurnya serta mulia,",
         "romanized": "",
-        "beats": 6
+        "beats": 8,
+        "translation": "long may they live, with honor,"
       },
       {
-        "native": "Selamat ulang tahun!",
+        "native": "serta mulia, serta mulia!",
         "romanized": "",
-        "beats": 6
+        "beats": 8,
+        "translation": "with honor, with honor!"
       }
     ],
     "youtube_title_template": "Selamat Ulang Tahun {NAME} 🎂 Panjang Umurnya (Indonesia)",
@@ -1597,12 +1785,29 @@
       "selamat ulang tahun {NAME}",
       "panjang umurnya",
       "lagu ulang tahun"
-    ]
+    ],
+    "youtube": {
+      "hl": "id",
+      "language_en": "Indonesian",
+      "lyrics_label": "Lirik",
+      "intro_native": "Selamat ulang tahun! «Panjang Umurnya», lagu yang dinyanyikan di Indonesia di setiap perayaan ulang tahun, lengkap dengan lirik di layar. Bagikan kepada yang berulang tahun hari ini! 🎂",
+      "search_native": [
+        "panjang umurnya",
+        "lagu panjang umurnya",
+        "lagu ulang tahun",
+        "selamat ulang tahun lagu"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore",
+      "style": "Sing (do not speak) the Indonesian birthday song \"Panjang Umurnya\" with its own traditional melody, exactly as it is sung at birthday parties in Indonesia, in tune and on rhythm, warm, festive and elegant, like a solo singer."
+    }
   },
   {
     "id": "th-TH",
     "language": "ไทย",
-    "country": "ประเทศไทย (Thailand)",
+    "country": "ประเทศไทย",
     "rtl": false,
     "song_title": "สุขสันต์วันเกิด (Suk-san Wan-gued)",
     "copyright_status": "public_domain",
@@ -1614,23 +1819,29 @@
     "lyrics_lines": [
       {
         "native": "สุขสันต์วันเกิด",
-        "romanized": "Suk-san wan-gued,",
-        "beats": 6
+        "romanized": "Suk san wan koet,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "สุขสันต์วันเกิด",
-        "romanized": "Suk-san wan-gued,",
-        "beats": 6
+        "romanized": "Suk san wan koet,",
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "สุขสันต์วันเกิด {NAME}",
-        "romanized": "Suk-san wan-gued {NAME},",
-        "beats": 6
+        "romanized": "Suk san wan koet {NAME},",
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "สุขสันต์วันเกิด",
+        "generic_romanized": "Suk san wan koet,"
       },
       {
-        "native": "สุขสันต์วันเกิด!",
-        "romanized": "Suk-san wan-gued!",
-        "beats": 6
+        "native": "สุขสันต์วันเกิด",
+        "romanized": "Suk san wan koet!",
+        "beats": 6,
+        "translation": "Happy birthday to you!"
       }
     ],
     "youtube_title_template": "สุขสันต์วันเกิด {NAME} 🎂 Happy Birthday in Thai",
@@ -1638,7 +1849,24 @@
       "สุขสันต์วันเกิด {NAME}",
       "happy birthday thai",
       "เพลงวันเกิด"
-    ]
+    ],
+    "youtube": {
+      "hl": "th",
+      "language_en": "Thai",
+      "romanization": "Romanization",
+      "lyrics_label": "เนื้อเพลง",
+      "intro_native": "สุขสันต์วันเกิด! เพลงวันเกิดที่คนไทยร้องในงานวันเกิด พร้อมเนื้อเพลงบนจอ ส่งให้คนที่มีวันเกิดวันนี้กันเลย! 🎂",
+      "search_native": [
+        "สุขสันต์วันเกิด",
+        "เพลงวันเกิด",
+        "เพลงสุขสันต์วันเกิด",
+        "happy birthday thai"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    }
   },
   {
     "id": "vi-VN",
@@ -1656,22 +1884,27 @@
       {
         "native": "Chúc mừng sinh nhật,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "Chúc mừng sinh nhật,",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you,"
       },
       {
         "native": "Chúc mừng sinh nhật {NAME},",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday, dear friend,",
+        "generic_native": "Chúc mừng sinh nhật bạn,"
       },
       {
         "native": "Chúc mừng sinh nhật!",
         "romanized": "",
-        "beats": 6
+        "beats": 6,
+        "translation": "Happy birthday to you!"
       }
     ],
     "youtube_title_template": "Chúc Mừng Sinh Nhật {NAME} 🎂 Bài Hát Sinh Nhật (Tiếng Việt)",
@@ -1679,6 +1912,22 @@
       "chuc mung sinh nhat {NAME}",
       "happy birthday vietnamese",
       "hat mung sinh nhat"
-    ]
+    ],
+    "youtube": {
+      "hl": "vi",
+      "language_en": "Vietnamese",
+      "lyrics_label": "Lời bài hát",
+      "intro_native": "Chúc mừng sinh nhật! Bài hát mừng sinh nhật được hát tại Việt Nam trong mỗi buổi tiệc, kèm lời bài hát trên màn hình. Hãy gửi cho người có sinh nhật hôm nay nhé! 🎂",
+      "search_native": [
+        "chúc mừng sinh nhật",
+        "bài hát chúc mừng sinh nhật",
+        "nhạc sinh nhật",
+        "happy birthday tiếng việt"
+      ]
+    },
+    "gemini_singing": {
+      "enabled": true,
+      "voice": "Kore"
+    }
   }
 ]
