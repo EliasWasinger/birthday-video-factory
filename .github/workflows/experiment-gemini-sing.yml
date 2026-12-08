@@ -23,7 +23,8 @@ jobs:
       - name: Generate sung samples (generic lyrics, no names)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          LANGS: zh,ja,es  # free tier is 10 requests/day; EN already generated
+          LANGS: zh,ja,es
+          GEMINI_TTS_MODEL: gemini-3.8-flash-lite-tts
         run: node experiments/gemini_sing.mjs
       - name: Convert to MP3 for easy listening
         if: always()
