@@ -5,9 +5,6 @@
     "names_enabled": false
   },
   "pending": [
-    "de-DE",
-    "it-IT",
-    "pl-PL",
     "tr-TR",
     "nl-NL",
     "sv-SE",
@@ -31,7 +28,10 @@
     "es-ES",
     "en-US",
     "fr-FR",
-    "ko-KR"
+    "ko-KR",
+    "de-DE",
+    "it-IT",
+    "pl-PL"
   ],
   "named_uploaded": [],
   "videos": {
@@ -66,6 +66,18 @@
     "ko-KR": {
       "16x9": "LnPfHmDBNP0",
       "9x16": "Y3ZQco5msoo"
+    },
+    "de-DE": {
+      "16x9": "XKdEhquYcxc",
+      "9x16": "dqaCmFqXug8"
+    },
+    "it-IT": {
+      "16x9": "q9Mf2RAp2io",
+      "9x16": "-9ZCcw8eg-0"
+    },
+    "pl-PL": {
+      "16x9": "UnSybZBSxqo",
+      "9x16": "j4qJERrZw-M"
     }
   }
 }
