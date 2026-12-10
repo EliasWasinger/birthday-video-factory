@@ -96,7 +96,7 @@ def harmonize(notes: list[tuple[int, float]], tonic: int, mode: str, bar: float 
             for ns, ne, pc in onsets:
                 ov = min(ne, we) - max(ns, ws)
                 if ov > 0 and pc in tri[1]:
-                    s += ov * (1.5 if ws <= ns < we and abs(ns - ws) < 1e-6 else 1.0)
+                    s += ov
             s += 0.15 if tri == prev else 0.0
             s += 0.1 if idx == 0 else 0.0
             if s > best_s:
