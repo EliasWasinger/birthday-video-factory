@@ -225,23 +225,34 @@ def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict
         )
     print(f"[audio] Using cached sung track {song.relative_to(SONGS_DIR.parent.parent)}")
 
-    final_m4a = work_dir / "final_audio.m4a"
-    lead_ms = int(SUNG_LEAD_IN_SEC * 1000)
-    _run([
-        "ffmpeg", "-y", "-i", str(song),
-        "-af", f"aresample=44100,adelay={lead_ms}|{lead_ms},apad=pad_dur={SUNG_TAIL_SEC},loudnorm=I=-14:TP=-1.5:LRA=11",
-        "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(final_m4a),
-    ])
-
     lines = resolve_lines(entry, name)
-    segments = [(s + SUNG_LEAD_IN_SEC, e + SUNG_LEAD_IN_SEC) for s, e in _detect_voiced_segments(song)]
+    raw_segments = _detect_voiced_segments(song)
     weights = [max(1, len(l["native"])) for l in lines]
-    spans = map_segments_to_lines(segments, weights)
+    raw_spans = map_segments_to_lines(raw_segments, weights)
+
+    final_m4a = work_dir / "final_audio.m4a"
+    lead = SUNG_LEAD_IN_SEC
+    backing_note = "a cappella"
+    if os.environ.get("ACCOMPANIMENT", "on").lower() != "off":
+        try:
+            lead, backing_note = _mix_with_backing(song, entry, raw_spans, len(lines), work_dir, final_m4a)
+        except Exception as exc:  # never lose a video because of the backing
+            print(f"[audio] WARNING: backing failed ({exc}); falling back to a cappella")
+            lead = SUNG_LEAD_IN_SEC
+    if backing_note == "a cappella":
+        lead_ms = int(lead * 1000)
+        _run([
+            "ffmpeg", "-y", "-i", str(song),
+            "-af", f"aresample=44100,adelay={lead_ms}|{lead_ms},apad=pad_dur={SUNG_TAIL_SEC},loudnorm=I=-14:TP=-1.5:LRA=11",
+            "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(final_m4a),
+        ])
+    print(f"[audio] Backing: {backing_note}")
+    spans = [(round(s + lead, 3), round(e + lead, 3)) for s, e in raw_spans]
     lyric_timings = [
         {"native": l["native"], "romanized": l["romanized"], "translation": l["translation"], "start": s, "end": e}
         for l, (s, e) in zip(lines, spans)
     ]
-    song_start = lyric_timings[0]["start"] if lyric_timings else SUNG_LEAD_IN_SEC
+    song_start = lyric_timings[0]["start"] if lyric_timings else lead
     timings = {
         "total_duration": round(_probe_duration(final_m4a), 3),
         "greeting_start": 0.0,
@@ -250,6 +261,28 @@ def build_sung_audio_and_timings(name: str, entry: dict, work_dir: Path) -> dict
         "lyrics": lyric_timings,
         "audio_file": str(final_m4a.resolve()),
         "mode": "sung",
+        "backing": backing_note,
     }
     (work_dir / "timings.json").write_text(json.dumps(timings, ensure_ascii=False, indent=2), encoding="utf-8")
     return timings
+
+
+def _mix_with_backing(song: Path, entry: dict, raw_spans, n_lines: int, work_dir: Path, final_m4a: Path):
+    """Render the generated backing in the singer's key and mix it under the vocal."""
+    from accompaniment import plan_backing, render_backing, sung_pc_histogram
+
+    vocal_wav = work_dir / "vocal.wav"
+    _run(["ffmpeg", "-y", "-i", str(song), "-ac", "1", "-ar", "22050", str(vocal_wav)])
+    lead, events, note = plan_backing(entry, sung_pc_histogram(vocal_wav), raw_spans, n_lines)
+    backing_wav = work_dir / "backing.wav"
+    render_backing(events, work_dir / "backing.mid", backing_wav, _find_soundfont())
+    lead_ms = int(lead * 1000)
+    fc = (
+        f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.55[acc];"
+        f"[1:a]aresample=44100,aformat=channel_layouts=stereo,adelay={lead_ms}|{lead_ms},asplit[v][sc];"
+        f"[acc][sc]sidechaincompress=threshold=0.04:ratio=3:attack=30:release=350[duck];"
+        f"[duck][v]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
+    )
+    _run(["ffmpeg", "-y", "-i", str(backing_wav), "-i", str(song), "-filter_complex", fc,
+          "-map", "[aout]", "-c:a", "aac", "-b:a", "192k", str(final_m4a)])
+    return lead, note
