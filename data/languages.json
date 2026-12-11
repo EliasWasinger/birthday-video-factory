@@ -62,36 +62,67 @@
     },
     "popular_names": [
       {
-        "native": "Sofía",
-        "romanized": "Sofía",
-        "gender": "f"
+        "native": "María",
+        "romanized": "María",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Mateo",
-        "romanized": "Mateo",
-        "gender": "m"
+        "native": "Juan",
+        "romanized": "Juan",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Emma",
-        "romanized": "Emma",
-        "gender": "f"
+        "native": "Beatriz",
+        "romanized": "Beatriz",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Benjamín",
-        "romanized": "Benjamín",
-        "gender": "m"
+        "native": "José",
+        "romanized": "José",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Belén",
+        "romanized": "Belén",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Daniel",
+        "romanized": "Daniel",
+        "gender": "m",
+        "basis": "population"
       },
       {
         "native": "Isabella",
         "romanized": "Isabella",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Felipe",
-        "romanized": "Felipe",
-        "gender": "m"
+        "native": "Benjamín",
+        "romanized": "Benjamín",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Valentina",
+        "romanized": "Valentina",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Mateo",
+        "romanized": "Mateo",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "RENAPER (newborns 2019-24; population proxy Río Negro) (confidence: medium)"
   },
   {
     "id": "es-ES",
@@ -156,36 +187,67 @@
     },
     "popular_names": [
       {
-        "native": "Lucía",
-        "romanized": "Lucía",
-        "gender": "f"
+        "native": "María Carmen",
+        "romanized": "María Carmen",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Hugo",
-        "romanized": "Hugo",
-        "gender": "m"
+        "native": "Antonio",
+        "romanized": "Antonio",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "María",
+        "romanized": "María",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Manuel",
+        "romanized": "Manuel",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Carmen",
+        "romanized": "Carmen",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "José",
+        "romanized": "José",
+        "gender": "m",
+        "basis": "population"
       },
       {
         "native": "Sofía",
         "romanized": "Sofía",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Martín",
-        "romanized": "Martín",
-        "gender": "m"
+        "native": "Mateo",
+        "romanized": "Mateo",
+        "gender": "m",
+        "basis": "newborns"
       },
       {
-        "native": "Martina",
-        "romanized": "Martina",
-        "gender": "f"
+        "native": "Lucía",
+        "romanized": "Lucía",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Lucas",
-        "romanized": "Lucas",
-        "gender": "m"
+        "native": "Hugo",
+        "romanized": "Hugo",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "INE 2024-25 (confidence: high)"
   },
   {
     "id": "es-MX",
@@ -274,36 +336,67 @@
     },
     "popular_names": [
       {
+        "native": "María Guadalupe",
+        "romanized": "María Guadalupe",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Juan",
+        "romanized": "Juan",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Guadalupe",
+        "romanized": "Guadalupe",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "José Luis",
+        "romanized": "José Luis",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "María",
+        "romanized": "María",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "José",
+        "romanized": "José",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
         "native": "Sofía",
         "romanized": "Sofía",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Santiago",
         "romanized": "Santiago",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       },
       {
         "native": "Valentina",
         "romanized": "Valentina",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Mateo",
         "romanized": "Mateo",
-        "gender": "m"
-      },
-      {
-        "native": "Regina",
-        "romanized": "Regina",
-        "gender": "f"
-      },
-      {
-        "native": "Sebastián",
-        "romanized": "Sebastián",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "INEGI births 2017-21; RENAPO historical via press (confidence: medium)"
   },
   {
     "id": "es-CO",
@@ -368,36 +461,67 @@
     },
     "popular_names": [
       {
-        "native": "Salomé",
-        "romanized": "Salomé",
-        "gender": "f"
+        "native": "María",
+        "romanized": "María",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Samuel",
-        "romanized": "Samuel",
-        "gender": "m"
+        "native": "José",
+        "romanized": "José",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Isabella",
-        "romanized": "Isabella",
-        "gender": "f"
+        "native": "Luz",
+        "romanized": "Luz",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Matías",
-        "romanized": "Matías",
-        "gender": "m"
+        "native": "Luis",
+        "romanized": "Luis",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Valentina",
-        "romanized": "Valentina",
-        "gender": "f"
+        "native": "Ana",
+        "romanized": "Ana",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Jerónimo",
-        "romanized": "Jerónimo",
-        "gender": "m"
+        "native": "Juan",
+        "romanized": "Juan",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Sofía",
+        "romanized": "Sofía",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "David",
+        "romanized": "David",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Antonella",
+        "romanized": "Antonella",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Andrés",
+        "romanized": "Andrés",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "Registraduría 2025 newborns; population via press (confidence: medium)"
   },
   {
     "id": "es-CL",
@@ -540,36 +664,67 @@
     },
     "popular_names": [
       {
-        "native": "Emma",
-        "romanized": "Emma",
-        "gender": "f"
-      },
-      {
-        "native": "Liam",
-        "romanized": "Liam",
-        "gender": "m"
-      },
-      {
-        "native": "Olivia",
-        "romanized": "Olivia",
-        "gender": "f"
-      },
-      {
-        "native": "Noah",
-        "romanized": "Noah",
-        "gender": "m"
-      },
-      {
-        "native": "Ava",
-        "romanized": "Ava",
-        "gender": "f"
+        "native": "Mary",
+        "romanized": "Mary",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "James",
         "romanized": "James",
-        "gender": "m"
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Patricia",
+        "romanized": "Patricia",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "John",
+        "romanized": "John",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Jennifer",
+        "romanized": "Jennifer",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Robert",
+        "romanized": "Robert",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Olivia",
+        "romanized": "Olivia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Liam",
+        "romanized": "Liam",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Charlotte",
+        "romanized": "Charlotte",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "SSA 2025 + SSA 100-year ranking (confidence: high)"
   },
   {
     "id": "en-GB",
@@ -757,36 +912,67 @@
     },
     "popular_names": [
       {
-        "native": "Louise",
-        "romanized": "Louise",
-        "gender": "f"
+        "native": "Isabelle",
+        "romanized": "Isabelle",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Michel",
+        "romanized": "Michel",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Nathalie",
+        "romanized": "Nathalie",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "Gabriel",
         "romanized": "Gabriel",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       },
       {
-        "native": "Jade",
-        "romanized": "Jade",
-        "gender": "f"
+        "native": "Christine",
+        "romanized": "Christine",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Louise",
+        "romanized": "Louise",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Léo",
         "romanized": "Léo",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       },
       {
-        "native": "Ambre",
-        "romanized": "Ambre",
-        "gender": "f"
+        "native": "Jade",
+        "romanized": "Jade",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Raphaël",
         "romanized": "Raphaël",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "INSEE births 2025; population via press (confidence: medium)"
   },
   {
     "id": "fr-CA",
@@ -852,36 +1038,67 @@
     },
     "popular_names": [
       {
-        "native": "Charlotte",
-        "romanized": "Charlotte",
-        "gender": "f"
+        "native": "Sylvie",
+        "romanized": "Sylvie",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "William",
-        "romanized": "William",
-        "gender": "m"
+        "native": "Michel",
+        "romanized": "Michel",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Florence",
-        "romanized": "Florence",
-        "gender": "f"
+        "native": "Manon",
+        "romanized": "Manon",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Thomas",
-        "romanized": "Thomas",
-        "gender": "m"
+        "native": "Daniel",
+        "romanized": "Daniel",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Alice",
-        "romanized": "Alice",
-        "gender": "f"
+        "native": "Johanne",
+        "romanized": "Johanne",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Alain",
+        "romanized": "Alain",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Emma",
+        "romanized": "Emma",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Noah",
         "romanized": "Noah",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Olivia",
+        "romanized": "Olivia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Léo",
+        "romanized": "Léo",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "Retraite Québec 2025 (newborns + new retirees) (confidence: high)"
   },
   {
     "id": "de-DE",
@@ -946,36 +1163,67 @@
     },
     "popular_names": [
       {
-        "native": "Emilia",
-        "romanized": "Emilia",
-        "gender": "f"
+        "native": "Maria",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Noah",
-        "romanized": "Noah",
-        "gender": "m"
+        "native": "Michael",
+        "romanized": "Michael",
+        "gender": "m",
+        "basis": "population"
       },
       {
         "native": "Sophia",
         "romanized": "Sophia",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Matteo",
-        "romanized": "Matteo",
-        "gender": "m"
+        "native": "Noah",
+        "romanized": "Noah",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Emma",
+        "romanized": "Emma",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Matheo",
+        "romanized": "Matheo",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Emilia",
+        "romanized": "Emilia",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Theo",
+        "romanized": "Theo",
+        "gender": "m",
+        "basis": "newborns"
       },
       {
         "native": "Mia",
         "romanized": "Mia",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Leon",
-        "romanized": "Leon",
-        "gender": "m"
+        "native": "Leo",
+        "romanized": "Leo",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "GfdS 2025 newborns; Munich residents (only #1) (confidence: medium)"
   },
   {
     "id": "it-IT",
@@ -1040,36 +1288,67 @@
     },
     "popular_names": [
       {
+        "native": "Maria",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Giuseppe",
+        "romanized": "Giuseppe",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Anna",
+        "romanized": "Anna",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Giovanni",
+        "romanized": "Giovanni",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Giuseppina",
+        "romanized": "Giuseppina",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Antonio",
+        "romanized": "Antonio",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
         "native": "Sofia",
         "romanized": "Sofia",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Leonardo",
         "romanized": "Leonardo",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       },
       {
         "native": "Aurora",
         "romanized": "Aurora",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Francesco",
-        "romanized": "Francesco",
-        "gender": "m"
-      },
-      {
-        "native": "Giulia",
-        "romanized": "Giulia",
-        "gender": "f"
-      },
-      {
-        "native": "Tommaso",
-        "romanized": "Tommaso",
-        "gender": "m"
+        "native": "Edoardo",
+        "romanized": "Edoardo",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "ISTAT 2024-25 (confidence: high)"
   },
   {
     "id": "nl-NL",
@@ -1152,36 +1431,67 @@
     },
     "popular_names": [
       {
+        "native": "Maria",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Johannes",
+        "romanized": "Johannes",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Johanna",
+        "romanized": "Johanna",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Jan",
+        "romanized": "Jan",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Anna",
+        "romanized": "Anna",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Cornelis",
+        "romanized": "Cornelis",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
         "native": "Emma",
         "romanized": "Emma",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Noah",
         "romanized": "Noah",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       },
       {
-        "native": "Julia",
-        "romanized": "Julia",
-        "gender": "f"
+        "native": "Olivia",
+        "romanized": "Olivia",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Luca",
         "romanized": "Luca",
-        "gender": "m"
-      },
-      {
-        "native": "Mila",
-        "romanized": "Mila",
-        "gender": "f"
-      },
-      {
-        "native": "Liam",
-        "romanized": "Liam",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "Meertens/BRP + SVB 2024 (confidence: high)"
   },
   {
     "id": "sv-SE",
@@ -1258,36 +1568,67 @@
     },
     "popular_names": [
       {
-        "native": "Alice",
-        "romanized": "Alice",
-        "gender": "f"
+        "native": "Anna",
+        "romanized": "Anna",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Hugo",
-        "romanized": "Hugo",
-        "gender": "m"
+        "native": "Lars",
+        "romanized": "Lars",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Olivia",
-        "romanized": "Olivia",
-        "gender": "f"
+        "native": "Eva",
+        "romanized": "Eva",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "William",
-        "romanized": "William",
-        "gender": "m"
+        "native": "Erik",
+        "romanized": "Erik",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Astrid",
-        "romanized": "Astrid",
-        "gender": "f"
+        "native": "Maria",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Karl",
+        "romanized": "Karl",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Vera",
+        "romanized": "Vera",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Noah",
         "romanized": "Noah",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "Astrid",
+        "romanized": "Astrid",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Hugo",
+        "romanized": "Hugo",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "Skatteverket 2025 newborns; SCB 2020 (confidence: medium)"
   },
   {
     "id": "pl-PL",
@@ -1370,36 +1711,76 @@
     },
     "popular_names": [
       {
-        "native": "Zofia",
+        "native": "Anno",
+        "romanized": "Anna",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Anna"
+      },
+      {
+        "native": "Piotrze",
+        "romanized": "Piotr",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Piotr"
+      },
+      {
+        "native": "Katarzyno",
+        "romanized": "Katarzyna",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Katarzyna"
+      },
+      {
+        "native": "Krzysztofie",
+        "romanized": "Krzysztof",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Krzysztof"
+      },
+      {
+        "native": "Mario",
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Maria"
+      },
+      {
+        "native": "Andrzeju",
+        "romanized": "Andrzej",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Andrzej"
+      },
+      {
+        "native": "Zofio",
         "romanized": "Zofia",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "Zofia"
+      },
+      {
+        "native": "Nikodemie",
+        "romanized": "Nikodem",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Nikodem"
+      },
+      {
+        "native": "Zuzanno",
+        "romanized": "Zuzanna",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "Zuzanna"
       },
       {
         "native": "Antoni",
         "romanized": "Antoni",
-        "gender": "m"
-      },
-      {
-        "native": "Zuzanna",
-        "romanized": "Zuzanna",
-        "gender": "f"
-      },
-      {
-        "native": "Jan",
-        "romanized": "Jan",
-        "gender": "m"
-      },
-      {
-        "native": "Hanna",
-        "romanized": "Hanna",
-        "gender": "f"
-      },
-      {
-        "native": "Aleksander",
-        "romanized": "Aleksander",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "PESEL (gov.pl) + newborns H2 2025 (confidence: high)"
   },
   {
     "id": "ru-RU",
@@ -1466,36 +1847,67 @@
     },
     "popular_names": [
       {
-        "native": "Анна",
-        "romanized": "Anna",
-        "gender": "f"
+        "native": "Елена",
+        "romanized": "Elena",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "Александр",
-        "romanized": "Aleksandr",
-        "gender": "m"
+        "romanized": "Alexander",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Наталья",
+        "romanized": "Natalya",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Сергей",
+        "romanized": "Sergey",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Татьяна",
+        "romanized": "Tatyana",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Владимир",
+        "romanized": "Vladimir",
+        "gender": "m",
+        "basis": "population"
       },
       {
         "native": "София",
-        "romanized": "Sofiya",
-        "gender": "f"
+        "romanized": "Sofia",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "Михаил",
         "romanized": "Mikhail",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns"
       },
       {
-        "native": "Мария",
-        "romanized": "Mariya",
-        "gender": "f"
+        "native": "Ева",
+        "romanized": "Eva",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Максим",
-        "romanized": "Maksim",
-        "gender": "m"
+        "native": "Артём",
+        "romanized": "Artem",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "ZAGS 2025 newborns; population general knowledge (confidence: low)"
   },
   {
     "id": "uk-UA",
@@ -1563,36 +1975,77 @@
     },
     "popular_names": [
       {
-        "native": "Софіє",
-        "romanized": "Sofiie",
-        "gender": "f"
+        "native": "Олено",
+        "romanized": "Olena",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Олена"
       },
       {
         "native": "Олександре",
-        "romanized": "Oleksandre",
-        "gender": "m"
+        "romanized": "Oleksandr",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Олександр"
       },
       {
-        "native": "Анно",
-        "romanized": "Anno",
-        "gender": "f"
+        "native": "Наталіє",
+        "romanized": "Nataliia",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Наталія"
       },
       {
-        "native": "Максиме",
-        "romanized": "Maksyme",
-        "gender": "m"
+        "native": "Сергію",
+        "romanized": "Serhii",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Сергій"
       },
       {
-        "native": "Маріє",
-        "romanized": "Mariie",
-        "gender": "f"
+        "native": "Тетяно",
+        "romanized": "Tetiana",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "Тетяна"
       },
       {
-        "native": "Артеме",
-        "romanized": "Arteme",
-        "gender": "m"
+        "native": "Володимире",
+        "romanized": "Volodymyr",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Володимир"
+      },
+      {
+        "native": "Софіє",
+        "romanized": "Sofiia",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "Софія"
+      },
+      {
+        "native": "Марку",
+        "romanized": "Mark",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Марк"
+      },
+      {
+        "native": "Еміліє",
+        "romanized": "Emiliia",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "Емілія"
+      },
+      {
+        "native": "Тимофію",
+        "romanized": "Tymofii",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Тимофій"
       }
-    ]
+    ],
+    "popular_names_source": "Ministry of Justice H1 2025 newborns; population general knowledge (confidence: low)"
   },
   {
     "id": "el-GR",
@@ -1665,35 +2118,71 @@
     "popular_names": [
       {
         "native": "Μαρία",
-        "romanized": "María",
-        "gender": "f"
+        "romanized": "Maria",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "Γιώργο",
-        "romanized": "Giórgo",
-        "gender": "m"
+        "romanized": "Giorgos",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Γιώργος"
       },
       {
         "native": "Ελένη",
-        "romanized": "Eléni",
-        "gender": "f"
+        "romanized": "Eleni",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Κώστα",
-        "romanized": "Kósta",
-        "gender": "m"
+        "native": "Γιάννη",
+        "romanized": "Giannis",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Γιάννης"
       },
       {
         "native": "Κατερίνα",
-        "romanized": "Katerína",
-        "gender": "f"
+        "romanized": "Katerina",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Νίκο",
-        "romanized": "Níko",
-        "gender": "m"
+        "native": "Κωνσταντίνε",
+        "romanized": "Konstantinos",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "Κωνσταντίνος"
+      },
+      {
+        "native": "Ιωάννα",
+        "romanized": "Ioanna",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Αλέξανδρε",
+        "romanized": "Alexandros",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Αλέξανδρος"
+      },
+      {
+        "native": "Βασιλική",
+        "romanized": "Vasiliki",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Άγγελε",
+        "romanized": "Angelos",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "Άγγελος"
       }
-    ]
+    ],
+    "popular_names_source": "ELSTAT census 2021 (confidence: medium)"
   },
   {
     "id": "tr-TR",
@@ -1760,36 +2249,67 @@
     },
     "popular_names": [
       {
-        "native": "Zeynep",
-        "romanized": "Zeynep",
-        "gender": "f"
+        "native": "Fatma",
+        "romanized": "Fatma",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "Yusuf",
-        "romanized": "Yusuf",
-        "gender": "m"
+        "native": "Mehmet",
+        "romanized": "Mehmet",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Elif",
-        "romanized": "Elif",
-        "gender": "f"
+        "native": "Ayşe",
+        "romanized": "Ayşe",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "Mustafa",
         "romanized": "Mustafa",
-        "gender": "m"
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Emine",
+        "romanized": "Emine",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Ahmet",
+        "romanized": "Ahmet",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Alya",
+        "romanized": "Alya",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "Alparslan",
+        "romanized": "Alparslan",
+        "gender": "m",
+        "basis": "newborns"
       },
       {
         "native": "Defne",
         "romanized": "Defne",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Emir",
-        "romanized": "Emir",
-        "gender": "m"
+        "native": "Göktuğ",
+        "romanized": "Göktuğ",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "TÜİK 2025 (confidence: high)"
   },
   {
     "id": "ar-SA",
@@ -1856,36 +2376,67 @@
     },
     "popular_names": [
       {
-        "native": "سارة",
-        "romanized": "Sāra",
-        "gender": "f"
+        "native": "نورة",
+        "romanized": "Noura",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "محمد",
-        "romanized": "Muḥammad",
-        "gender": "m"
+        "romanized": "Muhammad",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "مريم",
-        "romanized": "Maryam",
-        "gender": "f"
+        "native": "فاطمة",
+        "romanized": "Fatimah",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "أحمد",
-        "romanized": "Aḥmad",
-        "gender": "m"
+        "native": "عبدالله",
+        "romanized": "Abdullah",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "نور",
-        "romanized": "Nūr",
-        "gender": "f"
+        "native": "سارة",
+        "romanized": "Sarah",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "عمر",
-        "romanized": "ʿUmar",
-        "gender": "m"
+        "native": "عبدالعزيز",
+        "romanized": "Abdulaziz",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "ملك",
+        "romanized": "Malak",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "سلمان",
+        "romanized": "Salman",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "ديم",
+        "romanized": "Deem",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "فهد",
+        "romanized": "Fahd",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "Civil Affairs newborns 1441H via press (confidence: low)"
   },
   {
     "id": "ar-EG",
@@ -1993,36 +2544,67 @@
     },
     "popular_names": [
       {
-        "native": "נועה",
-        "romanized": "Noa",
-        "gender": "f"
+        "native": "שרה",
+        "romanized": "Sarah",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "דוד",
         "romanized": "David",
-        "gender": "m"
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "מאיה",
-        "romanized": "Maya",
-        "gender": "f"
-      },
-      {
-        "native": "אריאל",
-        "romanized": "Ariel",
-        "gender": "m"
-      },
-      {
-        "native": "תמר",
-        "romanized": "Tamar",
-        "gender": "f"
+        "native": "רחל",
+        "romanized": "Rachel",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "יוסף",
         "romanized": "Yosef",
-        "gender": "m"
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "מרים",
+        "romanized": "Miriam",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "משה",
+        "romanized": "Moshe",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "אביגיל",
+        "romanized": "Avigail",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "אריאל",
+        "romanized": "Ariel",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "איילה",
+        "romanized": "Ayala",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "לביא",
+        "romanized": "Lavi",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "Population Authority since 1948 + CBS 2024 (confidence: medium)"
   },
   {
     "id": "zh-CN",
@@ -2089,36 +2671,67 @@
     },
     "popular_names": [
       {
+        "native": "秀英",
+        "romanized": "Xiuying",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "伟",
+        "romanized": "Wei",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "静",
+        "romanized": "Jing",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "磊",
+        "romanized": "Lei",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "丽",
+        "romanized": "Li",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "军",
+        "romanized": "Jun",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
         "native": "欣怡",
-        "romanized": "Xīnyí",
-        "gender": "f"
+        "romanized": "Xinyi",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "浩宇",
-        "romanized": "Hàoyǔ",
-        "gender": "m"
+        "romanized": "Haoyu",
+        "gender": "m",
+        "basis": "newborns"
       },
       {
-        "native": "梓涵",
-        "romanized": "Zǐhán",
-        "gender": "f"
+        "native": "汐玥",
+        "romanized": "Xiyue",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
         "native": "子轩",
-        "romanized": "Zǐxuān",
-        "gender": "m"
-      },
-      {
-        "native": "雨桐",
-        "romanized": "Yǔtóng",
-        "gender": "f"
-      },
-      {
-        "native": "宇轩",
-        "romanized": "Yǔxuān",
-        "gender": "m"
+        "romanized": "Zixuan",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "MPS 2021 report + regional police 2024 (confidence: low)"
   },
   {
     "id": "zh-HK",
@@ -2184,38 +2797,8 @@
       "voice": "Kore",
       "style": "Sing (do not speak) in CANTONESE (not Mandarin), using the traditional Happy Birthday melody exactly as it is sung at birthdays in Hong Kong, in tune and on rhythm, warm, festive and elegant, like a solo singer."
     },
-    "popular_names": [
-      {
-        "native": "詠琪",
-        "romanized": "wing6 kei4",
-        "gender": "f"
-      },
-      {
-        "native": "家豪",
-        "romanized": "gaa1 hou4",
-        "gender": "m"
-      },
-      {
-        "native": "曉晴",
-        "romanized": "hiu2 cing4",
-        "gender": "f"
-      },
-      {
-        "native": "俊傑",
-        "romanized": "zeon3 git6",
-        "gender": "m"
-      },
-      {
-        "native": "凱欣",
-        "romanized": "hoi2 jan1",
-        "gender": "f"
-      },
-      {
-        "native": "浩然",
-        "romanized": "hou6 jin4",
-        "gender": "m"
-      }
-    ]
+    "popular_names": [],
+    "popular_names_source": "no data (general knowledge) (confidence: none)"
   },
   {
     "id": "ja-JP",
@@ -2282,36 +2865,67 @@
     },
     "popular_names": [
       {
-        "native": "さくら",
-        "romanized": "Sakura",
-        "gender": "f"
+        "native": "恵子",
+        "romanized": "Keiko",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "はると",
-        "romanized": "Haruto",
-        "gender": "m"
+        "native": "誠",
+        "romanized": "Makoto",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "ゆい",
-        "romanized": "Yui",
-        "gender": "f"
+        "native": "洋子",
+        "romanized": "Yoko",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "そうた",
-        "romanized": "Sōta",
-        "gender": "m"
+        "native": "清",
+        "romanized": "Kiyoshi",
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "はな",
-        "romanized": "Hana",
-        "gender": "f"
+        "native": "幸子",
+        "romanized": "Sachiko",
+        "gender": "f",
+        "basis": "population"
       },
       {
-        "native": "ゆうと",
-        "romanized": "Yūto",
-        "gender": "m"
+        "native": "博",
+        "romanized": "Hiroshi",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "翠",
+        "romanized": "Midori",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "湊",
+        "romanized": "Minato",
+        "gender": "m",
+        "basis": "newborns"
+      },
+      {
+        "native": "陽葵",
+        "romanized": "Himari",
+        "gender": "f",
+        "basis": "newborns"
+      },
+      {
+        "native": "蓮",
+        "romanized": "Ren",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "Meiji Yasuda 2025 (private); population general knowledge (confidence: low)"
   },
   {
     "id": "ko-KR",
@@ -2378,36 +2992,77 @@
     },
     "popular_names": [
       {
-        "native": "서연",
-        "romanized": "Seoyeon",
-        "gender": "f"
+        "native": "영숙아",
+        "romanized": "Yeongsuk",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "영숙"
       },
       {
-        "native": "민준",
-        "romanized": "Minjun",
-        "gender": "m"
+        "native": "영수야",
+        "romanized": "Yeongsu",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "영수"
       },
       {
-        "native": "지우",
-        "romanized": "Jiu",
-        "gender": "f"
+        "native": "지영아",
+        "romanized": "Jiyeong",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "지영"
       },
       {
-        "native": "서준",
-        "romanized": "Seojun",
-        "gender": "m"
+        "native": "정훈아",
+        "romanized": "Jeonghun",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "정훈"
       },
       {
-        "native": "하윤",
-        "romanized": "Hayun",
-        "gender": "f"
+        "native": "미영아",
+        "romanized": "Miyeong",
+        "gender": "f",
+        "basis": "population",
+        "nominative": "미영"
       },
       {
-        "native": "도윤",
+        "native": "성민아",
+        "romanized": "Seongmin",
+        "gender": "m",
+        "basis": "population",
+        "nominative": "성민"
+      },
+      {
+        "native": "서윤아",
+        "romanized": "Seoyun",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "서윤"
+      },
+      {
+        "native": "도윤아",
         "romanized": "Doyun",
-        "gender": "m"
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "도윤"
+      },
+      {
+        "native": "이서야",
+        "romanized": "Iseo",
+        "gender": "f",
+        "basis": "newborns",
+        "nominative": "이서"
+      },
+      {
+        "native": "이준아",
+        "romanized": "Ijun",
+        "gender": "m",
+        "basis": "newborns",
+        "nominative": "이준"
       }
-    ]
+    ],
+    "popular_names_source": "Supreme Court registry 2025 (#1 only); population general knowledge (confidence: low)"
   },
   {
     "id": "hi-IN",
@@ -2514,36 +3169,67 @@
     },
     "popular_names": [
       {
+        "native": "Nurhayati",
+        "romanized": "Nurhayati",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Sutrisno",
+        "romanized": "Sutrisno",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Sulastri",
+        "romanized": "Sulastri",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Junaidi",
+        "romanized": "Junaidi",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Siti",
+        "romanized": "Siti",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Ahmad",
+        "romanized": "Ahmad",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
         "native": "Aisyah",
         "romanized": "Aisyah",
-        "gender": "f"
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Muhammad",
-        "romanized": "Muhammad",
-        "gender": "m"
+        "native": "Fatih",
+        "romanized": "Fatih",
+        "gender": "m",
+        "basis": "newborns"
       },
       {
-        "native": "Putri",
-        "romanized": "Putri",
-        "gender": "f"
+        "native": "Zahra",
+        "romanized": "Zahra",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Rizky",
-        "romanized": "Rizky",
-        "gender": "m"
-      },
-      {
-        "native": "Nadia",
-        "romanized": "Nadia",
-        "gender": "f"
-      },
-      {
-        "native": "Budi",
-        "romanized": "Budi",
-        "gender": "m"
+        "native": "Arkana",
+        "romanized": "Arkana",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "Dukcapil via press 2025-26 (confidence: medium)"
   },
   {
     "id": "th-TH",
@@ -2610,36 +3296,31 @@
     },
     "popular_names": [
       {
-        "native": "ฝน",
-        "romanized": "Fon",
-        "gender": "f"
+        "native": "ฟ้า",
+        "romanized": "Fa",
+        "gender": "f",
+        "basis": "nickname"
       },
       {
-        "native": "บอส",
-        "romanized": "Boss",
-        "gender": "m"
+        "native": "ภูมิ",
+        "romanized": "Phum",
+        "gender": "m",
+        "basis": "nickname"
       },
       {
-        "native": "มิ้นท์",
-        "romanized": "Mint",
-        "gender": "f"
+        "native": "น้ำ",
+        "romanized": "Nam",
+        "gender": "f",
+        "basis": "nickname"
       },
       {
         "native": "ต้น",
         "romanized": "Ton",
-        "gender": "m"
-      },
-      {
-        "native": "ปราง",
-        "romanized": "Prang",
-        "gender": "f"
-      },
-      {
-        "native": "เจมส์",
-        "romanized": "James",
-        "gender": "m"
+        "gender": "m",
+        "basis": "nickname"
       }
-    ]
+    ],
+    "popular_names_source": "DOPA counts via press (formal); nicknames unverified (confidence: low)"
   },
   {
     "id": "vi-VN",
@@ -2704,35 +3385,66 @@
     },
     "popular_names": [
       {
-        "native": "Linh",
-        "romanized": "Linh",
-        "gender": "f"
+        "native": "Hương",
+        "romanized": "Hương",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Hùng",
+        "romanized": "Hùng",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Lan",
+        "romanized": "Lan",
+        "gender": "f",
+        "basis": "population"
+      },
+      {
+        "native": "Dũng",
+        "romanized": "Dũng",
+        "gender": "m",
+        "basis": "population"
+      },
+      {
+        "native": "Hoa",
+        "romanized": "Hoa",
+        "gender": "f",
+        "basis": "population"
       },
       {
         "native": "Minh",
         "romanized": "Minh",
-        "gender": "m"
+        "gender": "m",
+        "basis": "population"
       },
       {
-        "native": "Ngọc",
-        "romanized": "Ngọc",
-        "gender": "f"
+        "native": "Linh",
+        "romanized": "Linh",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Huy",
-        "romanized": "Huy",
-        "gender": "m"
+        "native": "Khang",
+        "romanized": "Khang",
+        "gender": "m",
+        "basis": "newborns"
       },
       {
-        "native": "Hương",
-        "romanized": "Hương",
-        "gender": "f"
+        "native": "Anh",
+        "romanized": "Anh",
+        "gender": "f",
+        "basis": "newborns"
       },
       {
-        "native": "Nam",
-        "romanized": "Nam",
-        "gender": "m"
+        "native": "Bảo",
+        "romanized": "Bảo",
+        "gender": "m",
+        "basis": "newborns"
       }
-    ]
+    ],
+    "popular_names_source": "no official data (confidence: low)"
   }
 ]
