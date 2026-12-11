@@ -2,8 +2,9 @@
   "settings": {
     "generic_per_run": 4,
     "named_per_run": 2,
-    "names_enabled": false,
-    "names_generate": false
+    "names_enabled": true,
+    "names_generate": true,
+    "max_uploads_per_day": 10
   },
   "pending": [
     "es-CO",

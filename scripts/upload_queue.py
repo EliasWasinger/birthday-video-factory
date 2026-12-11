@@ -136,36 +136,55 @@ def main() -> None:
     def save() -> None:
         QUEUE.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    if queue["pending"]:
-        for lang in list(queue["pending"])[: int(settings["generic_per_run"])]:
-            if not has_track(lang):
-                print(f"[queue] {lang}: sung track not generated yet, trying the next one")
-                failures.append(f"{lang}: sung track not generated yet (will retry tomorrow)")
-                continue
-            ids = publish(lang, "")
-            if ids is None:
-                print(f"[queue] {lang} failed; stopping this batch")
-                failures.append(f"{lang}: upload failed, see the workflow log (stays queued for tomorrow)")
+    # One daily budget for every upload (each item = 16:9 video + 9:16 Short): countries first,
+    # then name versions fill whatever is left. Stays under the channel's ~10 uploads/day limit.
+    budget = int(settings.get("max_uploads_per_day", 10))
+    per_item = 2
+    stop = False
+
+    for lang in list(queue["pending"])[: int(settings["generic_per_run"])]:
+        if budget < per_item:
+            break
+        if not has_track(lang):
+            print(f"[queue] {lang}: sung track not generated yet, trying the next one")
+            failures.append(f"{lang}: sung track not generated yet (will retry tomorrow)")
+            continue
+        ids = publish(lang, "")
+        if ids is None:
+            print(f"[queue] {lang} failed; stopping this batch")
+            failures.append(f"{lang}: upload failed, see the workflow log (stays queued for tomorrow)")
+            stop = True
+            break
+        budget -= per_item
+        queue["pending"].remove(lang)
+        queue["uploaded"].append(lang)
+        queue["videos"][lang] = ids
+        published.append(lang)
+        save()
+
+    if stop:
+        pass
+    elif queue["pending"]:
+        print(f"[queue] {len(queue['pending'])} countries still pending; name versions start after them.")
+    elif not settings.get("names_enabled"):
+        print("[queue] All countries published; name versions are disabled (settings.names_enabled=false).")
+    else:
+        for lang, name in next_named(queue, catalog):
+            if budget < per_item:
                 break
-            queue["pending"].remove(lang)
-            queue["uploaded"].append(lang)
-            queue["videos"][lang] = ids
-            published.append(lang)
-            save()
-    elif settings.get("names_enabled"):
-        for lang, name in next_named(queue, catalog)[: int(settings["named_per_run"])]:
+            if not has_track(lang, name):
+                continue  # not generated yet; the song cron fills it in
             ids = publish(lang, name)
             if ids is None:
                 print(f"[queue] {lang}:{name} failed; stopping this batch")
                 failures.append(f"{lang}:{name}: upload failed, see the workflow log")
                 break
+            budget -= per_item
             key = f"{lang}:{name}"
             queue["named_uploaded"].append(key)
             queue["videos"][key] = ids
             published.append(key)
             save()
-    else:
-        print("[queue] All countries published; name versions are disabled (settings.names_enabled=false).")
 
     save()
     write_status(queue, catalog)
