@@ -1,6 +1,6 @@
 {
   "settings": {
-    "generic_per_run": 3,
+    "generic_per_run": 4,
     "named_per_run": 2,
     "names_enabled": false
   },
