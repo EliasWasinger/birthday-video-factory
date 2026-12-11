@@ -2,7 +2,8 @@
   "settings": {
     "generic_per_run": 4,
     "named_per_run": 2,
-    "names_enabled": false
+    "names_enabled": false,
+    "names_generate": false
   },
   "pending": [
     "es-CO",
