@@ -78,7 +78,7 @@ class NamedVersionsTest(unittest.TestCase):
         self.assertIn("Maria", el[0]["romanized"])
         self.assertTrue(el[1]["native"].startswith("μεγάλη"))
         self.assertTrue(resolve_lines(CATALOG["el-GR"], "Γιώργο")[1]["native"].startswith("μεγάλος"))
-        self.assertIn("chère Charlotte", resolve_lines(CATALOG["fr-CA"], "Charlotte")[2]["native"])
+        self.assertIn("chère Emma", resolve_lines(CATALOG["fr-CA"], "Emma")[2]["native"])
 
     def test_named_metadata_uses_romanized_name(self):
         m = meta("ja-JP", "陽葵")
