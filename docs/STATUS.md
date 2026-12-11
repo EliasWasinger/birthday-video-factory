@@ -1,8 +1,8 @@
 # Channel status
 
-_Updated 2026-12-10 05:51 UTC by the Daily upload workflow._
+_Updated 2026-12-11 08:14 UTC by the Daily upload workflow._
 
-- Countries published: **11**, pending: **14**
+- Countries published: **14**, pending: **11**
 - Name versions published: **0** of 150
 - Pace: 3 countries/day, then 2 name versions/day
 
@@ -21,9 +21,9 @@ _Updated 2026-12-10 05:51 UTC by the Daily upload workflow._
 | de-DE | Zum Geburtstag viel Glück | [16x9](https://youtu.be/XKdEhquYcxc) · [9x16](https://youtu.be/dqaCmFqXug8) |
 | it-IT | Tanti auguri a te | [16x9](https://youtu.be/q9Mf2RAp2io) · [9x16](https://youtu.be/-9ZCcw8eg-0) |
 | pl-PL | Sto lat | [16x9](https://youtu.be/UnSybZBSxqo) · [9x16](https://youtu.be/j4qJERrZw-M) |
-| tr-TR | İyi ki doğdun | pending |
-| nl-NL | Lang zal ze leven | pending |
-| sv-SE | Ja, må du leva | pending |
+| tr-TR | İyi ki doğdun | [16x9](https://youtu.be/H2xCnrxquYo) · [9x16](https://youtu.be/ATS9ZY9acko) |
+| nl-NL | Lang zal ze leven | [16x9](https://youtu.be/4zXKVqyLeow) · [9x16](https://youtu.be/k6q1TDNt59k) |
+| sv-SE | Ja, må du leva | [16x9](https://youtu.be/ggLzAtuJrMk) · [9x16](https://youtu.be/DWABeQIk_jQ) |
 | es-CO | Cumpleaños feliz | pending |
 | fr-CA | Bonne fête à toi | pending |
 | ru-RU | С днём рождения тебя | pending |
