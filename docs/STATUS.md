@@ -1,10 +1,10 @@
 # Channel status
 
-_Updated 2026-12-11 08:14 UTC by the Daily upload workflow._
+_Updated 2026-12-12 08:03 UTC by the Daily upload workflow._
 
-- Countries published: **14**, pending: **11**
-- Name versions published: **0** of 150
-- Pace: 3 countries/day, then 2 name versions/day
+- Countries published: **18**, pending: **7**
+- Name versions published: **0** of 234
+- Pace: 4 countries/day, then 2 name versions/day
 
 ## Countries
 
@@ -24,10 +24,10 @@ _Updated 2026-12-11 08:14 UTC by the Daily upload workflow._
 | tr-TR | İyi ki doğdun | [16x9](https://youtu.be/H2xCnrxquYo) · [9x16](https://youtu.be/ATS9ZY9acko) |
 | nl-NL | Lang zal ze leven | [16x9](https://youtu.be/4zXKVqyLeow) · [9x16](https://youtu.be/k6q1TDNt59k) |
 | sv-SE | Ja, må du leva | [16x9](https://youtu.be/ggLzAtuJrMk) · [9x16](https://youtu.be/DWABeQIk_jQ) |
-| es-CO | Cumpleaños feliz | pending |
-| fr-CA | Bonne fête à toi | pending |
-| ru-RU | С днём рождения тебя | pending |
-| uk-UA | Многая літа | pending |
+| es-CO | Cumpleaños feliz | [16x9](https://youtu.be/Fev8YOVLDRI) · [9x16](https://youtu.be/v8Z7NllTtSA) |
+| fr-CA | Bonne fête à toi | [16x9](https://youtu.be/2gtdgU3vx5Y) · [9x16](https://youtu.be/kDIceS1p5VM) |
+| ru-RU | С днём рождения тебя | [16x9](https://youtu.be/DbmmfospvWw) · [9x16](https://youtu.be/lUdmOFjAUB0) |
+| uk-UA | Многая літа | [16x9](https://youtu.be/u-tPf2M6oOg) · [9x16](https://youtu.be/-IWv8Jsr5wg) |
 | el-GR | Να ζήσεις και χρόνια πολλά | pending |
 | ar-SA | عيد ميلاد سعيد | pending |
 | he-IL | יום הולדת שמח | pending |
