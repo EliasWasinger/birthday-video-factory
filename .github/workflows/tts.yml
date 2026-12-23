@@ -7,12 +7,12 @@ permissions:
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: node tts.mjs
+      - run: node tools/voices.mjs steal-egg en && node tools/voices.mjs ice-cave en
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: voices, path: out, retention-days: 3, if-no-files-found: ignore }
+        with: { name: voices, path: voices, retention-days: 3, if-no-files-found: ignore }

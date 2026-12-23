@@ -1,0 +1,50 @@
+{
+  "id": "ice-cave", "lang": "es", "title": ["LA CUEVA DE HIELO", "NUEVA"], "tail": 1.6,
+  "lines": [
+    {"id":"n1","who":"nico","gap":0.25,"text":"¡Cueva de hielo nueva! ¿Qué puede salir mal?"},
+    {"id":"c1","who":"clota","gap":0.35,"text":"Viniste en camiseta."},
+    {"id":"n2","who":"nico","gap":2.3,"text":"¡Me congelo! ¡Me congelo! ¿Qué hago?"},
+    {"id":"c2","who":"clota","gap":0.2,"text":"El fuego quita el congelamiento."},
+    {"id":"n3","who":"nico","gap":0.15,"text":"¡Eres una genia!"},
+    {"id":"n4","who":"nico","gap":0.9,"text":"¡Funciona! Ya no tengo frío."},
+    {"id":"n5","who":"nico","gap":0.8,"text":"¡Estoy en llamas!"},
+    {"id":"c3","who":"clota","gap":0.35,"text":"Sí. Así funciona el fuego."},
+    {"id":"n6","who":"nico","gap":0.15,"text":"¡Agua! ¡Agua! ¡Agua!"},
+    {"id":"c4","who":"clota","gap":2.2,"text":"Es una cueva de hielo, campeón."},
+    {"id":"z2","who":"zombi","gap":1.5,"text":"Disculpa. ¿Tienes frío?"},
+    {"id":"z3","who":"zombi","gap":0.3,"text":"Tengo esta chaqueta de cuero."},
+    {"id":"n7","who":"nico","gap":0.2,"text":"¿En serio? ¡Gracias!"},
+    {"id":"z4","who":"zombi","gap":0.5,"text":"Son sesenta y cuatro esmeraldas."},
+    {"id":"n8","who":"nico","gap":0.7,"text":"¡Prefiero congelarme!"},
+    {"id":"c5","who":"clota","gap":1.3,"text":"A mí me la dejó en doce."}
+  ],
+  "cast": {
+    "nico": ["Puck","An over-excited young gamer, high energy, fast, very expressive. Lines about freezing, being on fire, and water are screamed in comic panic; the line about not being cold anymore is relieved and smug."],
+    "clota": ["Kore","An unimpressed older hen: completely deadpan, dry, flat and sarcastic, slightly bored, natural pace."],
+    "zombi": ["Charon","A very deep, raspy, frozen zombie who is unexpectedly a polite, soft-spoken shop salesman."]
+  },
+  "i18n": {
+    "en": {
+      "title": ["THE BRAND NEW","ICE CAVE"],
+      "lines": {
+        "n1": "A brand new ice cave! What could go wrong?",
+        "c1": "You came in a T-shirt.",
+        "n2": "I'm freezing! I'm freezing! What do I do?",
+        "c2": "Fire cures freezing.",
+        "n3": "You're a genius!",
+        "n4": "It works! I'm not cold anymore.",
+        "n5": "I'm on fire!",
+        "c3": "Yes. That's how fire works.",
+        "n6": "Water! Water! Water!",
+        "c4": "It's an ice cave, champ.",
+        "z2": "Excuse me. Are you cold?",
+        "z3": "I have this leather jacket.",
+        "n7": "Really? Thank you!",
+        "z4": "That will be sixty-four emeralds.",
+        "n8": "I'd rather freeze!",
+        "c5": "He gave it to me for twelve."
+      },
+      "labels": {}
+    }
+  }
+}
