@@ -1,0 +1,14 @@
+name: Calm voice
+on: { push: { branches: [calm/voice] } }
+permissions: { contents: read }
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: node calm/tts.mjs
+        env: { AZURE_SPEECH_KEY: "${{ secrets.AZURE_SPEECH_KEY }}", AZURE_SPEECH_REGION: "${{ secrets.AZURE_SPEECH_REGION }}" }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: voices, path: voices, retention-days: 3 }
