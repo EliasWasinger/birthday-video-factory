@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/listen.mjs in/a1.wav in/a2.wav in/mix-egg.wav in/mix-ice.wav
+      - run: node tools/listen.mjs in/mix-wrong.wav in/c2.wav in/c3.wav
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
