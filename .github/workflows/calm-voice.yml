@@ -4,11 +4,11 @@ permissions: { contents: read }
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: node calm/tts.mjs sample-harper
-        env: { LANGS: "es", AZURE_SPEECH_KEY: "${{ secrets.AZURE_SPEECH_KEY }}", AZURE_SPEECH_REGION: "${{ secrets.AZURE_SPEECH_REGION }}" }
+      - run: node calm/tts.mjs meditate-2 sleep-ocean-long sleep-fire-long count-five breathe-sleep look-around neck-seated twist-seated chest-seated ankle-seated
+        env: { LANGS: "en es", AZURE_SPEECH_KEY: "${{ secrets.AZURE_SPEECH_KEY }}", AZURE_SPEECH_REGION: "${{ secrets.AZURE_SPEECH_REGION }}" }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: voices, path: voices, retention-days: 3 }
