@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: node calm/tts.mjs gta-secrets
+      - run: node calm/tts.mjs gta-secrets:en:spaceship-house-c gta-secrets:es:monster-crab-a
         env: { LANGS: "en es", AZURE_SPEECH_KEY: "${{ secrets.AZURE_SPEECH_KEY }}", AZURE_SPEECH_REGION: "${{ secrets.AZURE_SPEECH_REGION }}" }
       - if: always()
         uses: actions/upload-artifact@v4
