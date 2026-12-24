@@ -5,10 +5,11 @@
    "lang": "en-US"
   },
   "es": {
-   "name": "es-MX-Valeria:MAI-Voice-2.1",
+   "name": "es-MX-Harper:MAI-Voice-2.1",
    "lang": "es-MX",
-   "style": "softvoice"
-  }
+   "style": "narrator"
+  },
+  "note_es": "Harper (narrator) from 2026-12-24 by owner choice; earlier recordings are es-MX-Valeria softvoice and stay as they are."
  },
  "episodes": {
   "knee-seated": {
@@ -318,6 +319,16 @@
     "d3": "Aquí hay calma. Algo te sostiene. Vas flotando.",
     "e1": "Te dejo aquí, entre las estrellas.",
     "e2": "Buenas noches."
+   }
+  },
+  "sample-harper": {
+   "rate": "-10%",
+   "es": {
+    "s1": "Hola, te doy la bienvenida. Hoy movemos los tobillos, sin levantarnos de la silla.",
+    "s2": "Estira la pierna izquierda, con el pie separado del piso. Lleva la punta del pie hacia adelante. Y ahora hacia ti.",
+    "s3": "Muy bien. Baja la pierna despacio, y respira.",
+    "s4": "Cierra los ojos. Nota cómo entra el aire por la nariz, y cómo vuelve a salir.",
+    "s5": "Escucha la lluvia. No hay nada más que hacer por hoy. Buenas noches."
    }
   }
  }
