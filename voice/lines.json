@@ -1,0 +1,135 @@
+{
+ "voices": {
+  "en": {
+   "name": "en-US-AvaMultilingualNeural",
+   "lang": "en-US"
+  },
+  "es": {
+   "name": "es-MX-Valeria:MAI-Voice-2.1",
+   "lang": "es-MX",
+   "style": "softvoice"
+  }
+ },
+ "episodes": {
+  "knee-seated": {
+   "rate": "-8%",
+   "en": {
+    "intro": "Hello, and welcome. Let's do a gentle move for your legs and hips, sitting down.",
+    "safe1": "Use a solid chair without wheels.",
+    "safe2": "Sit upright, with your feet flat on the floor.",
+    "safe3": "Move only as far as is comfortable.",
+    "safe4": "If you're not sure this suits you, ask your doctor first.",
+    "how": "Hold the sides of the chair. We lift one knee, then lower it with control. Five times with each leg.",
+    "n1": "One. Left knee up.",
+    "n2": "Two. Left knee up.",
+    "n3": "Three. Left knee up.",
+    "n4": "Four. Left knee up.",
+    "n5": "Last one. Left knee up.",
+    "right": "Right knee up.",
+    "down": "And slowly down.",
+    "down2": "Lower with control.",
+    "outro": "Well done. Rest, and take a slow breath. Try this at least twice a week."
+   },
+   "es": {
+    "intro": "Hola, te doy la bienvenida. Vamos a hacer un movimiento suave para piernas y cadera, en la silla.",
+    "safe1": "Usa una silla firme, sin ruedas.",
+    "safe2": "Siéntate derecho, con los pies apoyados en el piso.",
+    "safe3": "Muévete solo hasta donde te resulte cómodo.",
+    "safe4": "Si no sabes si es adecuado para ti, consulta antes a tu médico.",
+    "how": "Sujeta los lados de la silla. Subimos una rodilla y la bajamos con control. Cinco veces con cada pierna.",
+    "n1": "Uno. Sube la rodilla izquierda.",
+    "n2": "Dos. Sube la rodilla izquierda.",
+    "n3": "Tres. Sube la rodilla izquierda.",
+    "n4": "Cuatro. Sube la rodilla izquierda.",
+    "n5": "La última. Sube la rodilla izquierda.",
+    "right": "Ahora la derecha.",
+    "down": "Y baja despacio.",
+    "down2": "Baja con control.",
+    "outro": "Muy bien. Descansa y respira lento. Intenta hacerlo al menos dos veces por semana."
+   }
+  },
+  "breathe-calm": {
+   "rate": "-16%",
+   "en": {
+    "intro": "Welcome. Find a comfortable position, and let your shoulders drop.",
+    "ready": "We breathe in for four, and out for six. Follow my voice.",
+    "in": "Breathe in.",
+    "out": "And breathe out.",
+    "c2": "Two.",
+    "c3": "Three.",
+    "c4": "Four.",
+    "c5": "Five.",
+    "c6": "Six.",
+    "w1": "Notice the air as it comes and goes.",
+    "w2": "If your mind wanders, gently come back.",
+    "outro": "Beautiful. Stay here for as long as you like."
+   },
+   "es": {
+    "intro": "Te doy la bienvenida. Busca una posición cómoda y deja caer los hombros.",
+    "ready": "Tomamos aire en cuatro tiempos y lo soltamos en seis. Sigue mi voz.",
+    "in": "Toma aire.",
+    "out": "Y suelta el aire.",
+    "c2": "Dos.",
+    "c3": "Tres.",
+    "c4": "Cuatro.",
+    "c5": "Cinco.",
+    "c6": "Seis.",
+    "w1": "Observa cómo el aire entra y sale.",
+    "w2": "Si tu mente se distrae, vuelve con suavidad.",
+    "outro": "Muy bien. Quédate aquí todo el tiempo que quieras."
+   }
+  },
+  "sleep-rain": {
+   "rate": "-20%",
+   "en": {
+    "a": "Welcome to the cabin. It is raining softly outside, and in here you are warm.",
+    "b": "Let your body sink into the bed. There is nothing left to do tonight.",
+    "c": "Just listen to the rain. Sleep well."
+   },
+   "es": {
+    "a": "Te doy la bienvenida a la cabaña. Afuera llueve despacio, y aquí adentro hay calor.",
+    "b": "Deja que tu cuerpo se hunda en la cama. Ya no queda nada por hacer esta noche.",
+    "c": "Solo escucha la lluvia. Que descanses."
+   }
+  },
+  "sleep-fire": {
+   "rate": "-20%",
+   "en": {
+    "a": "Come closer to the fire. The day is over.",
+    "b": "Feel the warmth on your hands, and let your shoulders rest.",
+    "c": "Watch the flames slow down. Good night."
+   },
+   "es": {
+    "a": "Acércate al fuego. El día terminó.",
+    "b": "Siente el calor en las manos y deja descansar los hombros.",
+    "c": "Mira cómo las llamas se calman. Buenas noches."
+   }
+  },
+  "sleep-ocean": {
+   "rate": "-20%",
+   "en": {
+    "a": "The sea is calm tonight, and the moon is high.",
+    "b": "With each wave, let go of a little more of the day.",
+    "c": "Let the water carry you to sleep."
+   },
+   "es": {
+    "a": "El mar está en calma esta noche, y la luna está alta.",
+    "b": "Con cada ola, suelta un poco más del día.",
+    "c": "Deja que el agua te lleve al sueño."
+   }
+  },
+  "sleep-space": {
+   "rate": "-20%",
+   "en": {
+    "a": "You are floating, far above the Earth. It is quiet here.",
+    "b": "Your body is light. Your breath is slow.",
+    "c": "Drift among the stars. Sleep well."
+   },
+   "es": {
+    "a": "Estás flotando, muy lejos de la Tierra. Aquí hay silencio.",
+    "b": "Tu cuerpo es liviano. Tu respiración es lenta.",
+    "c": "Flota entre las estrellas. Que descanses."
+   }
+  }
+ }
+}

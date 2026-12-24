@@ -1,0 +1,124 @@
+{
+ "knee-seated": {
+  "playlist": "Move · Gentle Exercise 60+",
+  "category": "26",
+  "tags": [
+   "chair exercises for seniors",
+   "seated exercises",
+   "hip marching",
+   "gentle exercise 60+",
+   "exercises over 60",
+   "ejercicios en silla",
+   "ejercicios para adultos mayores"
+  ],
+  "en": {
+   "title": "Seated Hip Marching 60+ | Gentle Chair Exercise, Voice Guided",
+   "description": "A gentle seated move for legs and hips: 5 lifts with each leg, with a calm voice guiding every step.\n\nYou need a solid chair without wheels. Move only as far as is comfortable. If you are not sure this suits you, ask your doctor first, and stop if you feel pain, dizziness or shortness of breath.\n\nExercises adapted from NHS sitting exercises (nhs.uk), Open Government Licence v3.0."
+  },
+  "es": {
+   "title": "Marcha sentada 60+ | Ejercicio suave en silla, guiado por voz",
+   "description": "Un movimiento suave en la silla para piernas y cadera: 5 veces con cada pierna, con una voz que guía cada paso.\n\nNecesitas una silla firme, sin ruedas. Muévete solo hasta donde sea cómodo. Si tienes dudas, consulta antes a tu médico, y detente si sientes dolor, mareo o falta de aire.\n\nEjercicios adaptados del NHS (nhs.uk), Open Government Licence v3.0."
+  }
+ },
+ "breathe-calm": {
+  "playlist": "Meditate · Simple Breathing",
+  "category": "26",
+  "tags": [
+   "breathing exercise",
+   "guided breathing",
+   "meditation for beginners",
+   "4-6 breathing",
+   "calm down",
+   "ejercicio de respiración",
+   "meditación guiada"
+  ],
+  "en": {
+   "title": "Breathe In 4, Out 6 | One-Minute Guided Breathing to Slow Down",
+   "description": "Follow the circle and the voice: in for four, out for six. Simple enough for a first meditation.\n\nIf you feel dizzy, go back to breathing normally."
+  },
+  "es": {
+   "title": "Respira 4 y 6 | Respiración guiada de un minuto para bajar el ritmo",
+   "description": "Sigue el círculo y la voz: toma aire en cuatro, suéltalo en seis. Ideal para empezar a meditar.\n\nSi te mareas, vuelve a respirar normalmente."
+  }
+ },
+ "sleep-rain": {
+  "playlist": "Sleep · Rain, Fire, Sea and Stars",
+  "category": "22",
+  "tags": [
+   "rain sounds for sleeping",
+   "cabin rain",
+   "guided sleep",
+   "sleep meditation",
+   "rain on window",
+   "sonido de lluvia para dormir"
+  ],
+  "en": {
+   "title": "Rain on the Cabin Window | Soft Voice and Rain to Fall Asleep",
+   "description": "A soft voice helps you let go of the day, then only rain and a quiet piano."
+  },
+  "es": {
+   "title": "Lluvia en la cabaña | Voz suave y lluvia para dormir",
+   "description": "Una voz suave te ayuda a soltar el día; después, solo lluvia y un piano tranquilo."
+  }
+ },
+ "sleep-fire": {
+  "playlist": "Sleep · Rain, Fire, Sea and Stars",
+  "category": "22",
+  "tags": [
+   "fireplace sounds",
+   "crackling fire",
+   "guided sleep",
+   "sleep meditation",
+   "cozy fireplace",
+   "sonido de chimenea para dormir"
+  ],
+  "en": {
+   "title": "By the Quiet Fire | Soft Voice and Crackling Fireplace for Sleep",
+   "description": "Come closer to the fire. A soft voice, slow guitar and the sound of burning wood."
+  },
+  "es": {
+   "title": "Junto al fuego | Voz suave y chimenea para dormir",
+   "description": "Acércate al fuego. Una voz suave, guitarra lenta y el sonido de la leña."
+  }
+ },
+ "sleep-ocean": {
+  "playlist": "Sleep · Rain, Fire, Sea and Stars",
+  "category": "22",
+  "tags": [
+   "ocean sounds for sleep",
+   "night waves",
+   "guided sleep",
+   "sleep meditation",
+   "moon over the sea",
+   "sonido del mar para dormir"
+  ],
+  "en": {
+   "title": "Moonlight on the Sea | Soft Voice and Slow Waves for Sleep",
+   "description": "The sea is calm tonight. A soft voice, a slow harp and gentle waves."
+  },
+  "es": {
+   "title": "Luna sobre el mar | Voz suave y olas lentas para dormir",
+   "description": "El mar está en calma esta noche. Una voz suave, un arpa lenta y olas tranquilas."
+  }
+ },
+ "sleep-space": {
+  "playlist": "Sleep · Rain, Fire, Sea and Stars",
+  "category": "22",
+  "tags": [
+   "space ambience",
+   "deep space sleep",
+   "guided sleep",
+   "sleep meditation",
+   "floating in space",
+   "sonido espacial para dormir"
+  ],
+  "en": {
+   "title": "Floating Above Earth | Soft Voice and Deep Space Sound for Sleep",
+   "description": "You are floating, far above the Earth. A soft voice, then slow, deep space sound."
+  },
+  "es": {
+   "title": "Flotando sobre la Tierra | Voz suave y sonido espacial para dormir",
+   "description": "Estás flotando, muy lejos de la Tierra. Una voz suave y después un sonido espacial lento y profundo."
+  }
+ }
+}

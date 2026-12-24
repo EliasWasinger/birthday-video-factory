@@ -1,0 +1,93 @@
+{
+ "settings": {
+  "channel_title": "Gentle Days, Calm Nights",
+  "max_per_day": 2,
+  "note": "Owner-approved pace: 2 a day in weeks 1-4. Current items are samples under 2 minutes, so they go out as Shorts."
+ },
+ "items": [
+  {
+   "id": "knee-seated-en-9x16",
+   "episode": "knee-seated",
+   "format": "9x16",
+   "lang": "en",
+   "state": "pending"
+  },
+  {
+   "id": "knee-seated-es-9x16",
+   "episode": "knee-seated",
+   "format": "9x16",
+   "lang": "es",
+   "state": "pending"
+  },
+  {
+   "id": "breathe-calm-en-9x16",
+   "episode": "breathe-calm",
+   "format": "9x16",
+   "lang": "en",
+   "state": "pending"
+  },
+  {
+   "id": "breathe-calm-es-9x16",
+   "episode": "breathe-calm",
+   "format": "9x16",
+   "lang": "es",
+   "state": "pending"
+  },
+  {
+   "id": "sleep-rain-en-9x16",
+   "episode": "sleep-rain",
+   "format": "9x16",
+   "lang": "en",
+   "state": "pending"
+  },
+  {
+   "id": "sleep-rain-es-9x16",
+   "episode": "sleep-rain",
+   "format": "9x16",
+   "lang": "es",
+   "state": "pending"
+  },
+  {
+   "id": "sleep-fire-en-9x16",
+   "episode": "sleep-fire",
+   "format": "9x16",
+   "lang": "en",
+   "state": "pending"
+  },
+  {
+   "id": "sleep-fire-es-9x16",
+   "episode": "sleep-fire",
+   "format": "9x16",
+   "lang": "es",
+   "state": "pending"
+  },
+  {
+   "id": "sleep-ocean-en-9x16",
+   "episode": "sleep-ocean",
+   "format": "9x16",
+   "lang": "en",
+   "state": "pending"
+  },
+  {
+   "id": "sleep-ocean-es-9x16",
+   "episode": "sleep-ocean",
+   "format": "9x16",
+   "lang": "es",
+   "state": "pending"
+  },
+  {
+   "id": "sleep-space-en-9x16",
+   "episode": "sleep-space",
+   "format": "9x16",
+   "lang": "en",
+   "state": "pending"
+  },
+  {
+   "id": "sleep-space-es-9x16",
+   "episode": "sleep-space",
+   "format": "9x16",
+   "lang": "es",
+   "state": "pending"
+  }
+ ]
+}
