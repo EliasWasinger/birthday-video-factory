@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: node calm/tts.mjs sleep-mind-long:es:a1 sleep-mind-long:es:b5
+      - run: node calm/tts.mjs gta-secrets
         env: { LANGS: "en es", AZURE_SPEECH_KEY: "${{ secrets.AZURE_SPEECH_KEY }}", AZURE_SPEECH_REGION: "${{ secrets.AZURE_SPEECH_REGION }}" }
       - if: always()
         uses: actions/upload-artifact@v4
