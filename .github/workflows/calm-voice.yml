@@ -4,11 +4,11 @@ permissions: { contents: read }
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: node calm/tts.mjs
-        env: { LANGS: es, AZURE_SPEECH_KEY: "${{ secrets.AZURE_SPEECH_KEY }}", AZURE_SPEECH_REGION: "${{ secrets.AZURE_SPEECH_REGION }}" }
+      - run: node calm/tts.mjs meditate-1 breathe-five reset-minute sleep-rain-long sleep-space-long
+        env: { LANGS: "en es", AZURE_SPEECH_KEY: "${{ secrets.AZURE_SPEECH_KEY }}", AZURE_SPEECH_REGION: "${{ secrets.AZURE_SPEECH_REGION }}" }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: voices, path: voices, retention-days: 3 }
