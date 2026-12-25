@@ -1,1 +1,1 @@
-{"type":"module"}
+{"name":"tilonga","version":"0.1.0","private":true,"type":"module","dependencies":{"playwright":"1.65.2","three":"0.188.0"}}
