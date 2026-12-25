@@ -5,14 +5,20 @@ on:
 permissions:
   contents: read
 jobs:
-  checks:
+  ears:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 4
+    strategy: { fail-fast: false, matrix: { lang: [es, en] } }
     defaults: { run: { working-directory: tilonga } }
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/listen.mjs mix-es.wav mix-en.wav
-        continue-on-error: true
+      - run: node tools/listen.mjs mix-${{ matrix.lang }}.wav
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: tilonga } }
+    steps:
+      - uses: actions/checkout@v4
       - run: npm ci --no-fund --no-audit >/dev/null && npx playwright install chromium-headless-shell >/dev/null && timeout 200 node bench.mjs
