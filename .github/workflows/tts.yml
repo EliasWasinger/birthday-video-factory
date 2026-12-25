@@ -1,19 +1,20 @@
-name: Tilonga voices
+name: Tilonga checks
 on:
   push:
     branches: [tts/tilonga]
 permissions:
   contents: read
 jobs:
-  voices:
+  ears:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 4
     defaults: { run: { working-directory: tilonga } }
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/voices.mjs button2
+      - run: node tools/listen.mjs mix-es.wav
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: voices, path: tilonga/voices/button2, retention-days: 3 }
+        run: test ! -f mix-en2.wav || node tools/listen.mjs mix-en2.wav
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
