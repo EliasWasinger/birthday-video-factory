@@ -1,7 +1,7 @@
 // Splits one take per character (lines separated by pauses) into one WAV per line.
 import fs from 'node:fs'; 
-// Caps pauses inside a line at 0.35 s so the comic timing stays tight.
-const squeeze = (pcm, hop, th) => { const out = [], n = hop * 2; let run = 0; for (let i = 0; i < pcm.length; i += n) { const f = pcm.subarray(i, i + n); let q = 0; for (let k = 0; k + 1 < f.length; k += 2) q += (f.readInt16LE(k) / 32768) ** 2; run = Math.sqrt(q / hop) > th ? 0 : run + 1; if (run <= 35) out.push(f); } return Buffer.concat(out); };
+// Caps pauses inside a line at 0.5 s so the comic timing stays tight.
+const squeeze = (pcm, hop, th) => { const out = [], n = hop * 2; let run = 0; for (let i = 0; i < pcm.length; i += n) { const f = pcm.subarray(i, i + n); let q = 0; for (let k = 0; k + 1 < f.length; k += 2) q += (f.readInt16LE(k) / 32768) ** 2; run = Math.sqrt(q / hop) > th ? 0 : run + 1; if (run <= 50) out.push(f); } return Buffer.concat(out); };
 // ids: [{id, text}] in the order they are spoken.
 export function split(b, ids, dst) { const who = ids[0].id;
   let p = 12, sr = 24000, at = 44, size = b.length - 44;

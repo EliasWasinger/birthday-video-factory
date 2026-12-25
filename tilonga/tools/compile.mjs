@@ -12,7 +12,7 @@ const CAST = { // Gemini voice, acting note
   cuca: ['Aoede', 'Cuca, a proud magpie who is secretly worried.'],
 };
 const GROUP = { all: ['pip', 'tango', 'leo', 'oliva'], 'tango and pip': ['tango', 'pip'] }, bad = [];
-for (const f of fs.readdirSync('scripts').filter(f => /^ep\d+.*\.md$/.test(f))) {
+for (const f of fs.readdirSync('scripts').filter(f => /^(ep|sh)\d+.*\.md$/.test(f))) {
   const src = fs.readFileSync('scripts/' + f, 'utf8').split(/\r?\n/), id = f.replace('.md', ''), [, en, es] = src[0].match(/"([^"]+)" \/ "([^"]+)"/), lines = [], beats = []; let n = 0;
   for (const l of src) { let m; if ((m = l.match(/^### (\d+):(\d+) (.+)/))) beats.push({ at: m[1] * 60 + +m[2], name: m[3] });
     if ((m = l.match(/^\| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/)) && m[1] !== 'Who' && beats.length) { const w = m[1].toLowerCase(), who = GROUP[w] || [w]; n++; who.forEach(x => CAST[x] || bad.push(`${id}: unknown character ${x}`)); lines.push({ id: 'l' + n, who, beat: beats.length - 1, en: m[2], es: m[3] }); } }

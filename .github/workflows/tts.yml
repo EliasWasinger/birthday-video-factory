@@ -1,24 +1,19 @@
-name: Tilonga checks
+name: Tilonga voices
 on:
   push:
     branches: [tts/tilonga]
 permissions:
   contents: read
 jobs:
-  ears:
+  voices:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
-    strategy: { fail-fast: false, matrix: { lang: [es, en] } }
+    timeout-minutes: 6
     defaults: { run: { working-directory: tilonga } }
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/listen.mjs mix-${{ matrix.lang }}.wav
+      - run: node tools/voices.mjs button2
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-  bench:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    defaults: { run: { working-directory: tilonga } }
-    steps:
-      - uses: actions/checkout@v4
-      - run: npm ci --no-fund --no-audit >/dev/null && npx playwright install chromium-headless-shell >/dev/null && timeout 200 node bench.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: voices, path: tilonga/voices/button2, retention-days: 3 }
