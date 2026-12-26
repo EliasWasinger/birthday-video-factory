@@ -1,19 +1,25 @@
-name: Tilonga voices
+name: Tilonga checks
 on:
   push:
     branches: [tts/tilonga]
 permissions:
   contents: read
 jobs:
-  voices:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     defaults: { run: { working-directory: tilonga } }
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/voices.mjs sh01-hide-and-seek es,en
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test tests/*.test.mjs && python3 tests/cloud_test.py && node tools/flow.mjs status && python3 -c "import yaml;yaml.safe_load(open('flow.yml'));print('workflow file ok')"
+  ears:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults: { run: { working-directory: tilonga } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/listen.mjs mix/*.wav
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: sh01, path: tilonga/voices/sh01-hide-and-seek, retention-days: 3 }

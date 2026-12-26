@@ -94,9 +94,9 @@ export async function setThumbnail(videoId, jpg) {
 
 const playlists = new Map();
 // Change an uploaded video's privacy. containsSyntheticMedia is not returned by videos.list, so it is resent.
-export async function setVideoPrivacy(videoId, privacyStatus) {
-  await call("PUT", `${API}/videos?part=status`, { id: videoId, status: { privacyStatus, selfDeclaredMadeForKids: false,
-    containsSyntheticMedia: true, license: "youtube", embeddable: true, publicStatsViewable: true } }, "videos.update");
+export async function setVideoPrivacy(videoId, privacyStatus, kids = true) {
+  await call("PUT", `${API}/videos?part=status`, { id: videoId, status: { privacyStatus, selfDeclaredMadeForKids: kids,
+    containsSyntheticMedia: false, license: "youtube", embeddable: true, publicStatsViewable: true } }, "videos.update");
 }
 
 // Find (or create) a series playlist; a public video makes it public too.
