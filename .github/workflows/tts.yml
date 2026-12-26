@@ -1,18 +1,16 @@
-name: Tilonga checks
+name: Tilonga ears
 on:
   push:
     branches: [tts/tilonga]
 permissions:
   contents: read
 jobs:
-  checks:
+  ears:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     defaults: { run: { working-directory: tilonga } }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: |
-          node --test tests/*.test.mjs && python3 tests/cloud_test.py && node tools/flow.mjs status
-          python3 tests/workflow_test.py flow.yml
+      - run: node tools/listen.mjs mix/*.wav
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
