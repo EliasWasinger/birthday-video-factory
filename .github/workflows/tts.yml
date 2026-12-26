@@ -15,5 +15,4 @@ jobs:
         with: { node-version: 22 }
       - run: |
           node --test tests/*.test.mjs && python3 tests/cloud_test.py && node tools/flow.mjs status
-          python3 -c "import yaml; d = yaml.safe_load(open('flow.yml')); print('workflow ok', len(d['jobs']['flow']['steps']), 'steps')"
-          for s in $(python3 -c "import yaml; print(*range(len(yaml.safe_load(open('flow.yml'))['jobs']['flow']['steps'])))"); do python3 -c "import yaml,sys; print(yaml.safe_load(open('flow.yml'))['jobs']['flow']['steps'][$s].get('run',''))" | sed 's/${{[^}]*}}/x/g' | bash -n || exit 1; done; echo shell ok
+          python3 tests/workflow_test.py flow.yml
