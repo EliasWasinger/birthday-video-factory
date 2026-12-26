@@ -20,13 +20,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node --test tests/*.test.mjs && python3 tests/cloud_test.py && node tools/flow.mjs status
+      - run: |
+          node --test tests/*.test.mjs && python3 tests/cloud_test.py && node tools/flow.mjs status
       # Recorded lines are kept, so a run stopped by the daily free quota goes on the next day.
       - name: Voices
         id: voices
         continue-on-error: true
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
-        run: node tools/flow.mjs status | sed -n 's/^\([a-z0-9-]*\) \(..\): voices.*/\1 \2/p' | while read -r id lang; do node tools/voices.mjs "$id" "$lang" < /dev/null || exit 1; done
+        run: |
+          set -o pipefail
+          node tools/flow.mjs status | sed -n 's/^\([a-z0-9-]*\) \(..\): voices.*/\1 \2/p' | while read -r id lang; do node tools/voices.mjs "$id" "$lang" < /dev/null || exit 1; done
       - name: Render
         id: render
         continue-on-error: true
@@ -38,7 +41,8 @@ jobs:
           pip install -q "kaggle==2.2.5" six
           python tools/kaggle/cloud.py "${todo[@]}"
       - name: Keep the finished videos
-        run: if ls out/final/*.mp4 > /dev/null 2>&1; then node tools/flow.mjs store; fi
+        run: |
+          if ls out/final/*.mp4 > /dev/null 2>&1; then node tools/flow.mjs store; fi
       - name: Publish
         id: publish
         if: ${{ !cancelled() && (inputs.publish || (github.event_name == 'schedule' && vars.AUTO_PUBLISH == 'true')) }}
@@ -54,4 +58,5 @@ jobs:
           git add voices data; git diff --cached --quiet || { git commit -qm "chore: voices and state [skip ci]"; git pull -q --rebase --autostash; git push -q; }
       - name: Report failures
         if: steps.voices.outcome == 'failure' || steps.render.outcome == 'failure'
-        run: echo "::error::voices ${{ steps.voices.outcome }}, render ${{ steps.render.outcome }} (the next pass tries again)"; exit 1
+        run: |
+          echo "::error::voices ${{ steps.voices.outcome }}, render ${{ steps.render.outcome }} (the next pass tries again)"; exit 1

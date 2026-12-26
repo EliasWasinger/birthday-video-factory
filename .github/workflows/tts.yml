@@ -13,13 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node --test tests/*.test.mjs && python3 tests/cloud_test.py && node tools/flow.mjs status && python3 -c "import yaml;yaml.safe_load(open('flow.yml'));print('workflow file ok')"
-  ears:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    defaults: { run: { working-directory: tilonga } }
-    steps:
-      - uses: actions/checkout@v4
-      - run: node tools/listen.mjs mix/*.wav
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          node --test tests/*.test.mjs && python3 tests/cloud_test.py && node tools/flow.mjs status
+          python3 -c "import yaml; d = yaml.safe_load(open('flow.yml')); print('workflow ok', len(d['jobs']['flow']['steps']), 'steps')"
+          for s in $(python3 -c "import yaml; print(*range(len(yaml.safe_load(open('flow.yml'))['jobs']['flow']['steps'])))"); do python3 -c "import yaml,sys; print(yaml.safe_load(open('flow.yml'))['jobs']['flow']['steps'][$s].get('run',''))" | sed 's/${{[^}]*}}/x/g' | bash -n || exit 1; done; echo shell ok
