@@ -1,20 +1,19 @@
-name: Tilonga checks
+name: Tilonga voices
 on:
   push:
     branches: [tts/tilonga]
 permissions:
   contents: read
 jobs:
-  ears:
+  voices:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 12
     defaults: { run: { working-directory: tilonga } }
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/listen.mjs mix-es.wav
+      - run: node tools/voices.mjs sh01-hide-and-seek es,en
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - if: always()
-        run: test ! -f mix-en2.wav || node tools/listen.mjs mix-en2.wav
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        uses: actions/upload-artifact@v4
+        with: { name: sh01, path: tilonga/voices/sh01-hide-and-seek, retention-days: 3 }
