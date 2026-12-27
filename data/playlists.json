@@ -1,0 +1,20 @@
+{
+ "max_adds": 60,
+ "show": [],
+ "playlists": [
+  {
+   "title": "Happy Birthday in Every Language 🎂 With Lyrics",
+   "lang": "en",
+   "description": "The birthday song people really sing in each country, in its own language, with lyrics on screen.",
+   "match": "happy birthday",
+   "format": "long"
+  },
+  {
+   "title": "Happy Birthday in Every Language 🎂 Shorts",
+   "lang": "en",
+   "description": "Short birthday songs from around the world, each in its own language.",
+   "match": "happy birthday",
+   "format": "short"
+  }
+ ]
+}
