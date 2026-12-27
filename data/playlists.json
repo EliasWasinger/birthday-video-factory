@@ -15,6 +15,24 @@
    "description": "Short birthday songs from around the world, each in its own language.",
    "match": "happy birthday",
    "format": "short"
+  },
+  {
+   "title": "Cumpleaños feliz en español 🎂 Con letra",
+   "lang": "es",
+   "description": "Las canciones de cumpleaños que se cantan en Argentina, España, México y otros países, con letra.",
+   "match": "in spanish"
+  },
+  {
+   "title": "Happy Birthday in European Languages 🎂",
+   "lang": "en",
+   "description": "Birthday songs from France, Italy, Germany, Poland, Sweden, the Netherlands, Ukraine and more.",
+   "match": "in (ukrainian|russian|french|swedish|dutch|polish|italian|german|portuguese|greek)"
+  },
+  {
+   "title": "Happy Birthday in Asian Languages 🎂",
+   "lang": "en",
+   "description": "Birthday songs in Chinese, Japanese, Korean and more, with lyrics.",
+   "match": "in (chinese|japanese|korean|hindi|thai|vietnamese|indonesian)"
   }
  ]
 }
