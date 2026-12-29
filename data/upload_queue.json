@@ -1,10 +1,10 @@
 {
   "settings": {
-    "generic_per_run": 4,
+    "generic_per_run": 2,
     "named_per_run": 2,
     "names_enabled": true,
     "names_generate": false,
-    "max_uploads_per_day": 10
+    "max_uploads_per_day": 4
   },
   "pending": [
     "el-GR",

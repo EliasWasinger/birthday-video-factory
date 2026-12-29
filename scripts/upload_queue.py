@@ -45,6 +45,20 @@ def publish(lang: str, name: str) -> dict | None:
     return json.loads(ids_file.read_text(encoding="utf-8")) if ids_file.exists() else {}
 
 
+def api_units_left() -> bool:
+    """All the owner's channels share 10,000 API units a day. Uploads have their own limit, so without this
+    check a video would go public with no captions, thumbnail or playlist once the units are used up."""
+    from googleapiclient.errors import HttpError
+    from upload_youtube import get_youtube_client
+    try:
+        get_youtube_client().channels().list(part="id", mine=True).execute()
+        return True
+    except HttpError as err:
+        if err.resp.status == 403 and "quota" in str(err).lower():
+            return False
+        raise
+
+
 def next_named(queue: dict, catalog: dict[str, dict]) -> list[tuple[str, str]]:
     """Round-robin: every published language gets its 1st name before any gets its 2nd."""
     done = set(queue["named_uploaded"])
@@ -141,6 +155,11 @@ def main() -> None:
     budget = int(settings.get("max_uploads_per_day", 10))
     per_item = 2
     stop = False
+    if os.environ.get("DRY_RUN", "true").lower() == "false" and not api_units_left():
+        print("::warning::the daily YouTube API budget is used up; nothing is uploaded, the next run goes on")
+        write_status(queue, catalog)
+        write_report(queue, [], ["The shared YouTube API budget of the day is used up: nothing was uploaded, the next run goes on."])
+        return
 
     for lang in list(queue["pending"])[: int(settings["generic_per_run"])]:
         if budget < per_item:

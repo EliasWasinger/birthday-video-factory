@@ -50,6 +50,7 @@ jobs:
       - name: Install FFmpeg (Opus encoding)
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Generate missing sung tracks
+        if: ${{ github.event_name != 'schedule' }} # daily runs use only the lite model: the voices of Tilonga need the other one's 10 free requests
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TTS_MODEL: ${{ inputs.model || 'gemini-3.8-flash-tts' }}
