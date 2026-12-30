@@ -2,7 +2,7 @@ name: Daily upload
 
 # Publishes from data/upload_queue.json at a steady pace: countries first, then popular-name
 # versions (pace in its "settings"). Steady publishing respects the channel's daily upload limit,
-# the YouTube API quota and the inauthentic-content policy. Runs after the 09:15 UTC song generation.
+# the YouTube API quota and the inauthentic-content policy. New songs are used on the next day.
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +18,11 @@ on:
         default: false
         type: boolean
   schedule:
-    - cron: "0 15 * * *" # daily; only runs on the default branch
+    # Goal: publish soon after 08:00 UTC, when YouTube renews the API units that all the channels share.
+    # GitHub starts these runs hours late (about 7 h in December 2026), so there are many and the job "due"
+    # lets only the first one after 08:00 UTC work.
+    - cron: "7 1-11 * * *"
+    - cron: "7 15 * * *"
 
 permissions:
   contents: write
@@ -30,7 +34,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.due.outputs.go }}
+    steps:
+      - id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          go=true
+          if [ "$EVENT" = "schedule" ]; then
+            start="$(date -u +%Y-%m-%d)T08:00:00Z"; now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            # Every publishing run ends with a daily report issue: one after 08:00 UTC means today is done.
+            reports=$(gh issue list --label daily-report --state all -L 20 --json createdAt --jq "[.[]|select(.createdAt >= \"$start\")]|length")
+            if [[ "$now" < "$start" ]] || [ "$reports" -gt 0 ]; then go=false; fi
+            echo "now $now, reports since $start: $reports"
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
   upload:
+    needs: due
+    if: needs.due.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
