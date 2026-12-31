@@ -7,8 +7,6 @@
     "max_uploads_per_day": 4
   },
   "pending": [
-    "el-GR",
-    "ar-SA",
     "he-IL",
     "zh-HK",
     "id-ID",
@@ -33,7 +31,9 @@
     "es-CO",
     "fr-CA",
     "ru-RU",
-    "uk-UA"
+    "uk-UA",
+    "el-GR",
+    "ar-SA"
   ],
   "named_uploaded": [],
   "videos": {
@@ -108,6 +108,14 @@
     "uk-UA": {
       "16x9": "u-tPf2M6oOg",
       "9x16": "-IWv8Jsr5wg"
+    },
+    "el-GR": {
+      "16x9": "LlBWm2qT1g4",
+      "9x16": "3KmLLPV0k1s"
+    },
+    "ar-SA": {
+      "16x9": "mbQeieCL4Ao",
+      "9x16": "cTU8ObA-Izw"
     }
   }
 }

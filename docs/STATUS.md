@@ -1,8 +1,8 @@
 # Channel status
 
-_Updated 2026-12-29 21:45 UTC by the Daily upload workflow._
+_Updated 2026-12-31 16:41 UTC by the Daily upload workflow._
 
-- Countries published: **18**, pending: **7**
+- Countries published: **20**, pending: **5**
 - Name versions published: **0** of 234
 - Pace: 2 countries/day, then 2 name versions/day
 
@@ -28,8 +28,8 @@ _Updated 2026-12-29 21:45 UTC by the Daily upload workflow._
 | fr-CA | Bonne fête à toi | [16x9](https://youtu.be/2gtdgU3vx5Y) · [9x16](https://youtu.be/kDIceS1p5VM) |
 | ru-RU | С днём рождения тебя | [16x9](https://youtu.be/DbmmfospvWw) · [9x16](https://youtu.be/lUdmOFjAUB0) |
 | uk-UA | Многая літа | [16x9](https://youtu.be/u-tPf2M6oOg) · [9x16](https://youtu.be/-IWv8Jsr5wg) |
-| el-GR | Να ζήσεις και χρόνια πολλά | pending |
-| ar-SA | عيد ميلاد سعيد | pending |
+| el-GR | Να ζήσεις και χρόνια πολλά | [16x9](https://youtu.be/LlBWm2qT1g4) · [9x16](https://youtu.be/3KmLLPV0k1s) |
+| ar-SA | عيد ميلاد سعيد | [16x9](https://youtu.be/mbQeieCL4Ao) · [9x16](https://youtu.be/cTU8ObA-Izw) |
 | he-IL | יום הולדת שמח | pending |
 | zh-HK | 祝你生日快樂 | pending |
 | id-ID | Panjang Umurnya | pending |
