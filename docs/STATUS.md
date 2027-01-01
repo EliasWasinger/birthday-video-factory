@@ -1,8 +1,8 @@
 # Channel status
 
-_Updated 2026-12-31 16:41 UTC by the Daily upload workflow._
+_Updated 2027-01-01 08:26 UTC by the Daily upload workflow._
 
-- Countries published: **20**, pending: **5**
+- Countries published: **22**, pending: **3**
 - Name versions published: **0** of 234
 - Pace: 2 countries/day, then 2 name versions/day
 
@@ -30,8 +30,8 @@ _Updated 2026-12-31 16:41 UTC by the Daily upload workflow._
 | uk-UA | Многая літа | [16x9](https://youtu.be/u-tPf2M6oOg) · [9x16](https://youtu.be/-IWv8Jsr5wg) |
 | el-GR | Να ζήσεις και χρόνια πολλά | [16x9](https://youtu.be/LlBWm2qT1g4) · [9x16](https://youtu.be/3KmLLPV0k1s) |
 | ar-SA | عيد ميلاد سعيد | [16x9](https://youtu.be/mbQeieCL4Ao) · [9x16](https://youtu.be/cTU8ObA-Izw) |
-| he-IL | יום הולדת שמח | pending |
-| zh-HK | 祝你生日快樂 | pending |
+| he-IL | יום הולדת שמח | [16x9](https://youtu.be/znJwXzi0vuw) · [9x16](https://youtu.be/cLSr568-QsQ) |
+| zh-HK | 祝你生日快樂 | [16x9](https://youtu.be/NFy0iCX_0q8) · [9x16](https://youtu.be/Z19pk8zmq7A) |
 | id-ID | Panjang Umurnya | pending |
 | th-TH | สุขสันต์วันเกิด | pending |
 | vi-VN | Chúc Mừng Sinh Nhật | pending |
