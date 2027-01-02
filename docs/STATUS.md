@@ -1,8 +1,8 @@
 # Channel status
 
-_Updated 2027-01-01 08:26 UTC by the Daily upload workflow._
+_Updated 2027-01-02 15:37 UTC by the Daily upload workflow._
 
-- Countries published: **22**, pending: **3**
+- Countries published: **24**, pending: **1**
 - Name versions published: **0** of 234
 - Pace: 2 countries/day, then 2 name versions/day
 
@@ -32,6 +32,6 @@ _Updated 2027-01-01 08:26 UTC by the Daily upload workflow._
 | ar-SA | عيد ميلاد سعيد | [16x9](https://youtu.be/mbQeieCL4Ao) · [9x16](https://youtu.be/cTU8ObA-Izw) |
 | he-IL | יום הולדת שמח | [16x9](https://youtu.be/znJwXzi0vuw) · [9x16](https://youtu.be/cLSr568-QsQ) |
 | zh-HK | 祝你生日快樂 | [16x9](https://youtu.be/NFy0iCX_0q8) · [9x16](https://youtu.be/Z19pk8zmq7A) |
-| id-ID | Panjang Umurnya | pending |
-| th-TH | สุขสันต์วันเกิด | pending |
+| id-ID | Panjang Umurnya | [16x9](https://youtu.be/Sc8-cjnlBus) · [9x16](https://youtu.be/ibTN5oi6QfU) |
+| th-TH | สุขสันต์วันเกิด | [16x9](https://youtu.be/9CPZSF15ksI) · [9x16](https://youtu.be/CbYsbrdOgdY) |
 | vi-VN | Chúc Mừng Sinh Nhật | pending |
